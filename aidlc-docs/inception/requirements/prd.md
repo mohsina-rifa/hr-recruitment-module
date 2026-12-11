@@ -29,6 +29,7 @@ This product replaces that manual, error-prone process with a system that enforc
 | 2026-12-11 | 0.1 | First draft from the approved requirements and BRD | John (PM) |
 | 2026-12-11 | 0.2 | Self-consistency check: five summaries completed (FR1, FR3, FR4, FR6, NFR3), no scope change | John (PM) |
 | 2026-12-11 | 0.3 | UI goals (interviewer view, one recruiter screen, assignment accessibility rules), technical assumptions, epic list, checklist results, next steps | John (PM) |
+| 2026-12-11 | 0.4 | Repository structure, service architecture, testing requirements and Architect prompt synced to the approved Django architecture | John (PM) |
 
 ## Requirements
 
@@ -116,11 +117,11 @@ The tech stack (languages, frameworks, database) is not chosen here: it is decid
 
 ### Repository Structure: Monorepo
 
-One public GitHub repository holds every part: the REST API, the web app and the browser UI tests, each in its own folder (or one app at the root), as the assignment's submission format expects. The BMAD framework (`_bmad/`) and the committed AI-DLC records (`aidlc-docs/`) live in the same repository; the AI-DLC working folder `aidlc/` stays local and Git-ignored.
+One public GitHub repository holds two parts, as the assignment's submission format expects: `app/`, one Django application that serves both the REST API and the web pages, and `e2e/`, the Playwright browser UI tests. A root `Makefile` gives `make install` and `make test`. The BMAD framework (`_bmad/`) and the committed AI-DLC records (`aidlc-docs/`) live in the same repository; the AI-DLC working folder `aidlc/` stays local and Git-ignored.
 
 ### Service Architecture
 
-A monolith: one REST API back end with one relational-style database, plus one web front end for the public job pages, the recruiter screen and the interviewer view. No microservices or serverless functions: the system is small, runs locally, and the concurrency rules (duplicates, clashes, offer limits) are simplest to enforce inside one database transaction. Whether the web front end is a separate app or rendered by the back end is the Architect's choice.
+A monolith: one Django application with one PostgreSQL database. The application serves the REST API (Django REST Framework, under `/api/`, through which every write passes) and renders the public job pages, the recruiter screen and the interviewer view with Django Templates, with Alpine.js for small interactions. There is no separate front-end app or SPA. No microservices or serverless functions: the system is small, runs locally, and the concurrency rules (duplicates, clashes, offer limits) are simplest to enforce inside one database transaction. Stack approved by the Architect, see the SRS Tech Stack.
 
 ### Testing Requirements
 
@@ -130,7 +131,7 @@ Full testing pyramid, as the team practices require:
 - **API tests** call every endpoint once with good input and once with bad, checking status code and body (201/200, 422 naming fields, 401, 403, 404, 409).
 - **Concurrency tests** for duplicate applications, interview clashes, offer limits and simultaneous pipeline moves.
 - **Browser UI tests** for the main flows in their own folder, whose config starts the app.
-- One command runs every test and writes coverage per part: API ≥ 80%, web ≥ 65%.
+- One command (`make test`) runs every test and writes the reports: Python coverage for the app (API, pages and templates) ≥ 80%; JavaScript coverage for the Alpine.js code (Vitest) ≥ 65%, which is the "web" figure; and a Playwright test report for `e2e/`.
 - Test data includes Bangla names and text.
 
 ### Additional Technical Assumptions and Requests
@@ -193,4 +194,4 @@ Using this PRD (`aidlc-docs/inception/requirements/prd.md`), `requirements.md` a
 
 ### Architect Prompt
 
-Using this PRD, `requirements.md` and `brd.md`, choose the stack from the assignment's permitted names and design a monolithic REST API with one database and one web front end in a monorepo. Write the SRS with every "You decide" choice and approved decision (Q1–Q26) and its reason, the architecture diagram and the ERD; show how duplicates, interview clashes, offer limits and pipeline moves stay correct under simultaneous requests; store times in UTC and judge dates in Dhaka time; and define the OpenAPI file.
+Using this PRD, `requirements.md` and `brd.md`, choose the stack from the assignment's permitted names and design one Django monolith (DRF REST API plus Django Templates pages with Alpine.js) with one PostgreSQL database in a monorepo of `app/` and `e2e/`. Write the SRS with every "You decide" choice and approved decision (Q1–Q26) and its reason, the architecture diagram and the ERD; show how duplicates, interview clashes, offer limits and pipeline moves stay correct under simultaneous requests; store times in UTC and judge dates in Dhaka time; and define the OpenAPI file.
