@@ -1,0 +1,80 @@
+# BEGIN AI-DLC:gitignore
+# AI-DLC: local working files
+aidlc/active-space
+aidlc/spaces/*/intents/active-intent
+aidlc/.aidlc-clone-id
+aidlc.settings.local.json
+repos.local.json
+aidlc/.aidlc-unit-scope.json
+aidlc/.aidlc-unit-parked
+aidlc/.aidlc-claim-generations.json
+aidlc/.aidlc-unit-participant
+aidlc/.aidlc-claim-registry.json
+aidlc/.aidlc-unit-releases/
+aidlc/.aidlc-unit-merges/
+aidlc/.aidlc-active-space-*.tmp
+aidlc/active-memory/
+aidlc/.aidlc-sessions/
+aidlc/.aidlc-request-text/
+aidlc/spaces/*/intents/.aidlc-*
+**/aidlc/spaces/*/intents/**/.aidlc-engine/
+**/aidlc/spaces/*/intents/**/.aidlc-sensors/
+aidlc/spaces/*/knowledge/documentkb/.journal/
+aidlc/spaces/*/knowledge/.sources.local.json
+aidlc/spaces/*/intents/*/runtime-graph.json
+aidlc/spaces/*/intents/*/.aidlc-*
+aidlc/diagnostics/
+.aidlc/worktree-meta.json
+.aidlc/base-source-listing.tsv
+.claude/settings.local.json
+# END AI-DLC:gitignore
+
+# Assignment: secrets and environment files (commit only .env.example)
+.env
+.env.*
+!.env.example
+
+# Assignment: AI tool folders, skills and settings
+.claude/
+.mcp.json
+aidlc.settings.json
+.cursor/
+.kiro/
+.codex/
+.agents/
+.windsurf/
+.gemini/
+.qwen/
+.trae/
+.roo/
+.kilocode/
+.clinerules/
+.opencode/
+.github/copilot-instructions.md
+.github/chatmodes/
+.github/skills/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+
+# Personal prompt log (not a hand-in document)
+CONTEXT.md
+
+# Dependencies, builds, coverage, OS files
+node_modules/
+vendor/
+coverage/
+dist/
+build/
+.DS_Store
+.venv/
+
+# Local assignment inputs (kept locally, not committed)
+common-instructions.md
+dos_and_donts.md
+hr-question-paper-project.md
+team-fullstack.txt
+
+# AI-DLC local framework and runtime records
+/aidlc/
+/.aidlc/
