@@ -31,7 +31,7 @@ Every Unit is `service`: it adds models, migrations, services, API endpoints, pa
   - Audit: append-only `AuditEntry` and `record()`.
   - Jobs: create and edit drafts, publish with the Dhaka-date check, job row lock helper.
   - The import-cycle test required by ADR-002.
-  - Temporary opening counts (R-02): U1 creates `hired_count(job_id)` in the Applications area's `selectors` and `reserved_count(job_id)` in the Offers area's `selectors`, each returning 0, so the is-open and opening-limit rules run in the real app from U1 onward. A unit test checks that both return 0 and that Jobs calls them. Each carries a comment naming the Unit that replaces it.
+  - Temporary opening counts (R-02): U1 creates `hired_count(job_id)` in the Applications area's `selectors` and `reserved_count(job_id, now)` in the Offers area's `selectors`, each returning 0, so the is-open and opening-limit rules run in the real app from U1 onward. A unit test checks that both return 0 and that Jobs calls them. Each carries a comment naming the Unit that replaces it.
 - **Boundaries:** No public job pages, no applications. Four U1 criteria need later Units and are deferred (Deferred Test Dependencies in `stories.md`, QA checkpoint QC1):
 
   | Criterion | Completed in | Covered meanwhile by |
@@ -82,7 +82,7 @@ Every Unit is `service`: it adds models, migrations, services, API endpoints, pa
 - **Description:** Offer letters within the opening limit, and hiring.
 - **Components touched:** Offers, Applications (withdraw open offer, Offer → Hired), Jobs (row lock, `reserved_count` selector use), RecruiterScreen (offers panel).
 - **Responsibilities:** Clause catalogue and copying into offers; snapshot-difference warning; Draft → Sent → Accepted / Declined / Expired / Withdrawn; expiry at 00:00 Dhaka; opening limit under the job row lock in lock order job → application → offer; one open offer per application; printable Bangla and English letter; hire; automatic withdrawal; offers panel.
-- **Replaces the zero count:** `reserved_count(job_id)` now follows the SRS v1.1 reservation rule: Sent offers not past their cutoff (00:00 Dhaka after the expiry date, excluded even before they are marked `expired`) plus Accepted offers whose applicant is not yet Hired; Draft, Declined, Expired and Withdrawn offers reserve nothing, and a Hired applicant counts once, in `hired_count`, never also as reserved. Tested by the opening-limit criteria of US6.6 including the concurrency tests, and by unit tests of the pure reservation rule for an offer at its cutoff and a Hired applicant with an Accepted offer.
+- **Replaces the zero count:** `reserved_count(job_id, now)` now follows the SRS v1.1 reservation rule: Sent offers not past their cutoff (00:00 Dhaka after the expiry date, excluded even before they are marked `expired`) plus Accepted offers whose applicant is not yet Hired; Draft, Declined, Expired and Withdrawn offers reserve nothing, and a Hired applicant counts once, in `hired_count`, never also as reserved. Tested by the opening-limit criteria of US6.6 including the concurrency tests, and by unit tests of the pure reservation rule for an offer at its cutoff and a Hired applicant with an Accepted offer.
 - **Closes from earlier Units:** named tests for AC1.1.2 (US6.1, full seed), AC2.3.5 and AC2.5.3 (US6.9, real hired count) and AC4.6.6 (US6.9).
 - **Seed:** adds the clause catalogue and offers through the Offers services, completing AC1.1.2.
 - **Zero-count check:** after U6 no zero-count version remains; a test asserts both counts reflect real data.

@@ -397,7 +397,7 @@ Text fallback: Core depends on nothing; Audit depends on Accounts; Accounts depe
 
 **Deliberate cycles:** Applications ↔ Interviews, Applications ↔ Offers, Jobs ↔ Applications and Jobs ↔ Offers depend on each other. A move must cancel interviews or withdraw offers in the same transaction; scheduling or creating an offer must check the applicant's step; and the opening limit in Jobs must count hired applicants and reserved offers under the job row lock. These are cycles between business areas, not between Python modules (ADR-002):
 
-- Each area exposes a small read-only `selectors` module (for example `hired_count(job_id)`, `reserved_count(job_id)`) and a `services` module for writes.
+- Each area exposes a small read-only `selectors` module (for example `hired_count(job_id)`, `reserved_count(job_id, now)`) and a `services` module for writes.
 - Cross-area calls import the other area's `selectors` or `services` inside the calling function, never at module top level.
 - Model foreign keys use lazy string references (`"applications.Application"`, `settings.AUTH_USER_MODEL`), so no `models` module imports another area's models.
 - `selectors` modules import only their own area's models, so loading any module never pulls in a module that imports it back.
