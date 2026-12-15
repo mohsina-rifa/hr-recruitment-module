@@ -11,7 +11,7 @@ Sources: `user-stories.md` (stories, criteria, Deferred Test Dependencies), `srs
 - **Priority:** P0 = criteria of stories carrying a critical risk (score 9); P1 = high risk (score 6); P2 = medium, low or no profiled risk. P0 tests are written first in each epic, and a P0 failure blocks that epic's checkpoint.
 - **Level:** Unit + API (time-boundary rules tested as pure functions and through the API), API (pytest + DRF test client), Concurrency (pytest, two threads with separate database connections), Integration (pytest with the database), UI (Playwright, desktop and phone), Release check (fresh clone).
 - **Test name:** the scenario test written before the code, named after the criterion; Playwright tests use the criterion text as their title.
-- **Deferred:** the nine criteria whose test data needs a later story; their test is written when that story is built, and the interim unit test named there covers the rule until then.
+- **Deferred:** the thirteen criteria whose test data needs a later story; their test is written when that story is built, and the interim unit test named there covers the rule until then.
 - **SRS testing requirements kept:** these checkpoints add no tools and remove none. The SRS Testing Strategy still applies in full: pytest, pytest-django and pytest-cov for the app (Python ≥ 80%), Vitest with V8 coverage for the Alpine.js functions (browser JS ≥ 65%), Playwright for UI flows, the concurrency and OpenAPI contract tests, and `make test` writing all three reports.
 - **Regression:** every test below joins the regression suite run by `make test` before every push; every bug fixed later adds a test that would have caught it.
 
@@ -42,7 +42,7 @@ Sources: `user-stories.md` (stories, criteria, Deferred Test Dependencies), `srs
 | Acceptance criteria covered | 289 of 289 |
 | P0 / P1 / P2 | 73 / 107 / 109 |
 | By level | API (pytest) 208, Concurrency 7, Integration (pytest) 4, Release check 5, UI (Playwright) 51, Unit + API 14 |
-| Deferred criteria | 9 |
+| Deferred criteria | 13 |
 
 The level is where each criterion's named test is written first. P0 and P1 rules also get unit tests of their pure rule functions after the code (team methodology); those count towards the coverage floors, not as extra criteria.
 
@@ -50,7 +50,7 @@ The level is where each criterion's named test is written first. P0 and P1 rules
 
 **Passes when:** every non-deferred criterion below has a passing test named after it; `make lint` and `make test` pass with coverage at or above the floors; `openapi.yaml` matches the code.  
 **Run first (P0):** AC1.3.1, AC1.3.2, AC1.3.3, AC1.3.4, AC1.3.5.  
-**Deferred to a later epic:** none.  
+**Deferred to a later epic:** AC1.1.1, AC1.1.2, AC1.4.7, AC1.5.1.  
 **Criteria:** 42 (P0 5, P1 8, P2 29).
 
 | AC | Story | Priority | Risk | Level | Test name | Deferred |
@@ -68,8 +68,8 @@ The level is where each criterion's named test is written first. P0 and P1 rules
 | AC1.2.6 | US1.2 | P1 | SEC-003 | API (pytest) | `test_ac1_2_6_a_signed_in_user_when_they_sign_out_then_the_session_ends_and_a_later` | — |
 | AC1.2.7 | US1.2 | P1 | SEC-003 | Integration (pytest) | `test_ac1_2_7_any_sign_in_attempt_when_the_logs_are_read_then_they_hold_no_password` | — |
 | AC1.2.8 | US1.2 | P1 | SEC-003 | Integration (pytest) | `test_ac1_2_8_a_seeded_user_when_the_stored_password_is_read_from_the_database_then` | — |
-| AC1.1.1 | US1.1 | P2 | OPS-001 | Release check | `test_ac1_1_1_a_fresh_clone_with_env_copied_from_env_example_when_docker_compose_up` | — |
-| AC1.1.2 | US1.1 | P2 | OPS-001 | Release check | `test_ac1_1_2_the_app_has_started_for_the_first_time_when_the_database_is_inspected` | — |
+| AC1.1.1 | US1.1 | P2 | OPS-001 | Release check | `test_ac1_1_1_a_fresh_clone_with_env_copied_from_env_example_when_docker_compose_up` | Deferred until US2.1; meanwhile: Release check that the app and database start, migrations run and the health endpoint answers |
+| AC1.1.2 | US1.1 | P2 | OPS-001 | Release check | `test_ac1_1_2_the_app_has_started_for_the_first_time_when_the_database_is_inspected` | Deferred until US6.1; meanwhile: Seed test for the recruiter, two interviewers and published jobs including one with a Bangla title, and that a second run changes nothing |
 | AC1.1.3 | US1.1 | P2 | OPS-001 | Release check | `test_ac1_1_3_the_app_has_already_been_seeded_and_a_recruiter_has_edited_a_seeded_jo` | — |
 | AC1.1.4 | US1.1 | P2 | OPS-001 | Release check | `test_ac1_1_4_the_parts_are_installed_when_make_test_is_run_then_every_test_runs_and` | — |
 | AC1.1.5 | US1.1 | P2 | OPS-001 | Integration (pytest) | `test_ac1_1_5_the_api_when_the_openapi_document_is_regenerated_from_the_code_then_it` | — |
@@ -82,7 +82,7 @@ The level is where each criterion's named test is written first. P0 and P1 rules
 | AC1.4.4 | US1.4 | P2 | — | API (pytest) | `test_ac1_4_4_the_create_form_when_employment_type_is_anything_other_than_permanent` | — |
 | AC1.4.5 | US1.4 | P2 | — | API (pytest) | `test_ac1_4_5_a_bangla_title_of_exactly_150_characters_when_the_job_is_saved_then_it` | — |
 | AC1.4.6 | US1.4 | P2 | — | API (pytest) | `test_ac1_4_6_a_title_of_151_characters_when_the_job_is_saved_then_422_naming_title` | — |
-| AC1.4.7 | US1.4 | P2 | — | API (pytest) | `test_ac1_4_7_a_draft_job_when_a_job_seeker_opens_its_public_page_or_searches_for_it` | — |
+| AC1.4.7 | US1.4 | P2 | — | API (pytest) | `test_ac1_4_7_a_draft_job_when_a_job_seeker_opens_its_public_page_or_searches_for_it` | Deferred until US2.3; meanwhile: Unit test that the public-visible job query excludes Draft jobs |
 | AC1.4.8 | US1.4 | P2 | — | API (pytest) | `test_ac1_4_8_a_draft_job_when_the_recruiter_edits_its_title_description_and_salary` | — |
 | AC1.4.9 | US1.4 | P2 | — | API (pytest) | `test_ac1_4_9_a_job_edit_with_a_description_of_exactly_10_000_characters_when_saved` | — |
 | AC1.4.10 | US1.4 | P2 | — | API (pytest) | `test_ac1_4_10_a_job_edit_with_a_description_of_10_001_characters_when_saved_then_422` | — |
@@ -92,7 +92,7 @@ The level is where each criterion's named test is written first. P0 and P1 rules
 | AC1.4.14 | US1.4 | P2 | — | UI (Playwright) | `test_ac1_4_14_25_jobs_when_the_recruiter_lists_jobs_with_the_default_page_size_of_20` | — |
 | AC1.4.15 | US1.4 | P2 | — | API (pytest) | `test_ac1_4_15_a_page_size_of_101_when_the_recruiter_lists_jobs_then_422_naming_page` | — |
 | AC1.4.16 | US1.4 | P2 | — | UI (Playwright) | `test_ac1_4_16_no_jobs_exist_when_the_recruiter_opens_the_jobs_panel_then_a_no_jobs_y` | — |
-| AC1.5.1 | US1.5 | P2 | — | API (pytest) | `test_ac1_5_1_a_draft_job_with_deadline_14_june_today_when_the_recruiter_publishes_i` | — |
+| AC1.5.1 | US1.5 | P2 | — | API (pytest) | `test_ac1_5_1_a_draft_job_with_deadline_14_june_today_when_the_recruiter_publishes_i` | Deferred until US2.1; meanwhile: API test that publishing sets Published and the published time, and unit test that the public-visible job query includes it |
 | AC1.5.2 | US1.5 | P2 | — | API (pytest) | `test_ac1_5_2_a_draft_job_with_deadline_13_june_yesterday_when_the_recruiter_publish` | — |
 | AC1.5.3 | US1.5 | P2 | — | API (pytest) | `test_ac1_5_3_a_published_job_when_the_recruiter_changes_its_deadline_to_a_past_date` | — |
 | AC1.5.4 | US1.5 | P2 | — | API (pytest) | `test_ac1_5_4_a_published_job_when_the_recruiter_publishes_it_again_then_409_and_not` | — |
@@ -399,6 +399,10 @@ The level is where each criterion's named test is written first. P0 and P1 rules
 
 | Criterion | Test written when | Closes in checkpoint |
 |---|---|---|
+| AC1.1.1 | US2.1 is built | QC2 |
+| AC1.1.2 | US6.1 is built | QC6 |
+| AC1.4.7 | US2.3 is built | QC2 |
+| AC1.5.1 | US2.1 is built | QC2 |
 | AC2.3.5 | US6.9 is built | QC6 |
 | AC2.4.5 | US4.2 is built | QC4 |
 | AC2.5.3 | US6.9 is built | QC6 |
@@ -430,3 +434,4 @@ Decisions are advisory (BMAD QA); the person sets the final quality bar.
 |---|---|---|---|
 | 2026-12-15 | 0.1 | Test design for all 39 stories and 289 criteria, prioritised by the risk profile; deferred criteria mapped to closing checkpoints | Quinn (QA) |
 | 2026-12-15 | 1.0 | AC3.1.5 corrected to a UI test; SRS testing requirements (incl. Vitest) restated; approved by the person | Quinn (QA) |
+| 2026-12-15 | 1.1 | Units Generation review: AC1.1.1, AC1.1.2, AC1.4.7 and AC1.5.1 deferred with interim tests, synchronised with the user stories; no criterion, priority or level changed | Quinn (QA) |

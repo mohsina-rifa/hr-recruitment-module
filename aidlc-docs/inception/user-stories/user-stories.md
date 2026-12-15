@@ -618,6 +618,10 @@ Stories are built in epic order. These criteria belong to an earlier story but n
 
 | Criterion | Story | Needs | Why | Covered meanwhile by |
 |---|---|---|---|---|
+| AC1.1.1 | US1.1 | US2.1 | The public job list page is built in Epic 2 | Release check that the app and database start, migrations run and the health endpoint answers |
+| AC1.1.2 | US1.1 | US6.1 | Closed jobs, applications and the clause catalogue exist only from Epics 2, 3, 4 and 6; each later story adds its own seed data through its own services | Seed test for the recruiter, two interviewers and published jobs including one with a Bangla title, and that a second run changes nothing |
+| AC1.4.7 | US1.4 | US2.3 | The public job page and search are built in Epic 2 | Unit test that the public-visible job query excludes Draft jobs |
+| AC1.5.1 | US1.5 | US2.1 | The public job list is built in Epic 2 | API test that publishing sets Published and the published time, and unit test that the public-visible job query includes it |
 | AC2.3.5 | US2.3 | US6.9 | A job becomes full only when applicants are Hired | Unit test of the job-open rule with hired = openings |
 | AC2.4.5 | US2.4 | US4.2 | Moves exist only from Epic 4 | Unit test that closing never blocks a move |
 | AC2.5.3 | US2.5 | US6.9 | Hired applicants exist only from Epic 6 | Unit test of the reopen rule with hired = openings |
@@ -641,7 +645,7 @@ Checklist `_bmad/checklists/po-master-checklist.md`, run by Sarah (PO) on 2026-1
 | 3. External dependencies | PASS | No third-party services or external APIs; libraries pinned and checked in the SRS |
 | 4. UI/UX | PASS | Personas approved; phone, keyboard, loading, empty and error states and words-not-colour covered (AC2.1.5–AC2.1.7, AC2.3.6, AC3.4.5, AC5.5.8, AC6.2.5); no separate front-end spec by decision |
 | 5. User and agent responsibility | PASS | The person makes every commit and push and activates BMAD agents; the AI writes code and proposes commit messages only |
-| 6. Feature sequencing and dependencies | PASS (corrected after review) | Each story can be built in epic order. Nine criteria need a later story for their test data; they are listed with the story they wait for and their interim coverage in Deferred Test Dependencies |
+| 6. Feature sequencing and dependencies | PASS (corrected after review) | Each story can be built in epic order. Thirteen criteria need a later story for their test data; they are listed with the story they wait for and their interim coverage in Deferred Test Dependencies |
 | 7. Risk management (brownfield) | SKIPPED | Greenfield |
 | 8. MVP scope alignment | PASS | Every FR1.1–FR8.1 and every active NFR traced (`traceability.json`); NFR9 withdrawn; NFR13 deferred to Build and Test, where lint, complexity and duplication are measured; no story outside the approved scope |
 | 9. Documentation and handoff | PASS | README covered by AC1.1.8; OpenAPI kept in step (AC1.1.5); SRS gives structure and standards |
@@ -660,3 +664,4 @@ Checklist `_bmad/checklists/po-master-checklist.md`, run by Sarah (PO) on 2026-1
 | 2026-12-11 | 0.2 | Product-lead review findings R-01–R-03 and part of the minor findings fixed | Sarah (PO) |
 | 2026-12-15 | 0.3 | Person's Request Changes: NFR8 paging criteria for every staff list; NFR11 loading, empty and error states; Deferred Test Dependencies table; bundled criteria split into one case each and renumbered; all 39 stories and the SRS-derived criteria kept | Sarah (PO) |
 | 2026-12-15 | 0.4 | Review of 0.3 (READY) findings closed: loading, empty and error states on every staff screen; paging for offers and history; AC2.1.8 made testable; AC4.3.6 interim coverage corrected; AC2.1.1, AC6.1.1, AC6.10.1 split | Sarah (PO) |
+| 2026-12-15 | 0.5 | Units Generation review R-01: AC1.1.1, AC1.1.2, AC1.4.7 and AC1.5.1 added to Deferred Test Dependencies with interim coverage; no criterion changed | Sarah (PO) |
