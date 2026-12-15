@@ -3887,3 +3887,75 @@
 **Message Id**: 3383562e
 
 ---
+
+## Human Turn
+**Timestamp**: 2026-12-15T03:26:05Z
+**Event**: HUMAN_TURN
+**Session**: 4589e3b0-2ff1-4f80-b6d2-5e6c4679e099
+**Origin**: person
+**Source**: typed
+**Message Id**: 7b1e55fd
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261211-recruitment-system/inception/user-stories/user-stories-questions.md","entries":{"Story Plan":"647a764d88fb10e0","Questions":"3dc502f1d1000752","Ambiguity Analysis":"3260de23ac5a34d8"}}
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-15T03:28:39Z
+**Event**: HUMAN_TURN
+**Session**: 4589e3b0-2ff1-4f80-b6d2-5e6c4679e099
+**Origin**: person
+**Source**: typed
+**Message Id**: 6d171fee
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261211-recruitment-system/inception/user-stories/user-stories-questions.md","entries":{"Story Plan":"647a764d88fb10e0","Questions":"3dc502f1d1000752","Ambiguity Analysis":"3260de23ac5a34d8"}}
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-15T03:31:30Z
+**Event**: HUMAN_TURN
+**Session**: 4589e3b0-2ff1-4f80-b6d2-5e6c4679e099
+**Origin**: person
+**Source**: typed
+**Message Id**: 0871e6db
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261211-recruitment-system/inception/user-stories/user-stories-questions.md","entries":{"Story Plan":"647a764d88fb10e0","Questions":"3dc502f1d1000752","Ambiguity Analysis":"3260de23ac5a34d8"}}
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-15T03:35:09Z
+**Event**: HUMAN_TURN
+**Session**: 4589e3b0-2ff1-4f80-b6d2-5e6c4679e099
+**Origin**: person
+**Source**: typed
+**Message Id**: 2e698478
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261211-recruitment-system/inception/user-stories/user-stories-questions.md","entries":{"Story Plan":"647a764d88fb10e0","Questions":"3dc502f1d1000752","Ambiguity Analysis":"3260de23ac5a34d8"}}
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-15T03:36:34Z
+**Event**: HUMAN_TURN
+**Session**: 4589e3b0-2ff1-4f80-b6d2-5e6c4679e099
+**Origin**: person
+**Source**: typed
+**Message Id**: 936d1f9d
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261211-recruitment-system/inception/user-stories/user-stories-questions.md","entries":{"Story Plan":"647a764d88fb10e0","Questions":"3dc502f1d1000752","Ambiguity Analysis":"3260de23ac5a34d8"}}
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-15T03:44:46Z
+**Event**: HUMAN_TURN
+**Session**: 4589e3b0-2ff1-4f80-b6d2-5e6c4679e099
+**Origin**: person
+**Source**: typed
+**Message Id**: cbf0b8fd
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261211-recruitment-system/inception/user-stories/user-stories-questions.md","entries":{"Story Plan":"647a764d88fb10e0","Questions":"3dc502f1d1000752","Ambiguity Analysis":"3260de23ac5a34d8"}}
+
+---
+
+## QA checkpoints approved
+**Timestamp**: 2026-12-15T03:45:06Z
+The person approved the BMAD QA checkpoints (qa-checkpoints.md v1.0 and qa-checkpoints.xlsx, written by Quinn, QA) covering all 39 stories and 289 acceptance criteria, after correcting AC3.1.5 to a UI test and keeping the SRS testing requirements including Vitest. AI-DLC stays parked before Refined Mockups.
+
+---
