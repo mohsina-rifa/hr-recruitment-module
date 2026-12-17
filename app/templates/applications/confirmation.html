@@ -1,0 +1,8 @@
+{# Shown in place of the apply form after a successful application. Param: pending (the script shows it when the API answers 201). #}
+<div class="notice success"
+     role="status"
+     tabindex="-1"
+     data-testid="apply-confirmation"
+     {% if pending %}hidden x-bind:hidden="!done" x-ref="confirmation"{% endif %}>
+  <p>Thank you. Your application has been received.</p>
+</div>

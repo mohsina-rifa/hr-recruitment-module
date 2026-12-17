@@ -1,0 +1,21 @@
+{# One apply form control with its message. Params: name, label, kind, value, error, and optionally maxlength, accept, autocomplete. The first field in error gets the focus. #}
+<div class="field">
+  <label for="apply-{{ name }}">{{ label }}</label>
+  <input id="apply-{{ name }}"
+         name="{{ name }}"
+         type="{{ kind }}"
+         {% if kind != "file" %}value="{{ value|default:'' }}"{% endif %}
+         {% if maxlength %}maxlength="{{ maxlength }}"{% endif %}
+         {% if accept %}accept="{{ accept }}"{% endif %}
+         {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+         required
+         aria-describedby="apply-{{ name }}-error"
+         aria-invalid="{% if error %}true{% else %}false{% endif %}"
+         x-bind:aria-invalid="errors.{{ name }} ? 'true' : 'false'"
+         x-ref="{{ name }}"
+         {% if apply.first_error == name %}autofocus{% endif %}>
+  <p class="field-error"
+     id="apply-{{ name }}-error"
+     data-testid="apply-{{ name }}-error"
+     x-text="errors.{{ name }}">{{ error|default:'' }}</p>
+</div>

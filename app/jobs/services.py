@@ -4,17 +4,10 @@ interview/offer), so openings and publishing are decided one request at a time p
 from datetime import date, datetime
 
 from audit.services import record
-from core.errors import NotFound
 from core.locking import locked
 from jobs import rules
 from jobs.models import Job
-
-
-def _lock_job(job_id: int) -> Job:
-    try:
-        return Job.objects.select_for_update().get(pk=job_id)
-    except Job.DoesNotExist:
-        raise NotFound() from None
+from jobs.selectors import lock_job
 
 
 def committed_openings(job_id: int, now: datetime) -> tuple[int, int]:
@@ -38,7 +31,7 @@ def create_job(*, data: dict, now: datetime) -> Job:
 
 def edit_job(*, job_id: int, changes: dict, now: datetime) -> Job:
     with locked():
-        job = _lock_job(job_id)
+        job = lock_job(job_id)
         if "openings" in changes:
             hired, reserved = committed_openings(job.id, now)
             rules.check_openings(changes["openings"], hired, reserved)
@@ -53,7 +46,7 @@ def edit_job(*, job_id: int, changes: dict, now: datetime) -> Job:
 
 def publish_job(*, job_id: int, actor, now: datetime) -> Job:
     with locked():
-        job = _lock_job(job_id)
+        job = lock_job(job_id)
         rules.check_publish(job.status, job.deadline, now)
         job.status = Job.Status.PUBLISHED
         job.published_at = now
@@ -66,7 +59,7 @@ def publish_job(*, job_id: int, actor, now: datetime) -> Job:
 def close_job(*, job_id: int, actor, now: datetime) -> Job:
     """Close a published job now; existing applicants carry on (BR5.1, BR1.4)."""
     with locked():
-        job = _lock_job(job_id)
+        job = lock_job(job_id)
         rules.check_close(job.status)
         job.status = Job.Status.CLOSED
         job.updated_at = now
@@ -84,14 +77,14 @@ def check_reopenable(*, job_id: int, now: datetime) -> None:
     from applications.selectors import hired_count
 
     with locked():
-        job = _lock_job(job_id)
+        job = lock_job(job_id)
         rules.check_reopen_state(job, now, hired_count(job.id))
 
 
 def reopen_job(*, job_id: int, actor, deadline: date, openings: int | None, now: datetime) -> Job:
     """Publish a closed, past-deadline or full job again as a fresh post (BR5.2-BR5.4)."""
     with locked():
-        job = _lock_job(job_id)
+        job = lock_job(job_id)
         hired, reserved = committed_openings(job.id, now)
         rules.check_reopen(job, deadline, openings, hired, reserved, now)
         # Read under the lock, before the update, so the audit shows what this reopen replaced.

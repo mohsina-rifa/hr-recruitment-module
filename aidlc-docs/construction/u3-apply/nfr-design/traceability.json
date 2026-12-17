@@ -1,0 +1,25 @@
+{
+  "stage": "nfr-design",
+  "unit": "u3-apply",
+  "upstream_ids": ["NFR9.3","NFR9.4","NFR1.7","NFR5.13","NFR5.14","NFR5.15","NFR5.16","NFR5.19","NFR5.17","NFR6.5","NFR7.7","NFR7.8","NFR7.9","NFR2.3","NFR12.8","NFR12.9","NFR12.10","NFR11.4"],
+  "coverage": [
+    { "id": "NFR9.3", "status": "OK", "target": "performance-design.md: no cache" },
+    { "id": "NFR9.4", "status": "OK", "target": "performance-design.md: temporary-file upload" },
+    { "id": "NFR1.7", "status": "OK", "target": "security-design.md: ApplySerializer" },
+    { "id": "NFR5.13", "status": "OK", "target": "security-design.md: CSRF on anonymous apply" },
+    { "id": "NFR5.14", "status": "OK", "target": "security-design.md: detect_cv_type" },
+    { "id": "NFR5.15", "status": "OK", "target": "security-design.md: private cv_storage and clean_filename" },
+    { "id": "NFR5.16", "status": "OK", "target": "security-design.md: body size guard" },
+    { "id": "NFR5.19", "status": "OK", "target": "security-design.md: zip size and member limits" },
+    { "id": "NFR5.17", "status": "OK", "target": "security-design.md: template escaping" },
+    { "id": "NFR6.5", "status": "OK", "target": "security-design.md: log fields; observability-design.md NFR6.6" },
+    { "id": "NFR7.7", "status": "OK", "target": "scalability-design.md: job row lock first" },
+    { "id": "NFR7.8", "status": "OK", "target": "scalability-design.md: one_application_per_person in a savepoint" },
+    { "id": "NFR7.9", "status": "OK", "target": "scalability-design.md: try_again with file cleanup" },
+    { "id": "NFR2.3", "status": "OK", "target": "reliability-design.md: now passed to apply" },
+    { "id": "NFR12.8", "status": "OK", "target": "reliability-design.md: delete the file on any failure" },
+    { "id": "NFR12.9", "status": "OK", "target": "reliability-design.md: snapshot copied once" },
+    { "id": "NFR12.10", "status": "OK", "target": "reliability-design.md: seed_applications" },
+    { "id": "NFR11.4", "status": "OK", "target": "reliability-design.md: bound form kept on errors" }
+  ]
+}

@@ -72,13 +72,27 @@ def job_list_page(request):
     return render(request, "public/job_list.html", context)
 
 
-def job_detail_page(request, job_id):
+def job_page_context(job_id) -> dict:
+    """The public job page's job, with its open state; Http404 for a draft or unknown id.
+
+    Applications uses it too, to show the same page again after a refused application.
+    """
     try:
         job = selectors.get_public_job(job_id)
     except NotFound:
         raise Http404 from None
     [job] = _with_salary_text(selectors.attach_open_state([job], clock.now_utc()))
-    return render(request, "public/job_detail.html", {"job": job})
+    return {"job": job}
+
+
+def job_detail_page(request, job_id):
+    # Imported here, not at module level: Applications depends on Jobs (SRS Components),
+    # and owns the apply form shown on this page.
+    from applications.views import apply_context
+
+    context = job_page_context(job_id)
+    context.update(apply_context(request, context["job"]))
+    return render(request, "public/job_detail.html", context)
 
 
 def not_found_page(request, exception):

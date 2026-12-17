@@ -67,6 +67,17 @@ def sign_in():
     return _sign_in
 
 
+@pytest.fixture(autouse=True)
+def cv_dir(settings, tmp_path):
+    """Every test stores CVs in its own empty folder, never in build/private.
+
+    Autouse for the whole suite, because the seed (run by tests in several areas)
+    adds applications with CV files too.
+    """
+    settings.PRIVATE_MEDIA_ROOT = tmp_path / "private"
+    return settings.PRIVATE_MEDIA_ROOT / "cvs"
+
+
 @pytest.fixture
 def frozen_now(monkeypatch):
     """Fix the app's one clock (core.time.now_utc) at 14 June 2026, Dhaka morning."""

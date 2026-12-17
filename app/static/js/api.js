@@ -42,7 +42,10 @@ export function createApiClient(fetchFn, readCookies) {
   async function send(method, url, body) {
     const headers = { Accept: "application/json", "X-CSRFToken": readCsrfToken(readCookies()) };
     const init = { method, headers, credentials: "same-origin" };
-    if (body !== undefined) {
+    if (body instanceof FormData) {
+      // The browser sets the multipart Content-Type itself, with its boundary.
+      init.body = body;
+    } else if (body !== undefined) {
       headers["Content-Type"] = "application/json";
       init.body = JSON.stringify(body);
     }

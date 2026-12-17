@@ -15,6 +15,12 @@ docker compose up
 
 Then open <http://localhost:8000/> for the public job list (search, filters and each job's own page at `/jobs/<id>`; they work with JavaScript turned off), or <http://localhost:8000/login> for staff.
 
+An open job's page has the apply form: full name, email and a CV, which must be a real PDF or DOCX file of at most 5 MB. Each email can apply once per job. The form works with JavaScript turned off; with it on, the browser checks the CV's size and type before sending.
+
+## Where CVs are kept
+
+CVs are stored privately, outside the static files, under a random file name; no address on the site serves them. The folder is set by `PRIVATE_MEDIA_ROOT`: in Docker it is `/data/private/cvs` on the `private_media` volume, and on your machine `./build/private/cvs` by default. `docker compose down -v` deletes that volume together with the database volume, so CVs and applications are always removed together.
+
 On start the app container applies the migrations, loads the invented seed data (only when `SEED_ON_START=true`, and only what is missing), collects the static files and starts gunicorn. The health check is <http://localhost:8000/api/v1/health>.
 
 PostgreSQL is published on `127.0.0.1:55432` (setting `POSTGRES_HOST_PORT`), so it does not clash with a PostgreSQL already running on port 5432.
@@ -29,7 +35,7 @@ All seed users are invented. Their password is the value of `SEED_USER_PASSWORD`
 | `farhana@acme.example` | Interviewer |
 | `rakib@acme.example` | Interviewer |
 
-The seed also adds three open published jobs, one of them written in Bangla, one job the recruiter closed by hand and one whose deadline has passed. Jobs are seeded only when the database holds no job yet, so a database seeded by an older version keeps its jobs; to start again from the seed data, run `docker compose down -v` and then `docker compose up` (this deletes everything in the database).
+The seed also adds three open published jobs, one of them written in Bangla, one job the recruiter closed by hand and one whose deadline has passed, and three invented applications with small CV files on the open jobs. Jobs are seeded only when the database holds no job yet, and applications only when it holds no application yet, so a database seeded by an older version keeps its data; to start again from the seed data, run `docker compose down -v` and then `docker compose up` (this deletes everything in the database and every stored CV).
 
 ## Run the tests
 

@@ -269,16 +269,28 @@ textarea {
 }
 
 /* A notice says its meaning in words; the border only repeats it. */
-.notice.closed {
+.notice.closed,
+.notice.success,
+.apply-section .notice.error {
   border-left: 4px solid var(--error);
   background: var(--background);
   padding: 0.75rem var(--gap);
   margin-bottom: var(--gap);
 }
 
+.notice.success {
+  border-left-color: var(--success);
+}
+
 .notice.closed p,
-.notice.error p {
+.notice.error p,
+.notice.success p {
   margin: 0;
+}
+
+.notice.error ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
 }
 
 .apply-section {

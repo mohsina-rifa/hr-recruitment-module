@@ -74,6 +74,8 @@ MIDDLEWARE = [
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
+    # Before CsrfViewMiddleware, which reads the body: see applications/middleware.py.
+    "applications.middleware.ApplyBodyLimitMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "core.middleware.SecurityHeadersMiddleware",
@@ -126,7 +128,7 @@ STORAGES = {
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
 }
 
-# CVs arrive in u3-apply; the folder is configured now so the setting list is complete.
+# CVs are kept in its cvs/ folder, outside the static files and served by no URL.
 PRIVATE_MEDIA_ROOT = Path(
     os.environ.get("PRIVATE_MEDIA_ROOT", REPO_DIR / "build" / "private")
 ).resolve()
@@ -180,4 +182,7 @@ LOGGING = {
         }
     },
     "root": {"handlers": ["stderr"], "level": os.environ.get("LOG_LEVEL", "INFO")},
+    # pypdf warns about every malformed upload and quotes bytes from it; the refusal is
+    # already logged as application.apply without any of the file's content.
+    "loggers": {"pypdf": {"level": "ERROR"}},
 }

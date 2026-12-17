@@ -529,8 +529,93 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Not found
+  /api/v1/public/jobs/{job_id}/applications:
+    post:
+      operationId: public_applications_create
+      parameters:
+      - in: path
+        name: job_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - public
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ApplyRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationCreated'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict with the current state
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
 components:
   schemas:
+    ApplicationCreated:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        step:
+          allOf:
+          - $ref: '#/components/schemas/StepEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - step
+    ApplyRequest:
+      type: object
+      description: |-
+        Checks every field and reports each bad one in a single 422 (BR2.4, NFR1.7).
+
+        Blank values and empty files are let through to the apply rules, so each case gets the
+        message the form shows rather than a generic one. Any other field sent is ignored (BR2.3).
+      properties:
+        full_name:
+          type: string
+        email:
+          type: string
+        cv:
+          type: string
+          format: binary
+      required:
+      - cv
+      - email
+      - full_name
     ClosedReasonEnum:
       enum:
       - deadline_passed
@@ -909,6 +994,24 @@ components:
         * `draft` - Draft
         * `published` - Published
         * `closed` - Closed
+    StepEnum:
+      enum:
+      - applied
+      - screening
+      - interview
+      - offer
+      - hired
+      - rejected
+      - withdrawn
+      type: string
+      description: |-
+        * `applied` - Applied
+        * `screening` - Screening
+        * `interview` - Interview
+        * `offer` - Offer
+        * `hired` - Hired
+        * `rejected` - Rejected
+        * `withdrawn` - Withdrawn
     User:
       type: object
       properties:

@@ -1,0 +1,26 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u3-apply",
+  "upstream_ids": ["NFR9.3","NFR9.4","NFR1.7","NFR5.13","NFR5.14","NFR5.15","NFR5.16","NFR5.17","NFR5.18","NFR5.19","NFR6.5","NFR7.7","NFR7.8","NFR7.9","NFR12.8","NFR2.3","NFR12.9","NFR12.10","NFR11.4"],
+  "coverage": [
+    { "id": "NFR9.3", "status": "N/A", "target": "no infrastructure: no cache or benchmark" },
+    { "id": "NFR9.4", "status": "OK", "target": "infrastructure-specification.md: Settings (upload threshold in code)" },
+    { "id": "NFR1.7", "status": "N/A", "target": "application code only; tested by the make test gate (cicd-pipeline.md)" },
+    { "id": "NFR5.13", "status": "N/A", "target": "application code only (U1 CSRF); tested by the make test gate" },
+    { "id": "NFR5.14", "status": "OK", "target": "infrastructure-specification.md: Test fixtures" },
+    { "id": "NFR5.15", "status": "OK", "target": "infrastructure-specification.md: CV storage" },
+    { "id": "NFR5.16", "status": "OK", "target": "infrastructure-specification.md: Middleware" },
+    { "id": "NFR5.17", "status": "N/A", "target": "template escaping in application code; tested by the make test gate" },
+    { "id": "NFR5.18", "status": "OK", "target": "infrastructure-specification.md: Dependencies; cicd-pipeline.md make audit" },
+    { "id": "NFR5.19", "status": "OK", "target": "infrastructure-specification.md: Test fixtures (zip bomb)" },
+    { "id": "NFR6.5", "status": "OK", "target": "monitoring-design.md: application.apply log events" },
+    { "id": "NFR7.7", "status": "N/A", "target": "database lock in application code on the existing db container; tested by the make test gate" },
+    { "id": "NFR7.8", "status": "OK", "target": "infrastructure-specification.md: Database migration" },
+    { "id": "NFR7.9", "status": "N/A", "target": "U1 locking reused; tested by the make test gate" },
+    { "id": "NFR12.8", "status": "OK", "target": "monitoring-design.md: orphan file check" },
+    { "id": "NFR2.3", "status": "N/A", "target": "time rule in application code; tested by the make test gate" },
+    { "id": "NFR12.9", "status": "N/A", "target": "snapshot rule in application code; tested by the make test gate" },
+    { "id": "NFR12.10", "status": "OK", "target": "infrastructure-specification.md: Seed" },
+    { "id": "NFR11.4", "status": "OK", "target": "cicd-pipeline.md: Playwright with JavaScript on and off" }
+  ]
+}

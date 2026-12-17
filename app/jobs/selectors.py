@@ -23,6 +23,19 @@ def staff_jobs() -> QuerySet[Job]:
     return _with_hired(Job.objects.all()).order_by("-created_at", "-id")
 
 
+def lock_job(job_id: int) -> Job:
+    """The job row, locked until the transaction ends; always the first lock taken.
+
+    Call only inside `core.locking.locked()`. Jobs' own writes and Applications' apply use
+    it, so every change that depends on whether a job is open waits its turn on this row
+    (lock order job -> application -> interview/offer).
+    """
+    try:
+        return Job.objects.select_for_update().get(pk=job_id)
+    except Job.DoesNotExist:
+        raise NotFound() from None
+
+
 def get_job(job_id: int) -> Job:
     try:
         return Job.objects.get(pk=job_id)

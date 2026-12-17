@@ -1,0 +1,54 @@
+{# The apply form (BR2.3, BR5.2-BR5.4). Without JavaScript it posts to the job page's apply address; with it, apply-form.js checks the CV and sends it to the API. #}
+<div x-data="applyForm">
+  <form method="post"
+        action="{% url 'job-apply' job.id %}"
+        enctype="multipart/form-data"
+        novalidate
+        data-testid="apply-form"
+        data-api-url="{% url 'public-job-applications' job.id %}"
+        x-ref="form"
+        x-bind:hidden="done"
+        x-on:submit.prevent="submit">
+    {% csrf_token %}
+    <div class="notice error"
+         id="apply-errors"
+         role="alert"
+         tabindex="-1"
+         data-testid="apply-errors"
+         x-ref="summary"
+         x-bind:hidden="!hasErrors"
+         {% if not apply.message %}hidden{% endif %}>
+      <p data-testid="apply-message" x-text="message">{{ apply.message }}</p>
+      {# The script keeps its own list from the same answers; the server's list is for browsers without it. #}
+      <ul>
+        <template x-for="link in errorLinks" x-bind:key="link.href">
+          <li>
+            <a x-bind:href="link.href" x-text="link.text"></a>
+          </li>
+        </template>
+      </ul>
+      <noscript>
+        <ul>
+          {% for name, text in apply.links %}
+            <li>
+              <a href="#apply-{{ name }}">{{ text }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </noscript>
+    </div>
+    {% include "applications/apply_field.html" with name="full_name" label="Full name" kind="text" value=apply.values.full_name error=apply.errors.full_name maxlength=150 autocomplete="name" %}
+    {% include "applications/apply_field.html" with name="email" label="Email" kind="email" value=apply.values.email error=apply.errors.email maxlength=254 autocomplete="email" %}
+    {% include "applications/apply_field.html" with name="cv" label="CV (PDF or DOCX, up to 5 MB)" kind="file" error=apply.errors.cv accept=".pdf,.docx" %}
+    <div class="form-actions">
+      <button type="submit"
+              class="button primary"
+              data-testid="apply-submit"
+              x-bind:disabled="sending"
+              x-bind:aria-busy="sending ? 'true' : 'false'"
+              x-text="submitLabel">Apply</button>
+    </div>
+  </form>
+  {% include "applications/confirmation.html" with pending=True %}
+  {{ apply.script_state|json_script:"apply-state" }}
+</div>

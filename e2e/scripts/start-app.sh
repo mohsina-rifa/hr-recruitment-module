@@ -22,6 +22,10 @@ docker compose exec -T db createdb -U "$POSTGRES_USER" "$E2E_DB"
 export POSTGRES_DB="$E2E_DB"
 export SEED_ON_START=true
 export DJANGO_DEBUG=false
+# CVs of the test run go with the test database: a fresh, separate folder each time,
+# never the person's own build/private.
+export PRIVATE_MEDIA_ROOT="$PWD/build/e2e-private"
+rm -rf "$PRIVATE_MEDIA_ROOT"
 
 "$PYTHON" app/manage.py migrate --noinput
 "$PYTHON" app/manage.py seed

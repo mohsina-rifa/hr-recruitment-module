@@ -2,6 +2,8 @@ from django.urls import path
 
 from accounts.api import LoginView, LogoutView, MeView
 from accounts.views import login_page, my_interviews_page
+from applications.api import ApplyView
+from applications.views import apply_page
 from core.api import HealthView
 from jobs.api import (
     JobCloseView,
@@ -28,11 +30,17 @@ api_patterns = [
     path(
         "api/v1/public/jobs/<int:job_id>", PublicJobDetailView.as_view(), name="public-job-detail"
     ),
+    path(
+        "api/v1/public/jobs/<int:job_id>/applications",
+        ApplyView.as_view(),
+        name="public-job-applications",
+    ),
 ]
 
 page_patterns = [
     path("", job_list_page, name="job-list"),
     path("jobs/<int:job_id>", job_detail_page, name="job-page"),
+    path("jobs/<int:job_id>/apply", apply_page, name="job-apply"),
     path("login", login_page, name="login"),
     path("recruiter/", recruiter_jobs_page, name="recruiter"),
     path("my/interviews", my_interviews_page, name="my-interviews"),

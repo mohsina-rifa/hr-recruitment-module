@@ -1,5 +1,7 @@
 """Shared test data and checks: the fixed clock, the fixture password and the error body."""
 
+import threading
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from types import SimpleNamespace
 
@@ -35,3 +37,35 @@ def db_error(error_class, sqlstate, constraint=None):
     error = error_class("database said no")
     error.__cause__ = FakeDriverError(sqlstate, constraint)
     return error
+
+
+@contextmanager
+def job_row_locked(job_id):
+    """Hold the job's row lock from another database connection until the block ends.
+
+    Needs a `django_db(transaction=True)` test, so the other connection sees the job.
+    """
+    from django.db import connection, transaction
+
+    from jobs.models import Job
+
+    row_locked = threading.Event()
+    release = threading.Event()
+
+    def hold():
+        try:
+            with transaction.atomic():
+                Job.objects.select_for_update().get(pk=job_id)
+                row_locked.set()
+                release.wait(timeout=15)
+        finally:
+            connection.close()
+
+    holder = threading.Thread(target=hold)
+    holder.start()
+    assert row_locked.wait(timeout=5)
+    try:
+        yield
+    finally:
+        release.set()
+        holder.join()

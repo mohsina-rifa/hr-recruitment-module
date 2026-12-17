@@ -7,7 +7,7 @@ from django.db import transaction
 
 
 class Command(BaseCommand):
-    help = "Load the invented sample users and jobs (only when SEED_ON_START=true)."
+    help = "Load the invented sample users, jobs and applications (only when SEED_ON_START=true)."
 
     def handle(self, *args, **options):
         if not settings.SEED_ON_START:
@@ -19,6 +19,7 @@ class Command(BaseCommand):
         # Each area's seed is imported here, not at module level, so loading this
         # command never imports the areas in a cycle (R-07).
         from accounts.seed import seed_recruiter, seed_users
+        from applications.seed import seed_applications
         from core import time as clock
         from jobs.seed import seed_jobs
 
@@ -26,4 +27,8 @@ class Command(BaseCommand):
         with transaction.atomic():
             users = seed_users(settings.SEED_USER_PASSWORD)
             jobs = seed_jobs(seed_recruiter(), now)
-        self.stdout.write(f"Seed done: {users} users and {jobs} jobs added.")
+            # After the jobs, so a fresh database has open jobs to apply to.
+            applications = seed_applications(now)
+        self.stdout.write(
+            f"Seed done: {users} users, {jobs} jobs and {applications} applications added."
+        )

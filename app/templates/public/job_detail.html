@@ -23,14 +23,24 @@
     {% include "public/job_facts.html" with job=job detail=True %}
     <h2>About the job</h2>
     <p class="job-description">{{ job.description|linebreaksbr }}</p>
-    {% if job.is_open %}
+    {% if applied %}
+      {% include "applications/confirmation.html" %}
+    {% elif job.is_open %}
       <section id="apply"
                class="apply-section"
                aria-labelledby="apply-heading"
                data-testid="job-apply-section">
         <h2 id="apply-heading">Apply for this job</h2>
         <p>Applications are open until the end of {{ job.deadline|date:"j F Y" }}, Dhaka time.</p>
+        {% include "applications/apply_form.html" %}
       </section>
+    {% elif apply.message %}
+      <div class="notice error"
+           role="alert"
+           tabindex="-1"
+           data-testid="apply-message">
+        <p>{{ apply.message }}</p>
+      </div>
     {% endif %}
     <p>
       <a href="{% url 'job-list' %}" data-testid="job-back-link">Back to all open jobs</a>
