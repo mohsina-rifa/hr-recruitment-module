@@ -138,3 +138,19 @@ def test_an_oversize_body_is_refused_with_422_cv_before_it_is_parsed(csrf_client
 
     _refused_cv(response, SIZE_MESSAGE, cv_dir)
     parse.assert_not_called()
+
+
+@pytest.mark.parametrize("content_length", ["", "not-a-number"])
+def test_an_upload_without_a_usable_size_header_is_refused_with_422_cv_and_stores_nothing(
+    csrf_client, open_job, cv_dir, content_length
+):
+    # With no usable Content-Length the body guard cannot measure the request, so the CV
+    # size check after parsing is the backstop that refuses the file.
+    from applications.models import Application
+
+    cv = upload("cv.pdf", padded_pdf(BODY_LIMIT + 1))
+
+    response = apply_api(csrf_client, open_job.id, cv=cv, CONTENT_LENGTH=content_length)
+
+    _refused_cv(response, SIZE_MESSAGE, cv_dir)
+    assert not Application.objects.exists()

@@ -2,7 +2,8 @@
 
 from rest_framework import serializers
 
-from applications import cv, rules
+from applications import rules
+from applications.cv import CheckedCv, detect_cv_type
 from applications.models import Application
 from core.errors import Invalid
 from core.serializers import ApiModelSerializer
@@ -43,12 +44,12 @@ class ApplySerializer(serializers.Serializer):
             raise serializers.ValidationError(rules.EMAIL_MESSAGE)
         return value.strip()
 
-    def validate_cv(self, value) -> cv.CheckedCv:
+    def validate_cv(self, value) -> CheckedCv:
         try:
-            kind = cv.detect_cv_type(value)
+            kind = detect_cv_type(value)
         except Invalid as exc:
             raise serializers.ValidationError(exc.fields["cv"]) from None
-        return cv.CheckedCv(file=value, kind=kind)
+        return CheckedCv(file=value, kind=kind)
 
 
 class ApplicationCreatedSerializer(ApiModelSerializer):

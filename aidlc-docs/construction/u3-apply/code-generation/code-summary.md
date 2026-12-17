@@ -72,3 +72,13 @@ Not run: the Docker image check (`docker compose build app`, `docker compose up`
   - One package-install command had a `git diff --stat` appended by mistake. The permission system blocked that command and it never ran; it was re-run without the git part. No other git command was attempted.
   - The `make test` output was sent to a log file under `build/scratch/` to read the results, then deleted.
   - One no-op shell heredoc (`cat >> /dev/null`) was run by mistake. It wrote nothing.
+
+## Follow-up after U3 approval (2026-12-17)
+
+Requested by the person after approval; no new scope.
+
+- **Upload without a usable size header:** `test_an_upload_without_a_usable_size_header_is_refused_with_422_cv_and_stores_nothing` (in `test_us3_3_cv.py`) sends an over-limit CV with an empty and with a non-numeric `Content-Length`. The body guard cannot measure such a request, so the CV size check after parsing refuses it: 422 naming `cv`, no file stored, no row saved. The test passed against the existing code.
+- **Docker rebuild found a bug:** the image runs Python 3.13, which evaluates annotations when a class is built. In `ApplySerializer.validate_cv`, the return annotation `cv.CheckedCv` resolved `cv` to the serializer's own `cv` file field instead of the `applications.cv` module, so the app could not start in Docker. Local tests run on Python 3.14, which evaluates annotations lazily, so they passed. Fix: `serializers.py` imports `CheckedCv` and `detect_cv_type` by name. Regression test: `unit/test_serializer_annotations.py` evaluates the annotations as 3.13 does; the old pattern fails it.
+- **Docker check after the fix:** `docker compose build` succeeded with pypdf 7.4.0 and python-docx 1.2.0 installed from the hashed lock file. `docker compose up -d` started both services healthy. Against the running container: an apply without a CSRF token answered 403; with a token, 201; the same email in another case, 409 `duplicate_application`; the stored CVs in `/data/private/cvs` have mode 0600 and random names; `/static/`, `/media/cvs/` and `/cvs/` addresses for a stored CV answer 404. The stack was stopped afterwards. This check left one test application (`docker.check@example.com`) in the Docker database volume.
+- **CSRF confirmed:** `test_ac3_1_9_an_apply_without_a_csrf_token_answers_403_and_saves_nothing` (API), `test_the_page_form_without_a_csrf_token_answers_403_and_saves_nothing` (page form) and `test_nfr6_6_a_refused_csrf_check_is_logged_as_csrf_failed` all pass, and the live container answered 403 without a token.
+- **Results:** `make lint` exit 0 (0 clones), `make audit` exit 0, `make test` exit 0: pytest 444 passed at 99%, Vitest 56 passed at 94.17% lines, Playwright 36 passed.
