@@ -270,6 +270,57 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Invalid input; `fields` names each field
+  /api/v1/jobs/{job_id}/close:
+    post:
+      operationId: jobs_close
+      description: |-
+        View mixin for recruiter writes checked in the order 401, 403 role, 403 csrf_failed.
+
+        Session authentication normally checks CSRF while signing the user in, so an
+        interviewer without a token would get csrf_failed instead of forbidden (BR5.5).
+        `csrf_after_role` moves that check to `CsrfChecked`, after `IsRecruiter`; the two
+        are only ever set together here, so no view can skip the check.
+      parameters:
+      - in: path
+        name: job_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - jobs
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict with the current state
   /api/v1/jobs/{job_id}/publish:
     post:
       operationId: jobs_publish
@@ -320,8 +371,176 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Invalid input; `fields` names each field
+  /api/v1/jobs/{job_id}/reopen:
+    post:
+      operationId: jobs_reopen
+      description: |-
+        View mixin for recruiter writes checked in the order 401, 403 role, 403 csrf_failed.
+
+        Session authentication normally checks CSRF while signing the user in, so an
+        interviewer without a token would get csrf_failed instead of forbidden (BR5.5).
+        `csrf_after_role` moves that check to `CsrfChecked`, after `IsRecruiter`; the two
+        are only ever set together here, so no view can skip the check.
+      parameters:
+      - in: path
+        name: job_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - jobs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReopenRequest'
+        required: true
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict with the current state
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
+  /api/v1/public/jobs:
+    get:
+      operationId: public_jobs_list
+      parameters:
+      - in: query
+        name: department
+        schema:
+          type: string
+        description: Department, exact match ignoring case
+      - in: query
+        name: employment_type
+        schema:
+          type: string
+          enum:
+          - contract
+          - permanent
+      - in: query
+        name: location
+        schema:
+          type: string
+        description: Location, exact match ignoring case
+      - in: query
+        name: ordering
+        schema:
+          type: string
+          enum:
+          - -published_at
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: Page number, from 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+        description: Jobs per page, 1 to 100 (default 20)
+      - in: query
+        name: q
+        schema:
+          type: string
+        description: Keyword in the title or description, at most 100
+      - in: query
+        name: salary_max
+        schema:
+          type: integer
+        description: Keep jobs starting at most at this (BDT)
+      - in: query
+        name: salary_min
+        schema:
+          type: integer
+        description: Keep jobs paying at least this (BDT)
+      tags:
+      - public
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicJobPage'
+          description: ''
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
+  /api/v1/public/jobs/{job_id}:
+    get:
+      operationId: public_jobs_read
+      parameters:
+      - in: path
+        name: job_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - public
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicJob'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
 components:
   schemas:
+    ClosedReasonEnum:
+      enum:
+      - deadline_passed
+      - closed_by_recruiter
+      - full
+      type: string
+      description: |-
+        * `deadline_passed` - deadline_passed
+        * `closed_by_recruiter` - closed_by_recruiter
+        * `full` - full
     EmploymentTypeEnum:
       enum:
       - permanent
@@ -513,6 +732,9 @@ components:
       required:
       - email
       - password
+    NullEnum:
+      enum:
+      - null
     PatchedJobRequest:
       type: object
       properties:
@@ -552,6 +774,104 @@ components:
           type: string
           format: date
           description: Dhaka calendar date; open until 18:00 UTC that day
+    PublicJob:
+      type: object
+      description: 'What job seekers see: no internal status or timestamps, but the
+        open state in words.'
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+        department:
+          type: string
+          readOnly: true
+        location:
+          type: string
+          readOnly: true
+        employment_type:
+          allOf:
+          - $ref: '#/components/schemas/EmploymentTypeEnum'
+          readOnly: true
+        salary_min:
+          type: integer
+          readOnly: true
+          description: BDT
+        salary_max:
+          type: integer
+          readOnly: true
+          description: BDT
+        openings:
+          type: integer
+          readOnly: true
+        deadline:
+          type: string
+          format: date
+          readOnly: true
+          description: Dhaka calendar date; open until 18:00 UTC that day
+        published_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        is_open:
+          type: boolean
+          readOnly: true
+        closed_reason:
+          readOnly: true
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/ClosedReasonEnum'
+          - $ref: '#/components/schemas/NullEnum'
+      required:
+      - closed_reason
+      - deadline
+      - department
+      - description
+      - employment_type
+      - id
+      - is_open
+      - location
+      - openings
+      - published_at
+      - salary_max
+      - salary_min
+      - title
+    PublicJobPage:
+      type: object
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+          maximum: 100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicJob'
+      required:
+      - count
+      - page
+      - page_size
+      - results
+    ReopenRequest:
+      type: object
+      properties:
+        deadline:
+          type: string
+          format: date
+        openings:
+          type: integer
+          nullable: true
+      required:
+      - deadline
     RoleEnum:
       enum:
       - recruiter

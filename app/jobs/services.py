@@ -1,7 +1,7 @@
 """Job writes. Each runs in one transaction and locks the job row first (job -> application ->
 interview/offer), so openings and publishing are decided one request at a time per job."""
 
-from datetime import datetime
+from datetime import date, datetime
 
 from audit.services import record
 from core.errors import NotFound
@@ -60,4 +60,52 @@ def publish_job(*, job_id: int, actor, now: datetime) -> Job:
         job.updated_at = now
         job.save(update_fields=["status", "published_at", "updated_at"])
         record(actor, "job.published", job, {"status": job.status})
+    return job
+
+
+def close_job(*, job_id: int, actor, now: datetime) -> Job:
+    """Close a published job now; existing applicants carry on (BR5.1, BR1.4)."""
+    with locked():
+        job = _lock_job(job_id)
+        rules.check_close(job.status)
+        job.status = Job.Status.CLOSED
+        job.updated_at = now
+        job.save(update_fields=["status", "updated_at"])
+        record(actor, "job.closed", job, {"status": job.status})
+    return job
+
+
+def check_reopenable(*, job_id: int, now: datetime) -> None:
+    """The not-found and state checks of a reopen, for a request whose fields are invalid.
+
+    BR5.5 puts 404 and 409 before 422, so a bad body is reported only for a job that
+    could be reopened. Nothing is written.
+    """
+    from applications.selectors import hired_count
+
+    with locked():
+        job = _lock_job(job_id)
+        rules.check_reopen_state(job, now, hired_count(job.id))
+
+
+def reopen_job(*, job_id: int, actor, deadline: date, openings: int | None, now: datetime) -> Job:
+    """Publish a closed, past-deadline or full job again as a fresh post (BR5.2-BR5.4)."""
+    with locked():
+        job = _lock_job(job_id)
+        hired, reserved = committed_openings(job.id, now)
+        rules.check_reopen(job, deadline, openings, hired, reserved, now)
+        # Read under the lock, before the update, so the audit shows what this reopen replaced.
+        details = {
+            "status": {"from": job.status, "to": Job.Status.PUBLISHED},
+            "deadline": {"from": job.deadline.isoformat(), "to": deadline.isoformat()},
+        }
+        if openings is not None and openings != job.openings:
+            details["openings"] = {"from": job.openings, "to": openings}
+            job.openings = openings
+        job.status = Job.Status.PUBLISHED
+        job.deadline = deadline
+        job.published_at = now
+        job.updated_at = now
+        job.save(update_fields=["status", "deadline", "openings", "published_at", "updated_at"])
+        record(actor, "job.reopened", job, details)
     return job

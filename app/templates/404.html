@@ -1,0 +1,16 @@
+{% extends "public/base.html" %}
+{% block title %}Not found{% endblock %}
+{% block content %}
+  <section class="card narrow" aria-labelledby="not-found-heading">
+    {% if is_job %}
+      <h1 id="not-found-heading">Job not found</h1>
+      <p>This job does not exist or is not open to the public.</p>
+    {% else %}
+      <h1 id="not-found-heading">Page not found</h1>
+      <p>There is no page at this address.</p>
+    {% endif %}
+    <p>
+      <a href="/" data-testid="not-found-back-link">See all open jobs</a>
+    </p>
+  </section>
+{% endblock %}

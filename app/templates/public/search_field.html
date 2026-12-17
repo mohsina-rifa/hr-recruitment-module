@@ -1,0 +1,24 @@
+{# One search form control, filled from the URL, with its message. Params: name, label, kind, value, options, errors. #}
+<div class="field">
+  <label for="{{ name }}">{{ label }}</label>
+  {% if kind == "select" %}
+    <select id="{{ name }}"
+            name="{{ name }}"
+            data-testid="job-search-{{ name }}"
+            aria-describedby="{{ name }}-error">
+      <option value="">Any</option>
+      {% for option_value, text in options %}
+        <option value="{{ option_value }}"{% if option_value == value %} selected{% endif %}>{{ text }}</option>
+      {% endfor %}
+    </select>
+  {% else %}
+    <input id="{{ name }}"
+           name="{{ name }}"
+           type="{{ kind }}"
+           value="{{ value|default:'' }}"
+           data-testid="job-search-{{ name }}"
+           aria-describedby="{{ name }}-error"
+           {% if kind == "number" %}inputmode="numeric" min="0"{% else %}maxlength="100"{% endif %}>
+  {% endif %}
+  <p class="field-error" id="{{ name }}-error">{{ errors|default:'' }}</p>
+</div>

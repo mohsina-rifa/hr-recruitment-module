@@ -36,6 +36,49 @@
         <button type="button" class="button" x-on:click="cancel">Cancel</button>
       </div>
     </form>
+    <div class="card confirm"
+         x-show="closeOpen"
+         x-cloak
+         role="group"
+         aria-labelledby="close-prompt"
+         data-testid="close-job-confirm">
+      <p id="close-prompt" x-text="closePrompt"></p>
+      <div class="form-actions">
+        <button type="button"
+                class="button primary"
+                x-ref="confirmClose"
+                x-on:click="confirmClose"
+                x-bind:disabled="sending"
+                data-testid="close-job-confirm-button">Yes, close it now</button>
+        <button type="button"
+                class="button"
+                x-on:click="cancelClose"
+                data-testid="close-job-cancel-button">Keep it open</button>
+      </div>
+    </div>
+    <template x-if="reopenOpen">
+      <form class="card reopen-form"
+            x-on:submit.prevent="saveReopen"
+            novalidate
+            aria-labelledby="reopen-form-heading"
+            data-testid="reopen-job-form">
+        <h2 id="reopen-form-heading" x-text="reopenTitle">Reopen job</h2>
+        <div class="field-row">
+          {% include "partials/field.html" with name="deadline" id_prefix="reopen-" label="New deadline" kind="date" model="reopenForm.deadline" error_set="reopenErrors" %}
+          {% include "partials/field.html" with name="openings" id_prefix="reopen-" label="New openings (optional)" kind="number" model="reopenForm.openings" error_set="reopenErrors" %}
+        </div>
+        <div class="form-actions">
+          <button type="submit"
+                  class="button primary"
+                  x-bind:disabled="sending"
+                  data-testid="reopen-job-submit">Reopen job</button>
+          <button type="button"
+                  class="button"
+                  x-on:click="cancelReopen"
+                  data-testid="reopen-job-cancel">Cancel</button>
+        </div>
+      </form>
+    </template>
     {% if jobs %}
       <table class="jobs-table">
         <caption class="visually-hidden">All jobs, newest first</caption>
@@ -62,6 +105,9 @@
               <td data-label="Openings">{{ job.openings }}</td>
               <td data-label="Status">
                 <span class="status status-{{ job.status }}">{{ job.get_status_display }}</span>
+                {% if job.status == "published" and job.can_reopen %}
+                  <span class="status-note">Not taking applications</span>
+                {% endif %}
               </td>
               <td class="row-actions">
                 <button type="button"
@@ -75,6 +121,20 @@
                           x-on:click="publish"
                           x-bind:disabled="sending">Publish</button>
                 {% endif %}
+                {% if job.status == "published" %}
+                  <button type="button"
+                          class="button"
+                          data-job-id="{{ job.id }}"
+                          data-testid="close-job-button"
+                          x-on:click="startClose">Close now</button>
+                {% endif %}
+                {% if job.can_reopen %}
+                  <button type="button"
+                          class="button"
+                          data-job-id="{{ job.id }}"
+                          data-testid="reopen-job-button"
+                          x-on:click="startReopen">Reopen</button>
+                {% endif %}
               </td>
             </tr>
           {% endfor %}
@@ -82,8 +142,8 @@
       </table>
       <nav class="pagination" aria-label="Job pages">
         <span>Page {{ page.page }}, {{ page.count }} job{{ page.count|pluralize }}</span>
-        {% if previous_page %}<a href="?page={{ previous_page }}">Previous page</a>{% endif %}
-        {% if next_page %}<a href="?page={{ next_page }}">Next page</a>{% endif %}
+        {% if previous_url %}<a href="{{ previous_url }}">Previous page</a>{% endif %}
+        {% if next_url %}<a href="{{ next_url }}">Next page</a>{% endif %}
       </nav>
     {% else %}
       <div class="empty-state">

@@ -1,0 +1,68 @@
+{% extends "public/base.html" %}
+{% block title %}Open jobs{% endblock %}
+{% block content %}
+  <h1>Open jobs</h1>
+  <form class="card search-form"
+        method="get"
+        action="{% url 'job-list' %}"
+        novalidate
+        role="search"
+        aria-label="Search jobs"
+        data-testid="job-search-form">
+    {% include "public/search_field.html" with name="q" label="Keyword" kind="search" value=values.q errors=errors.q %}
+    <div class="field-row">
+      {% include "public/search_field.html" with name="department" label="Department" kind="select" value=values.department options=choices.department errors=errors.department %}
+      {% include "public/search_field.html" with name="location" label="Location" kind="select" value=values.location options=choices.location errors=errors.location %}
+      {% include "public/search_field.html" with name="employment_type" label="Employment type" kind="select" value=values.employment_type options=employment_types errors=errors.employment_type %}
+    </div>
+    <div class="field-row">
+      {% include "public/search_field.html" with name="salary_min" label="Minimum salary (BDT)" kind="number" value=values.salary_min errors=errors.salary_min %}
+      {% include "public/search_field.html" with name="salary_max" label="Maximum salary (BDT)" kind="number" value=values.salary_max errors=errors.salary_max %}
+    </div>
+    {% if values.ordering %}<input type="hidden" name="ordering" value="{{ values.ordering }}">{% endif %}
+    {% if values.page_size %}<input type="hidden" name="page_size" value="{{ values.page_size }}">{% endif %}
+    <div class="form-actions">
+      <button type="submit" class="button primary" data-testid="job-search-submit">Search</button>
+      {% if searched %}
+        <a class="button"
+           href="{% url 'job-list' %}"
+           data-testid="job-search-clear">Clear search</a>
+      {% endif %}
+    </div>
+  </form>
+  {% if errors %}
+    <div class="notice error" role="alert" data-testid="job-search-errors">
+      <p>Some search fields need fixing. Each message is shown beside its field.</p>
+      {% for name, message in list_errors %}<p id="{{ name }}-error">{{ message }}</p>{% endfor %}
+    </div>
+  {% else %}
+    <section aria-labelledby="results-heading">
+      <h2 id="results-heading">{{ page.count }} open job{{ page.count|pluralize }}</h2>
+      {% for job in jobs %}
+        <article class="card job-card" data-testid="job-card">
+          <h3 class="job-card-title" data-testid="job-card-title">
+            <a href="{% url 'job-page' job.id %}">{{ job.title }}</a>
+          </h3>
+          {% include "public/job_facts.html" with job=job %}
+        </article>
+      {% empty %}
+        <div class="empty-state" data-testid="job-list-empty">
+          {% if searched %}
+            <p>No open jobs match your search.</p>
+          {% else %}
+            <p>There are no open jobs right now. Please check again later.</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <nav class="pagination" aria-label="Result pages">
+        <span>Page {{ page.page }}</span>
+        {% if previous_url %}
+          <a href="{{ previous_url }}" data-testid="job-list-previous">Previous page</a>
+        {% endif %}
+        {% if next_url %}
+          <a href="{{ next_url }}" data-testid="job-list-next">Next page</a>
+        {% endif %}
+      </nav>
+    </section>
+  {% endif %}
+{% endblock %}

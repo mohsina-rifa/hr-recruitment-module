@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong{% endblock %}
+{% block content %}
+  <section class="card narrow" aria-labelledby="server-error-heading">
+    <h1 id="server-error-heading">Something went wrong</h1>
+    <p>Something went wrong on our side. Please try again later.</p>
+    <p>
+      <a href="/" data-testid="server-error-back-link">See all open jobs</a>
+    </p>
+  </section>
+{% endblock %}

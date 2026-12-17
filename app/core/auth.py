@@ -27,6 +27,13 @@ class SessionAuth(SessionAuthentication):
         return "Session"
 
     def enforce_csrf(self, request):
+        view = (getattr(request, "parser_context", None) or {}).get("view")
+        if getattr(view, "csrf_after_role", False):
+            # Checked by the CsrfChecked permission, after the role (see RoleBeforeCsrf).
+            return
+        self.check_csrf(request)
+
+    def check_csrf(self, request):
         try:
             super().enforce_csrf(request)
         except exceptions.PermissionDenied as exc:
@@ -45,6 +52,25 @@ class IsRecruiter(BasePermission):
 class IsInterviewer(BasePermission):
     def has_permission(self, request, view):
         return has_role(request.user, INTERVIEWER)
+
+
+class CsrfChecked(BasePermission):
+    def has_permission(self, request, view):
+        SessionAuth().check_csrf(request)
+        return True
+
+
+class RoleBeforeCsrf:
+    """View mixin for recruiter writes checked in the order 401, 403 role, 403 csrf_failed.
+
+    Session authentication normally checks CSRF while signing the user in, so an
+    interviewer without a token would get csrf_failed instead of forbidden (BR5.5).
+    `csrf_after_role` moves that check to `CsrfChecked`, after `IsRecruiter`; the two
+    are only ever set together here, so no view can skip the check.
+    """
+
+    csrf_after_role = True
+    permission_classes = [IsRecruiter, CsrfChecked]
 
 
 def staff_page_required(role: str):

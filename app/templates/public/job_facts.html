@@ -1,0 +1,48 @@
+{# The facts about a job, shared by the job list and the job page. Params: job, and detail (the job page also shows openings and how long the deadline lasts). #}
+<dl class="job-facts">
+  <div>
+    <dt>Department</dt>
+    <dd>
+      {{ job.department }}
+    </dd>
+  </div>
+  <div>
+    <dt>Location</dt>
+    <dd data-testid="job-card-location">
+      {{ job.location }}
+    </dd>
+  </div>
+  <div>
+    <dt>Type</dt>
+    <dd>
+      {{ job.get_employment_type_display }}
+    </dd>
+  </div>
+  <div>
+    <dt>Salary</dt>
+    <dd>
+      {{ job.salary_text }}
+    </dd>
+  </div>
+  {% if detail %}
+    <div>
+      <dt>Openings</dt>
+      <dd>
+        {{ job.openings }}
+      </dd>
+    </div>
+  {% endif %}
+  <div>
+    <dt>
+      {% if detail %}
+        Deadline
+      {% else %}
+        Apply by
+      {% endif %}
+    </dt>
+    <dd data-testid="job-card-deadline">
+      {{ job.deadline|date:"j F Y" }}
+      {% if detail %}(until midnight, Dhaka time){% endif %}
+    </dd>
+  </div>
+</dl>

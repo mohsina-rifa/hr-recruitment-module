@@ -27,3 +27,8 @@ def make_job(**overrides):
     if isinstance(fields["deadline"], str):
         fields["deadline"] = date.fromisoformat(fields["deadline"])
     return Job.objects.create(**fields)
+
+
+def make_published_job(published_at, **overrides):
+    """A published job as job seekers would see it; `published_at` sets the list order."""
+    return make_job(status="published", published_at=published_at, **overrides)

@@ -1,29 +1,32 @@
-{# One labelled form control with its error line. Params: name, label, kind, model, and optionally options, autocomplete. #}
-<div class="field">
-  <label for="{{ name }}">{{ label }}</label>
-  {% if kind == "textarea" %}
-    <textarea id="{{ name }}"
+{# One labelled form control with its error line. Params: name, label, kind, model, and optionally options, autocomplete, id_prefix (when one page has two fields of the same name) and error_set (the Alpine object holding the messages, default errors). #}
+{% with field_id=id_prefix|add:name messages=error_set|default:"errors" %}
+  <div class="field">
+    <label for="{{ field_id }}">{{ label }}</label>
+    {% if kind == "textarea" %}
+      <textarea id="{{ field_id }}"
+                name="{{ name }}"
+                rows="6"
+                x-model="{{ model }}"
+                aria-describedby="{{ field_id }}-error"></textarea>
+    {% elif kind == "select" %}
+      <select id="{{ field_id }}"
               name="{{ name }}"
-              rows="6"
               x-model="{{ model }}"
-              aria-describedby="{{ name }}-error"></textarea>
-  {% elif kind == "select" %}
-    <select id="{{ name }}"
-            name="{{ name }}"
-            x-model="{{ model }}"
-            aria-describedby="{{ name }}-error">
-      {% for value, text in options %}<option value="{{ value }}">{{ text }}</option>{% endfor %}
-    </select>
-  {% else %}
-    <input id="{{ name }}"
-           name="{{ name }}"
-           type="{{ kind }}"
-           x-model="{{ model }}"
-           aria-describedby="{{ name }}-error"
-           {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}>
-  {% endif %}
-  <p class="field-error"
-     id="{{ name }}-error"
-     x-show="errors.{{ name }}"
-     x-text="errors.{{ name }}"></p>
-</div>
+              aria-describedby="{{ field_id }}-error">
+        {% for value, text in options %}<option value="{{ value }}">{{ text }}</option>{% endfor %}
+      </select>
+    {% else %}
+      <input id="{{ field_id }}"
+             name="{{ name }}"
+             type="{{ kind }}"
+             x-model="{{ model }}"
+             aria-describedby="{{ field_id }}-error"
+             {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}>
+    {% endif %}
+    <p class="field-error"
+       id="{{ field_id }}-error"
+       data-testid="{{ field_id }}-error"
+       x-show="{{ messages }}.{{ name }}"
+       x-text="{{ messages }}.{{ name }}"></p>
+  </div>
+{% endwith %}

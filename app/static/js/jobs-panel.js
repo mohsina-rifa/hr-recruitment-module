@@ -39,6 +39,25 @@ export function canPublish(job) {
   return job.status === "draft";
 }
 
+export function canClose(job) {
+  return job.status === "published";
+}
+
+// The server decides whether a job still takes applications; it sends that as can_reopen.
+export function canReopen(job) {
+  return job.can_reopen === true;
+}
+
+// Openings left blank keeps the job's current number; anything typed goes to the server.
+export function buildReopenPayload(form) {
+  const payload = { deadline: String(form.deadline ?? "").trim() };
+  const openings = String(form.openings ?? "").trim();
+  if (openings !== "") {
+    payload.openings = WHOLE_NUMBER.test(openings) ? Number(openings) : openings;
+  }
+  return payload;
+}
+
 export function findJob(jobs, id) {
   return jobs.find((job) => String(job.id) === String(id));
 }
@@ -114,14 +133,95 @@ export function jobsPanel(api, jobs, reload) {
         this.message = "Only a draft job can be published.";
         return;
       }
+      await this.sendAction(`/api/v1/jobs/${job.id}/publish`);
+    },
+
+    // A state change with no form: reload on success, explain a refusal in the message line.
+    async sendAction(url, ...body) {
       this.sending = true;
-      const result = await api.post(`/api/v1/jobs/${job.id}/publish`);
+      const result = await api.post(url, ...body);
       this.sending = false;
       if (result.ok) {
         reload();
-        return;
+        return result;
       }
       this.message = errorSummary(result);
+      return result;
+    },
+
+    // Close now asks first, in the panel, because job seekers lose the job at once.
+    closeId: null,
+
+    get closeOpen() {
+      return this.closeId !== null;
+    },
+
+    get closePrompt() {
+      const job = findJob(this.jobs, this.closeId);
+      return job ? `Close "${job.title}" now? Job seekers can no longer apply.` : "";
+    },
+
+    startClose(event) {
+      const job = findJob(this.jobs, event.currentTarget.dataset.jobId);
+      this.message = "";
+      if (!job || !canClose(job)) {
+        this.message = "Only a published job can be closed.";
+        return;
+      }
+      this.closeId = job.id;
+      this.$nextTick?.(() => this.$refs.confirmClose.focus());
+    },
+
+    cancelClose() {
+      this.closeId = null;
+    },
+
+    async confirmClose() {
+      const jobId = this.closeId;
+      this.closeId = null;
+      await this.sendAction(`/api/v1/jobs/${jobId}/close`);
+    },
+
+    reopenId: null,
+    reopenForm: { deadline: "", openings: "" },
+    reopenErrors: {},
+
+    get reopenOpen() {
+      return this.reopenId !== null;
+    },
+
+    get reopenTitle() {
+      const job = findJob(this.jobs, this.reopenId);
+      return job ? `Reopen "${job.title}"` : "Reopen job";
+    },
+
+    startReopen(event) {
+      const job = findJob(this.jobs, event.currentTarget.dataset.jobId);
+      this.message = "";
+      if (!job || !canReopen(job)) {
+        this.message = "Only a job that no longer takes applications can be reopened.";
+        return;
+      }
+      this.reopenId = job.id;
+      this.reopenForm = { deadline: "", openings: "" };
+      this.reopenErrors = {};
+    },
+
+    cancelReopen() {
+      this.reopenId = null;
+      this.reopenErrors = {};
+    },
+
+    async saveReopen() {
+      const result = await this.sendAction(
+        `/api/v1/jobs/${this.reopenId}/reopen`,
+        buildReopenPayload(this.reopenForm),
+      );
+      if (!result.ok) {
+        // The form stays open with each message beside its field.
+        this.reopenErrors = fieldMessages(result.fields);
+        this.message = result.message;
+      }
     },
   };
 }

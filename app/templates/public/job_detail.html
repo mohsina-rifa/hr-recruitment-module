@@ -1,0 +1,39 @@
+{% extends "public/base.html" %}
+{% block title %}{{ job.title }}{% endblock %}
+{% block content %}
+  <article class="card job-detail" aria-labelledby="job-title">
+    {% if not job.is_open %}
+      <div class="notice closed" role="status" data-testid="job-closed-notice">
+        {% if job.closed_reason == "closed_by_recruiter" %}
+          <p>
+            <strong>This job was closed by the recruiter.</strong> Applications are no longer accepted.
+          </p>
+        {% elif job.closed_reason == "deadline_passed" %}
+          <p>
+            <strong>Applications closed on {{ job.deadline|date:"j F Y" }}.</strong> The deadline has passed.
+          </p>
+        {% else %}
+          <p>
+            <strong>All openings are filled.</strong> Applications are no longer accepted.
+          </p>
+        {% endif %}
+      </div>
+    {% endif %}
+    <h1 id="job-title">{{ job.title }}</h1>
+    {% include "public/job_facts.html" with job=job detail=True %}
+    <h2>About the job</h2>
+    <p class="job-description">{{ job.description|linebreaksbr }}</p>
+    {% if job.is_open %}
+      <section id="apply"
+               class="apply-section"
+               aria-labelledby="apply-heading"
+               data-testid="job-apply-section">
+        <h2 id="apply-heading">Apply for this job</h2>
+        <p>Applications are open until the end of {{ job.deadline|date:"j F Y" }}, Dhaka time.</p>
+      </section>
+    {% endif %}
+    <p>
+      <a href="{% url 'job-list' %}" data-testid="job-back-link">Back to all open jobs</a>
+    </p>
+  </article>
+{% endblock %}

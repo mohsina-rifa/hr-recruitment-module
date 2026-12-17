@@ -50,7 +50,13 @@ class Job(models.Model):
             models.Index(
                 fields=["status", "-published_at", "-id"],
                 name="job_public_list",
-            )
+            ),
+            # The public open-job filter (status, deadline today or later) and its
+            # newest-first order, served together (NFR8.4).
+            models.Index(
+                fields=["status", "deadline", "published_at"],
+                name="job_open_filter",
+            ),
         ]
 
     def __str__(self):

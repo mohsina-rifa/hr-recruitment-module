@@ -314,3 +314,20 @@ def test_jobs_panel_lists_existing_jobs_with_their_status_in_words(recruiter_cli
     assert "Listed job" in html
     assert "Draft" in html
     assert "No jobs yet" not in html
+
+
+@pytest.mark.parametrize("page", ["two", "0", "-3", "999"])
+def test_jobs_panel_page_fallback_shows_the_first_page_for_a_bad_or_out_of_range_page(
+    recruiter_client, page
+):
+    for number in range(21):
+        make_job(title=f"Job {number:02d}")
+
+    response = recruiter_client.get("/recruiter/", {"page": page})
+
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "Page 1, 21 jobs" in html
+    assert "Job 20" in html
+    assert "No jobs yet" not in html
+    assert 'href="?page=2"' in html

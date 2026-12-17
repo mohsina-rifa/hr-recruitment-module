@@ -13,7 +13,7 @@ cp .env.example .env
 docker compose up
 ```
 
-Then open <http://localhost:8000/login>.
+Then open <http://localhost:8000/> for the public job list (search, filters and each job's own page at `/jobs/<id>`; they work with JavaScript turned off), or <http://localhost:8000/login> for staff.
 
 On start the app container applies the migrations, loads the invented seed data (only when `SEED_ON_START=true`, and only what is missing), collects the static files and starts gunicorn. The health check is <http://localhost:8000/api/v1/health>.
 
@@ -29,7 +29,7 @@ All seed users are invented. Their password is the value of `SEED_USER_PASSWORD`
 | `farhana@acme.example` | Interviewer |
 | `rakib@acme.example` | Interviewer |
 
-The seed also adds three published jobs, one of them written in Bangla.
+The seed also adds three open published jobs, one of them written in Bangla, one job the recruiter closed by hand and one whose deadline has passed. Jobs are seeded only when the database holds no job yet, so a database seeded by an older version keeps its jobs; to start again from the seed data, run `docker compose down -v` and then `docker compose up` (this deletes everything in the database).
 
 ## Run the tests
 

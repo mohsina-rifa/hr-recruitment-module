@@ -224,6 +224,72 @@ textarea {
   padding-top: var(--gap);
 }
 
+.status-note {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Public job pages. Long words (for example a long Bangla title) wrap instead of
+   pushing the page wider than a 360 px screen. */
+.job-card,
+.job-detail {
+  overflow-wrap: anywhere;
+}
+
+.job-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.job-card a,
+.page a {
+  color: var(--primary);
+}
+
+.job-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem var(--gap);
+  margin: 0 0 var(--gap);
+}
+
+.job-facts dt {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.job-facts dd {
+  margin: 0;
+}
+
+.job-description {
+  white-space: normal;
+}
+
+/* A notice says its meaning in words; the border only repeats it. */
+.notice.closed {
+  border-left: 4px solid var(--error);
+  background: var(--background);
+  padding: 0.75rem var(--gap);
+  margin-bottom: var(--gap);
+}
+
+.notice.closed p,
+.notice.error p {
+  margin: 0;
+}
+
+.apply-section {
+  border-top: 1px solid var(--border);
+  padding-top: var(--gap);
+}
+
+.confirm p {
+  margin-top: 0;
+}
+
 /* Phones: each table row becomes a stacked card with its column name beside each value. */
 @media (max-width: 640px) {
   .jobs-table thead {
