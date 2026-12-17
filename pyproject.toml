@@ -1,0 +1,75 @@
+[project]
+name = "acme-recruitment"
+version = "0.1.0"
+description = "Acme Digital Recruitment System: job posts, applications, interviews and offers"
+requires-python = ">=3.13"
+dependencies = [
+  "django>=5.2,<5.3",
+  "djangorestframework>=3.18,<3.19",
+  "drf-spectacular>=0.30,<0.31",
+  "psycopg[binary]>=3.3,<3.4",
+  "gunicorn>=27,<28",
+  "whitenoise>=6.12,<6.13",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=9",
+  "pytest-django>=4.14",
+  "pytest-cov>=7.1",
+  "ruff>=0.17",
+  "djlint>=1.54",
+  "pip-audit>=2.10",
+  "uv>=0.9",
+]
+
+[tool.ruff]
+src = ["app"]
+# Python under app/ only: the formatter would otherwise rewrite code samples
+# inside the approved Markdown documents.
+include = ["app/**/*.py"]
+target-version = "py313"
+line-length = 100
+# Kept outside the source tree because .gitignore does not list tool caches.
+cache-dir = "build/ruff-cache"
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # pyflakes
+  "I",   # import order
+  "B",   # bugbear
+  "UP",  # pyupgrade
+  "C90", # mccabe complexity
+  "DJ",  # Django
+  "SIM", # simplify
+  "T20", # leftover print calls
+  "ERA", # commented-out code
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+pythonpath = ["app"]
+testpaths = ["app"]
+cache_dir = "build/pytest-cache"
+addopts = "--cov=app --cov-report=term-missing --cov-report=html:coverage/python --cov-report=xml:coverage/python/coverage.xml --cov-fail-under=80"
+
+[tool.coverage.run]
+data_file = "coverage/.coverage"
+source = ["app"]
+omit = [
+  "*/migrations/*",
+  "*/tests/*",
+  "app/conftest.py",
+  "app/manage.py",
+  "app/config/wsgi.py",
+]
+
+[tool.djlint]
+profile = "django"
+indent = 2
+max_line_length = 120

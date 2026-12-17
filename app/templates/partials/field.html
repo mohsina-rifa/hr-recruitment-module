@@ -1,0 +1,29 @@
+{# One labelled form control with its error line. Params: name, label, kind, model, and optionally options, autocomplete. #}
+<div class="field">
+  <label for="{{ name }}">{{ label }}</label>
+  {% if kind == "textarea" %}
+    <textarea id="{{ name }}"
+              name="{{ name }}"
+              rows="6"
+              x-model="{{ model }}"
+              aria-describedby="{{ name }}-error"></textarea>
+  {% elif kind == "select" %}
+    <select id="{{ name }}"
+            name="{{ name }}"
+            x-model="{{ model }}"
+            aria-describedby="{{ name }}-error">
+      {% for value, text in options %}<option value="{{ value }}">{{ text }}</option>{% endfor %}
+    </select>
+  {% else %}
+    <input id="{{ name }}"
+           name="{{ name }}"
+           type="{{ kind }}"
+           x-model="{{ model }}"
+           aria-describedby="{{ name }}-error"
+           {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}>
+  {% endif %}
+  <p class="field-error"
+     id="{{ name }}-error"
+     x-show="errors.{{ name }}"
+     x-text="errors.{{ name }}"></p>
+</div>

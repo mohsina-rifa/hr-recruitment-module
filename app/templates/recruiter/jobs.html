@@ -1,0 +1,97 @@
+{% extends "recruiter/base.html" %}
+{% block title %}Jobs{% endblock %}
+{% block panel %}
+  <section class="panel" x-data="jobsPanel" aria-labelledby="jobs-heading">
+    <div class="panel-header">
+      <h1 id="jobs-heading">Jobs</h1>
+      {% if jobs %}
+        <button type="button" class="button primary" x-on:click="startCreate">Create job</button>
+      {% endif %}
+    </div>
+    <p class="notice error" role="alert" x-show="message" x-text="message"></p>
+    <form class="card job-form"
+          x-show="formOpen"
+          x-cloak
+          x-on:submit.prevent="save"
+          novalidate
+          aria-labelledby="job-form-heading">
+      <h2 id="job-form-heading" x-text="formTitle">Create job</h2>
+      {% include "partials/field.html" with name="title" label="Title" kind="text" model="form.title" %}
+      {% include "partials/field.html" with name="description" label="Description" kind="textarea" model="form.description" %}
+      <div class="field-row">
+        {% include "partials/field.html" with name="department" label="Department" kind="text" model="form.department" %}
+        {% include "partials/field.html" with name="location" label="Location" kind="text" model="form.location" %}
+      </div>
+      <div class="field-row">
+        {% include "partials/field.html" with name="employment_type" label="Employment type" kind="select" model="form.employment_type" options=employment_types %}
+        {% include "partials/field.html" with name="openings" label="Openings" kind="number" model="form.openings" %}
+      </div>
+      <div class="field-row">
+        {% include "partials/field.html" with name="salary_min" label="Minimum salary (BDT)" kind="number" model="form.salary_min" %}
+        {% include "partials/field.html" with name="salary_max" label="Maximum salary (BDT)" kind="number" model="form.salary_max" %}
+      </div>
+      {% include "partials/field.html" with name="deadline" label="Deadline" kind="date" model="form.deadline" %}
+      <div class="form-actions">
+        <button type="submit" class="button primary" x-bind:disabled="sending">Save job</button>
+        <button type="button" class="button" x-on:click="cancel">Cancel</button>
+      </div>
+    </form>
+    {% if jobs %}
+      <table class="jobs-table">
+        <caption class="visually-hidden">All jobs, newest first</caption>
+        <thead>
+          <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Department</th>
+            <th scope="col">Location</th>
+            <th scope="col">Deadline</th>
+            <th scope="col">Openings</th>
+            <th scope="col">Status</th>
+            <th scope="col">
+              <span class="visually-hidden">Actions</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for job in jobs %}
+            <tr>
+              <td data-label="Title">{{ job.title }}</td>
+              <td data-label="Department">{{ job.department }}</td>
+              <td data-label="Location">{{ job.location }}</td>
+              <td data-label="Deadline">{{ job.deadline|date:"j M Y" }}</td>
+              <td data-label="Openings">{{ job.openings }}</td>
+              <td data-label="Status">
+                <span class="status status-{{ job.status }}">{{ job.get_status_display }}</span>
+              </td>
+              <td class="row-actions">
+                <button type="button"
+                        class="button"
+                        data-job-id="{{ job.id }}"
+                        x-on:click="startEdit">Edit</button>
+                {% if job.status == "draft" %}
+                  <button type="button"
+                          class="button primary"
+                          data-job-id="{{ job.id }}"
+                          x-on:click="publish"
+                          x-bind:disabled="sending">Publish</button>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <nav class="pagination" aria-label="Job pages">
+        <span>Page {{ page.page }}, {{ page.count }} job{{ page.count|pluralize }}</span>
+        {% if previous_page %}<a href="?page={{ previous_page }}">Previous page</a>{% endif %}
+        {% if next_page %}<a href="?page={{ next_page }}">Next page</a>{% endif %}
+      </nav>
+    {% else %}
+      <div class="empty-state">
+        <h2>No jobs yet</h2>
+        <p>Create the first job post. It stays a draft until you publish it.</p>
+        <button type="button" class="button primary" x-on:click="startCreate">Create job</button>
+      </div>
+    {% endif %}
+    {{ jobs_data|json_script:"jobs-data" }}
+  </section>
+{% endblock %}

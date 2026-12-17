@@ -1,0 +1,64 @@
+"""Session sign-in for the API, role checks, and the guard for staff pages."""
+
+from functools import wraps
+
+from django.contrib.auth.views import redirect_to_login
+from django.core.exceptions import PermissionDenied
+from rest_framework import exceptions
+from rest_framework.authentication import SessionAuthentication
+from rest_framework.permissions import BasePermission
+
+from core.errors import CSRF_MESSAGE, CsrfFailed
+
+RECRUITER = "recruiter"
+INTERVIEWER = "interviewer"
+HOME_BY_ROLE = {RECRUITER: "/recruiter/", INTERVIEWER: "/my/interviews"}
+
+
+class SessionAuth(SessionAuthentication):
+    """DRF session authentication that answers 401, not 403, when nobody is signed in.
+
+    DRF turns "not signed in" into 403 when the authenticator offers no
+    WWW-Authenticate value; naming one keeps 401 for that case and 403 for the
+    wrong role (SRS Authentication and Authorisation).
+    """
+
+    def authenticate_header(self, request):
+        return "Session"
+
+    def enforce_csrf(self, request):
+        try:
+            super().enforce_csrf(request)
+        except exceptions.PermissionDenied as exc:
+            raise CsrfFailed(CSRF_MESSAGE) from exc
+
+
+def has_role(user, role: str) -> bool:
+    return bool(user and user.is_authenticated and getattr(user, "role", None) == role)
+
+
+class IsRecruiter(BasePermission):
+    def has_permission(self, request, view):
+        return has_role(request.user, RECRUITER)
+
+
+class IsInterviewer(BasePermission):
+    def has_permission(self, request, view):
+        return has_role(request.user, INTERVIEWER)
+
+
+def staff_page_required(role: str):
+    """Page guard: signed-out visitors go to /login, the other role gets 403."""
+
+    def decorator(view):
+        @wraps(view)
+        def wrapper(request, *args, **kwargs):
+            if not request.user.is_authenticated:
+                return redirect_to_login(request.get_full_path())
+            if not has_role(request.user, role):
+                raise PermissionDenied
+            return view(request, *args, **kwargs)
+
+        return wrapper
+
+    return decorator

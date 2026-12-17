@@ -1,0 +1,20 @@
+{
+  "name": "acme-recruitment-web",
+  "private": true,
+  "description": "Unit tests and lint for the browser code in app/static/js",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "lint": "cd .. && eslint --config web/eslint.config.js --max-warnings 0 app/static/js web",
+    "duplication": "jscpd --config ../.jscpd.json"
+  },
+  "devDependencies": {
+    "@alpinejs/csp": "3.17.6",
+    "@eslint/js": "10.0.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "jscpd": "5.4.3",
+    "vitest": "5.1.2"
+  }
+}

@@ -31,7 +31,7 @@ Every Unit is `service`: it adds models, migrations, services, API endpoints, pa
   - Audit: append-only `AuditEntry` and `record()`.
   - Jobs: create and edit drafts, publish with the Dhaka-date check, job row lock helper.
   - The import-cycle test required by ADR-002.
-  - Temporary opening counts (R-02): U1 creates `hired_count(job_id)` in the Applications area's `selectors` and `reserved_count(job_id, now)` in the Offers area's `selectors`, each returning 0, so the is-open and opening-limit rules run in the real app from U1 onward. A unit test checks that both return 0 and that Jobs calls them. Each carries a comment naming the Unit that replaces it.
+  - Temporary opening counts (R-02): U1 creates `hired_count(job_id)` in the Applications area's `selectors` and `reserved_count(job_id, now)` in the Offers area's `selectors`, each returning 0, so the opening-limit rule runs in the real app from U1 onward (the is-open rule that also uses them is built in U2). A unit test checks that both return 0 and that Jobs calls them for the openings floor. Each carries a comment naming the Unit that replaces it.
 - **Boundaries:** No public job pages, no applications. Four U1 criteria need later Units and are deferred (Deferred Test Dependencies in `stories.md`, QA checkpoint QC1):
 
   | Criterion | Completed in | Covered meanwhile by |
@@ -48,6 +48,7 @@ Every Unit is `service`: it adds models, migrations, services, API endpoints, pa
 - **Components touched:** Jobs (public part, is-open rule, reopen), Core (paging).
 - **Responsibilities:** Public list and job page templates; keyword search (Bangla and English, case-insensitive), department, location, type and overlapping salary filters in the URL; the is-open rule evaluated on every read (deadline at 18:00 UTC on D); close and reopen with audit entries.
 - **Closes from earlier Units:** named tests for AC1.1.1 and AC1.5.1 (US2.1) and AC1.4.7 (US2.3).
+- **Carried from U1 review (2026-12-17):** builds `job_is_open(job, now, hired)` (removed from U1 as unused) and NFC-normalised comparison for keyword search (NFR4.1, NFR14.1); extends U1's `public_jobs(now)`.
 - **Seed:** adds closed jobs through the Jobs services.
 - **Boundaries:** AC2.4.5 is completed in U4, and AC2.3.5 and AC2.5.3 in U6; unit tests with injected counts cover them meanwhile. The opening counts are still the U1 zero versions.
 

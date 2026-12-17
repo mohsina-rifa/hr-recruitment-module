@@ -1,0 +1,15 @@
+# The image needs only the Django app and its lock file; everything else stays out.
+*
+!app/
+!requirements.txt
+
+# Never sent to the build, even if the allow-list above changes.
+.git
+.env
+**/.env
+**/node_modules
+**/__pycache__
+**/*.pyc
+.venv
+build
+coverage

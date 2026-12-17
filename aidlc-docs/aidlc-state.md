@@ -60,11 +60,46 @@
 
 - **Construction Verification Command**: make test
 
-- **Parked**: 2026-12-15T04:52:19Z
+
+
+
+- **Unit Ownership**: solo
+
+- **Skeleton Stance**: off
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+- **Parked**: 2026-12-17T03:55:50Z
 
 - **Parked At Stage**: functional-design
-
-- **Parked By**: person
 
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
@@ -126,7 +161,9 @@
 - **Current Stage**: functional-design
 - **Next Stage**: nfr-requirements
 - **Status**: Running
-- **Last Updated**: 2026-12-15T04:52:19Z
+- **Last Updated**: 2026-12-17T03:55:50Z
+
+- **Construction Autonomy Mode**: gated
 
 ## Session Resume Point
 - **Last Completed Stage**: delivery-planning

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block header_actions %}
+  <nav class="site-nav" aria-label="Recruiter screen">
+    <a href="{% url 'recruiter' %}" aria-current="page">Jobs</a>
+  </nav>
+  {% include "partials/sign_out.html" %}
+{% endblock %}
+{% block content %}
+  {% block panel %}{% endblock %}
+{% endblock %}

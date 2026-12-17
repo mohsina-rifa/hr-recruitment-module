@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+  <section class="card narrow" aria-labelledby="sign-in-heading">
+    <h1 id="sign-in-heading">Sign in</h1>
+    <p>For recruiters and interviewers.</p>
+    <form x-data="loginForm" x-on:submit.prevent="submit" novalidate>
+      <p class="notice error" role="alert" x-show="message" x-text="message"></p>
+      {% include "partials/field.html" with name="email" label="Email" kind="email" model="email" autocomplete="username" %}
+      {% include "partials/field.html" with name="password" label="Password" kind="password" model="password" autocomplete="current-password" %}
+      <button type="submit" class="button primary" x-bind:disabled="sending">Sign in</button>
+    </form>
+  </section>
+{% endblock %}

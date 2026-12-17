@@ -1,0 +1,250 @@
+/* One stylesheet for every screen: plain colours, readable from 360 px wide. */
+:root {
+  --text: #1f2933;
+  --muted: #52606d;
+  --background: #f5f7fa;
+  --surface: #ffffff;
+  --border: #cbd2d9;
+  --primary: #1d4ed8;
+  --primary-text: #ffffff;
+  --error: #b42318;
+  --success: #067647;
+  --focus: #f59e0b;
+  --radius: 6px;
+  --gap: 1rem;
+  --font: "Noto Sans", "Noto Sans Bengali", "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--background);
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+
+.skip-link:focus {
+  left: var(--gap);
+  top: var(--gap);
+  padding: 0.5rem;
+  background: var(--surface);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap);
+  padding: 0.75rem var(--gap);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-weight: 700;
+  margin-right: auto;
+}
+
+.site-nav a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.sign-out {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--gap);
+}
+
+.card,
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--gap);
+  margin-bottom: var(--gap);
+}
+
+.narrow {
+  max-width: 26rem;
+  margin: 2rem auto;
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+}
+
+h1,
+h2 {
+  margin: 0 0 0.75rem;
+  line-height: 1.25;
+}
+
+.field {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-direction: column;
+  margin-bottom: var(--gap);
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.field-error,
+.notice.error {
+  color: var(--error);
+  margin: 0.25rem 0 0;
+}
+
+.field-error:empty,
+.notice:empty {
+  display: none;
+}
+
+.button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.button.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.form-actions,
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.jobs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.jobs-table th,
+.jobs-table td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.status {
+  font-weight: 600;
+}
+
+.status-published {
+  color: var(--success);
+}
+
+.status-closed {
+  color: var(--muted);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem var(--gap);
+  color: var(--muted);
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  padding-top: var(--gap);
+}
+
+/* Phones: each table row becomes a stacked card with its column name beside each value. */
+@media (max-width: 640px) {
+  .jobs-table thead {
+    position: absolute;
+    left: -999px;
+  }
+
+  .jobs-table tr {
+    display: block;
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 0;
+  }
+
+  .jobs-table td {
+    display: block;
+    border: 0;
+    padding: 0.25rem 0;
+  }
+
+  .jobs-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+  }
+}

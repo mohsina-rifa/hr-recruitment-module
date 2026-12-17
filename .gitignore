@@ -78,3 +78,7 @@ team-fullstack.txt
 # AI-DLC local framework and runtime records
 /aidlc/
 /.aidlc/
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]

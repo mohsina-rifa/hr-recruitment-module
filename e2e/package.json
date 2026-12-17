@@ -1,0 +1,12 @@
+{
+  "name": "acme-recruitment-e2e",
+  "private": true,
+  "description": "Browser tests for the main flows; the config starts the app",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

@@ -1,0 +1,7 @@
+<div class="sign-out" x-data="signOut">
+  <button type="button"
+          class="button"
+          x-on:click="submit"
+          x-bind:disabled="sending">Sign out</button>
+  <p class="notice error" role="alert" x-show="message" x-text="message"></p>
+</div>

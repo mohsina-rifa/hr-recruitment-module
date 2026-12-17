@@ -1,0 +1,13 @@
+{
+  "threshold": 5,
+  "minTokens": 50,
+  "reporters": ["console"],
+  "path": ["app", "web/tests", "web/vitest.config.js", "e2e/tests", "e2e/playwright.config.ts"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/migrations/**",
+    "**/static/lib/**",
+    "**/__pycache__/**"
+  ],
+  "gitignore": true
+}

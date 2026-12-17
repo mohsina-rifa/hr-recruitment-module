@@ -1,0 +1,611 @@
+openapi: 3.0.3
+info:
+  title: Acme Digital Recruitment API
+  version: '1'
+paths:
+  /api/v1/auth/login:
+    post:
+      operationId: auth_login
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      security:
+      - session: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignedIn'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
+  /api/v1/auth/logout:
+    post:
+      operationId: auth_logout
+      tags:
+      - auth
+      security:
+      - session: []
+      responses:
+        '204':
+          description: No response body
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+  /api/v1/auth/me:
+    get:
+      operationId: auth_me
+      tags:
+      - auth
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+  /api/v1/health:
+    get:
+      operationId: health
+      tags:
+      - health
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Database unavailable
+  /api/v1/jobs:
+    get:
+      operationId: jobs_list
+      parameters:
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: Page number, from 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+        description: Jobs per page, 1 to 100 (default 20)
+      tags:
+      - jobs
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobPage'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
+    post:
+      operationId: jobs_create
+      tags:
+      - jobs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JobRequest'
+        required: true
+      security:
+      - session: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
+  /api/v1/jobs/{job_id}:
+    get:
+      operationId: jobs_read
+      parameters:
+      - in: path
+        name: job_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - jobs
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+    patch:
+      operationId: jobs_edit
+      parameters:
+      - in: path
+        name: job_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - jobs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedJobRequest'
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
+  /api/v1/jobs/{job_id}/publish:
+    post:
+      operationId: jobs_publish
+      parameters:
+      - in: path
+        name: job_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - jobs
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict with the current state
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
+components:
+  schemas:
+    EmploymentTypeEnum:
+      enum:
+      - permanent
+      - contract
+      type: string
+      description: |-
+        * `permanent` - Permanent
+        * `contract` - Contract
+    Error:
+      type: object
+      description: Describes the shared error body in the schema; never used to build
+        a response.
+      properties:
+        status:
+          type: integer
+        code:
+          type: string
+        message:
+          type: string
+        request_id:
+          type: string
+        fields:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+      required:
+      - code
+      - message
+      - request_id
+      - status
+    Health:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+      - status
+    Job:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 150
+        description:
+          type: string
+          maxLength: 10000
+        department:
+          type: string
+          maxLength: 100
+        location:
+          type: string
+          maxLength: 100
+        employment_type:
+          $ref: '#/components/schemas/EmploymentTypeEnum'
+        salary_min:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          description: BDT
+        salary_max:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          description: BDT
+        openings:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+        deadline:
+          type: string
+          format: date
+          description: Dhaka calendar date; open until 18:00 UTC that day
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - deadline
+      - department
+      - description
+      - employment_type
+      - id
+      - location
+      - openings
+      - published_at
+      - salary_max
+      - salary_min
+      - status
+      - title
+      - updated_at
+    JobPage:
+      type: object
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+          maximum: 100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Job'
+      required:
+      - count
+      - page
+      - page_size
+      - results
+    JobRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        description:
+          type: string
+          minLength: 1
+          maxLength: 10000
+        department:
+          type: string
+          minLength: 1
+          maxLength: 100
+        location:
+          type: string
+          minLength: 1
+          maxLength: 100
+        employment_type:
+          $ref: '#/components/schemas/EmploymentTypeEnum'
+        salary_min:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          description: BDT
+        salary_max:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          description: BDT
+        openings:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+        deadline:
+          type: string
+          format: date
+          description: Dhaka calendar date; open until 18:00 UTC that day
+      required:
+      - deadline
+      - department
+      - description
+      - employment_type
+      - location
+      - openings
+      - salary_max
+      - salary_min
+      - title
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          minLength: 1
+          maxLength: 254
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+      required:
+      - email
+      - password
+    PatchedJobRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        description:
+          type: string
+          minLength: 1
+          maxLength: 10000
+        department:
+          type: string
+          minLength: 1
+          maxLength: 100
+        location:
+          type: string
+          minLength: 1
+          maxLength: 100
+        employment_type:
+          $ref: '#/components/schemas/EmploymentTypeEnum'
+        salary_min:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          description: BDT
+        salary_max:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          description: BDT
+        openings:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+        deadline:
+          type: string
+          format: date
+          description: Dhaka calendar date; open until 18:00 UTC that day
+    RoleEnum:
+      enum:
+      - recruiter
+      - interviewer
+      type: string
+      description: |-
+        * `recruiter` - Recruiter
+        * `interviewer` - Interviewer
+    SignedIn:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        full_name:
+          type: string
+          maxLength: 200
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        redirect:
+          type: string
+          description: Where this role's screen is
+      required:
+      - full_name
+      - id
+      - redirect
+      - role
+    StatusEnum:
+      enum:
+      - draft
+      - published
+      - closed
+      type: string
+      description: |-
+        * `draft` - Draft
+        * `published` - Published
+        * `closed` - Closed
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        full_name:
+          type: string
+          maxLength: 200
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+      required:
+      - full_name
+      - id
+      - role
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: sessionid

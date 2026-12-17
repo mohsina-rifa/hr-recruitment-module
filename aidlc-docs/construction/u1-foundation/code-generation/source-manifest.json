@@ -1,0 +1,370 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-foundation",
+  "version": 1,
+  "writes": [
+    {
+      "path": ".dockerignore"
+    },
+    {
+      "path": ".env.example"
+    },
+    {
+      "path": ".jscpd.json"
+    },
+    {
+      "path": "Dockerfile"
+    },
+    {
+      "path": "Makefile"
+    },
+    {
+      "path": "README.md"
+    },
+    {
+      "path": "docker-compose.yml"
+    },
+    {
+      "path": "openapi.yaml"
+    },
+    {
+      "path": "pyproject.toml"
+    },
+    {
+      "path": "requirements.txt"
+    },
+    {
+      "path": "requirements-dev.txt"
+    },
+    {
+      "path": "app/manage.py"
+    },
+    {
+      "path": "app/entrypoint.sh"
+    },
+    {
+      "path": "app/conftest.py"
+    },
+    {
+      "path": "app/config/__init__.py"
+    },
+    {
+      "path": "app/config/settings.py"
+    },
+    {
+      "path": "app/config/urls.py"
+    },
+    {
+      "path": "app/config/wsgi.py"
+    },
+    {
+      "path": "app/core/__init__.py"
+    },
+    {
+      "path": "app/core/api.py"
+    },
+    {
+      "path": "app/core/apps.py"
+    },
+    {
+      "path": "app/core/auth.py"
+    },
+    {
+      "path": "app/core/errors.py"
+    },
+    {
+      "path": "app/core/locking.py"
+    },
+    {
+      "path": "app/core/logging.py"
+    },
+    {
+      "path": "app/core/middleware.py"
+    },
+    {
+      "path": "app/core/pagination.py"
+    },
+    {
+      "path": "app/core/schema.py"
+    },
+    {
+      "path": "app/core/serializers.py"
+    },
+    {
+      "path": "app/core/time.py"
+    },
+    {
+      "path": "app/core/migrations/__init__.py"
+    },
+    {
+      "path": "app/core/migrations/0001_btree_gist.py"
+    },
+    {
+      "path": "app/core/tests/__init__.py"
+    },
+    {
+      "path": "app/core/tests/support.py"
+    },
+    {
+      "path": "app/core/tests/urls.py"
+    },
+    {
+      "path": "app/core/tests/test_import_cycles.py"
+    },
+    {
+      "path": "app/core/tests/test_locking.py"
+    },
+    {
+      "path": "app/core/tests/test_runner_smoke.py"
+    },
+    {
+      "path": "app/core/tests/test_us1_1_start.py"
+    },
+    {
+      "path": "app/core/tests/test_us1_3_access.py"
+    },
+    {
+      "path": "app/core/tests/unit/__init__.py"
+    },
+    {
+      "path": "app/core/tests/unit/test_errors.py"
+    },
+    {
+      "path": "app/core/tests/unit/test_logging_filter.py"
+    },
+    {
+      "path": "app/core/tests/unit/test_pagination.py"
+    },
+    {
+      "path": "app/core/tests/unit/test_time.py"
+    },
+    {
+      "path": "app/accounts/__init__.py"
+    },
+    {
+      "path": "app/accounts/api.py"
+    },
+    {
+      "path": "app/accounts/apps.py"
+    },
+    {
+      "path": "app/accounts/models.py"
+    },
+    {
+      "path": "app/accounts/seed.py"
+    },
+    {
+      "path": "app/accounts/serializers.py"
+    },
+    {
+      "path": "app/accounts/views.py"
+    },
+    {
+      "path": "app/accounts/management/__init__.py"
+    },
+    {
+      "path": "app/accounts/management/commands/__init__.py"
+    },
+    {
+      "path": "app/accounts/management/commands/seed.py"
+    },
+    {
+      "path": "app/accounts/migrations/__init__.py"
+    },
+    {
+      "path": "app/accounts/migrations/0001_initial.py"
+    },
+    {
+      "path": "app/accounts/tests/__init__.py"
+    },
+    {
+      "path": "app/accounts/tests/test_us1_2_sign_in.py"
+    },
+    {
+      "path": "app/audit/__init__.py"
+    },
+    {
+      "path": "app/audit/apps.py"
+    },
+    {
+      "path": "app/audit/models.py"
+    },
+    {
+      "path": "app/audit/services.py"
+    },
+    {
+      "path": "app/audit/migrations/__init__.py"
+    },
+    {
+      "path": "app/audit/migrations/0001_initial.py"
+    },
+    {
+      "path": "app/audit/tests/__init__.py"
+    },
+    {
+      "path": "app/audit/tests/test_audit.py"
+    },
+    {
+      "path": "app/jobs/__init__.py"
+    },
+    {
+      "path": "app/jobs/api.py"
+    },
+    {
+      "path": "app/jobs/apps.py"
+    },
+    {
+      "path": "app/jobs/models.py"
+    },
+    {
+      "path": "app/jobs/rules.py"
+    },
+    {
+      "path": "app/jobs/seed.py"
+    },
+    {
+      "path": "app/jobs/selectors.py"
+    },
+    {
+      "path": "app/jobs/serializers.py"
+    },
+    {
+      "path": "app/jobs/services.py"
+    },
+    {
+      "path": "app/jobs/views.py"
+    },
+    {
+      "path": "app/jobs/migrations/__init__.py"
+    },
+    {
+      "path": "app/jobs/migrations/0001_initial.py"
+    },
+    {
+      "path": "app/jobs/tests/__init__.py"
+    },
+    {
+      "path": "app/jobs/tests/factories.py"
+    },
+    {
+      "path": "app/jobs/tests/test_concurrency.py"
+    },
+    {
+      "path": "app/jobs/tests/test_us1_4_jobs.py"
+    },
+    {
+      "path": "app/jobs/tests/test_us1_5_publish.py"
+    },
+    {
+      "path": "app/jobs/tests/unit/__init__.py"
+    },
+    {
+      "path": "app/jobs/tests/unit/test_rules.py"
+    },
+    {
+      "path": "app/applications/__init__.py"
+    },
+    {
+      "path": "app/applications/apps.py"
+    },
+    {
+      "path": "app/applications/selectors.py"
+    },
+    {
+      "path": "app/offers/__init__.py"
+    },
+    {
+      "path": "app/offers/apps.py"
+    },
+    {
+      "path": "app/offers/selectors.py"
+    },
+    {
+      "path": "app/templates/base.html"
+    },
+    {
+      "path": "app/templates/login.html"
+    },
+    {
+      "path": "app/templates/interviewer/my_interviews.html"
+    },
+    {
+      "path": "app/templates/partials/field.html"
+    },
+    {
+      "path": "app/templates/partials/sign_out.html"
+    },
+    {
+      "path": "app/templates/recruiter/base.html"
+    },
+    {
+      "path": "app/templates/recruiter/jobs.html"
+    },
+    {
+      "path": "app/static/css/app.css"
+    },
+    {
+      "path": "app/static/js/api.js"
+    },
+    {
+      "path": "app/static/js/jobs-panel.js"
+    },
+    {
+      "path": "app/static/js/main.js"
+    },
+    {
+      "path": "app/static/js/session.js"
+    },
+    {
+      "path": "app/static/lib/alpine-csp-3.17.6.min.js"
+    },
+    {
+      "path": "web/package.json"
+    },
+    {
+      "path": "web/package-lock.json"
+    },
+    {
+      "path": "web/vitest.config.js"
+    },
+    {
+      "path": "web/eslint.config.js"
+    },
+    {
+      "path": "web/tests/api.test.js"
+    },
+    {
+      "path": "web/tests/jobs-panel.test.js"
+    },
+    {
+      "path": "web/tests/session.test.js"
+    },
+    {
+      "path": "e2e/package.json"
+    },
+    {
+      "path": "e2e/package-lock.json"
+    },
+    {
+      "path": "e2e/playwright.config.ts"
+    },
+    {
+      "path": "e2e/scripts/start-app.sh"
+    },
+    {
+      "path": "e2e/tests/helpers.ts"
+    },
+    {
+      "path": "e2e/tests/sign-in.spec.ts"
+    },
+    {
+      "path": "e2e/tests/create-publish.spec.ts"
+    },
+    {
+      "path": "app/accounts/tests/unit/__init__.py"
+    },
+    {
+      "path": "app/accounts/tests/unit/test_email.py"
+    }
+  ]
+}

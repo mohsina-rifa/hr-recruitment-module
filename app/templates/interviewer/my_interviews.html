@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}My interviews{% endblock %}
+{% block header_actions %}
+  {% include "partials/sign_out.html" %}
+{% endblock %}
+{% block content %}
+  <section class="panel" aria-labelledby="interviews-heading">
+    <h1 id="interviews-heading">My interviews</h1>
+    <p class="empty-state">No interviews are assigned to you yet.</p>
+  </section>
+{% endblock %}
