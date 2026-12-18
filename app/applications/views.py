@@ -1,24 +1,38 @@
-"""The apply form on the public job page, for browsers without JavaScript (W2).
+"""Pages owned by Applications.
 
-The form posts to /jobs/{id}/apply, which runs the same ApplyService as the API. Success
-redirects (303) to the job page, which shows the confirmation once; a refusal shows the
-job page again with the refusal's own status, the answers kept and each message beside
-its field (BR5.2-BR5.4).
+The apply form on the public job page, for browsers without JavaScript (W2): the form posts
+to /jobs/{id}/apply, which runs the same ApplyService as the API. Success redirects (303)
+to the job page, which shows the confirmation once; a refusal shows the job page again
+with the refusal's own status, the answers kept and each message beside its field
+(BR5.2-BR5.4).
+
+The recruiter's applicants page (u4 W5): complete when it arrives, so the list, filters
+and pager work as links and a GET form with JavaScript off; applicants-panel.js adds
+fetching, the Move dialog and the history panel.
 """
 
 from django.db import DatabaseError
 from django.http import Http404
 from django.shortcuts import redirect, render
-from django.views.decorators.csrf import csrf_exempt, csrf_protect
+from django.views.decorators.csrf import csrf_exempt, csrf_protect, ensure_csrf_cookie
 from django.views.decorators.http import require_POST
-from rest_framework.exceptions import APIException
+from rest_framework.exceptions import APIException, ValidationError
 
-from applications import rules
+from applications import rules, selectors
+from applications.api import applicant_page
 from applications.middleware import TOO_LARGE, TOO_LARGE_MARK
+from applications.models import Application
+from applications.serializers import SORTS, ApplicantRowSerializer
 from applications.services import ApplyService, log_apply
 from core import time as clock
+from core.auth import RECRUITER, staff_page_required
 from core.errors import AppError, Problem, to_problem
+from core.pagination import page_links
+from core.time import dhaka_date
 from jobs.views import job_page_context
+
+FILTER_ERROR = "Some filters are not valid. Clear the filters to see every applicant."
+SORT_LABELS = {"newest": "Newest first", "oldest": "Oldest first"}
 
 APPLIED_SESSION_KEY = "applied_job_id"
 FIELDS = ("full_name", "email", "cv")
@@ -94,3 +108,52 @@ def apply_page(request, job_id: int):
         log_apply(job_id, TOO_LARGE.code)
         return _page_with_errors(request, job_id, {}, TOO_LARGE)
     return _apply_checked(request, job_id)
+
+
+def _dhaka_day(instant) -> str:
+    """An instant as its Dhaka calendar day, e.g. "15 Jun 2026" (BR3.2)."""
+    day = dhaka_date(instant)
+    return f"{day.day} {day:%b %Y}"
+
+
+def _applicants_context(params) -> dict:
+    page = applicant_page(params)
+    rows = page["results"]
+    for row in rows:
+        row.applied_text = _dhaka_day(row.created_at)
+    counts = page["counts"]
+    return {
+        "page": page,
+        "rows": rows,
+        "counts": [(step, label, counts[step]) for step, label in Application.Step.choices],
+        "total": page["total"],
+        # The script starts from exactly what the server showed (filters come from the link).
+        "panel_data": {
+            "rows": ApplicantRowSerializer(rows, many=True).data,
+            "counts": counts,
+            "total": page["total"],
+            "paging": {key: page[key] for key in ("count", "page", "page_size")},
+        },
+        **page_links(page, params),
+    }
+
+
+@ensure_csrf_cookie
+@staff_page_required(RECRUITER)
+def recruiter_applicants_page(request):
+    context = {
+        "values": request.GET,
+        "job_choices": selectors.job_choices(),
+        "step_choices": Application.Step.choices,
+        "sort_choices": [(sort, SORT_LABELS[sort]) for sort in SORTS],
+    }
+    try:
+        context.update(_applicants_context(request.GET))
+    except ValidationError:
+        context.update(
+            filter_error=FILTER_ERROR,
+            rows=[],
+            panel_data={"rows": [], "counts": {}, "total": 0, "paging": {}},
+        )
+        return render(request, "recruiter/applicants.html", context, status=422)
+    return render(request, "recruiter/applicants.html", context)

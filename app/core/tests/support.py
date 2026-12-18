@@ -45,25 +45,35 @@ def job_row_locked(job_id):
 
     Needs a `django_db(transaction=True)` test, so the other connection sees the job.
     """
-    from django.db import connection, transaction
-
     from jobs.models import Job
 
-    row_locked = threading.Event()
+    with row_locked(Job, job_id):
+        yield
+
+
+@contextmanager
+def row_locked(model, pk):
+    """Hold one row's lock from another database connection until the block ends.
+
+    Needs a `django_db(transaction=True)` test, so the other connection sees the row.
+    """
+    from django.db import connection, transaction
+
+    locked = threading.Event()
     release = threading.Event()
 
     def hold():
         try:
             with transaction.atomic():
-                Job.objects.select_for_update().get(pk=job_id)
-                row_locked.set()
+                model.objects.select_for_update().get(pk=pk)
+                locked.set()
                 release.wait(timeout=15)
         finally:
             connection.close()
 
     holder = threading.Thread(target=hold)
     holder.start()
-    assert row_locked.wait(timeout=5)
+    assert locked.wait(timeout=5)
     try:
         yield
     finally:

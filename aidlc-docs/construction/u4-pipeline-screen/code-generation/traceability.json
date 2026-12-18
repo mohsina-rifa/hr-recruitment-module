@@ -1,0 +1,1367 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-pipeline-screen",
+  "upstream_ids": [
+    "AC2.4.5",
+    "AC2.4.1",
+    "AC2.4.2",
+    "AC2.4.3",
+    "AC2.4.4",
+    "AC3.2.2",
+    "AC3.2.3",
+    "AC3.2.1",
+    "AC3.2.4",
+    "AC3.2.5",
+    "AC3.2.6",
+    "AC4.1.1",
+    "AC4.1.2",
+    "AC4.1.3",
+    "AC4.1.4",
+    "AC4.1.5",
+    "AC4.1.6",
+    "AC4.1.7",
+    "AC4.1.8",
+    "AC4.1.9",
+    "AC4.1.10",
+    "AC4.1.11",
+    "AC4.1.12",
+    "AC4.1.13",
+    "AC4.2.1",
+    "AC4.2.2",
+    "AC4.2.3",
+    "AC4.2.4",
+    "AC4.2.5",
+    "AC4.2.6",
+    "AC4.3.6",
+    "AC4.3.1",
+    "AC4.3.2",
+    "AC4.3.3",
+    "AC4.3.4",
+    "AC4.3.5",
+    "AC4.4.2",
+    "AC4.4.1",
+    "AC4.4.3",
+    "AC4.4.4",
+    "AC4.4.5",
+    "AC4.4.6",
+    "AC4.4.7",
+    "AC4.5.1",
+    "AC4.5.2",
+    "AC4.5.3",
+    "AC4.5.4",
+    "AC4.5.5",
+    "AC4.6.1",
+    "AC4.6.2",
+    "AC4.6.3",
+    "AC4.6.4",
+    "AC4.6.5",
+    "AC4.6.6",
+    "AC4.7.1",
+    "AC4.7.2",
+    "AC4.7.3",
+    "AC4.7.4",
+    "AC4.7.5",
+    "AC4.7.6",
+    "AC4.7.7",
+    "AC4.8.1",
+    "AC4.8.2",
+    "AC4.8.3",
+    "AC4.8.4",
+    "AC4.8.5",
+    "AC4.9.1",
+    "AC4.9.2",
+    "AC4.9.3",
+    "AC4.9.4",
+    "AC4.9.5",
+    "AC5.6.1",
+    "AC5.6.2",
+    "AC5.6.3",
+    "AC5.6.4",
+    "AC5.6.5",
+    "AC5.6.6",
+    "AC6.6.1",
+    "AC6.6.2",
+    "AC6.6.3",
+    "AC6.6.4",
+    "AC6.6.5",
+    "AC6.6.6",
+    "AC6.6.7",
+    "AC6.9.1",
+    "AC6.9.2",
+    "AC6.9.3",
+    "AC6.9.4",
+    "AC6.9.5",
+    "AC6.9.6",
+    "AC6.10.1",
+    "AC6.10.2",
+    "AC6.10.3",
+    "AC6.10.4",
+    "AC6.10.5",
+    "AC6.10.6",
+    "AC6.10.7",
+    "AC6.10.8",
+    "NFR9.5",
+    "NFR1.9",
+    "NFR1.10",
+    "NFR5.20",
+    "NFR5.21",
+    "NFR5.22",
+    "NFR5.23",
+    "NFR6.7",
+    "NFR7.10",
+    "NFR7.11",
+    "NFR7.12",
+    "NFR8.5",
+    "NFR8.6",
+    "NFR12.11",
+    "NFR12.12",
+    "NFR12.13",
+    "NFR12.6",
+    "NFR2.4",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR1.5",
+    "BR1.6",
+    "BR1.7",
+    "BR1.8",
+    "BR5.1",
+    "BR1.9",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR5.2",
+    "BR3.1",
+    "BR3.2",
+    "BR4.1",
+    "BR4.2",
+    "BR4.3",
+    "BR4.4",
+    "BR4.5",
+    "BR4.6",
+    "BR5.3",
+    "BR6.1"
+  ],
+  "coverage": [
+    {
+      "id": "AC2.4.5",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_2_forward.py",
+      "tests": [
+        "test_ac2_4_5_moves_on_a_job_closed_at_its_deadline_are_allowed_as_before",
+        "test_ac2_4_5_moves_on_a_job_the_recruiter_closed_are_allowed_too"
+      ],
+      "note": "Deferred from an earlier Unit and closed here."
+    },
+    {
+      "id": "AC2.4.1",
+      "status": "OK",
+      "target": "app/applications/tests/test_us3_1_apply.py",
+      "tests": [
+        "test_ac2_4_1_accepts_an_application_at_17_59_59_utc_on_the_deadline_date"
+      ],
+      "also": [
+        "app/jobs/tests/test_us2_4_deadline.py: test_ac2_4_1_rule_job_is_open_for_an_application_at_23_59_59_dhaka_on_the_deadline"
+      ],
+      "note": "Built in U2; its tests stay green in this Unit's full run."
+    },
+    {
+      "id": "AC2.4.2",
+      "status": "OK",
+      "target": "app/applications/tests/test_us3_1_apply.py",
+      "tests": [
+        "test_ac2_4_2_refuses_an_application_at_18_00_00_utc_on_the_deadline_date"
+      ],
+      "also": [
+        "app/jobs/tests/test_us2_4_deadline.py: test_ac2_4_2_rule_job_is_closed_for_an_application_at_00_00_dhaka_the_next_day"
+      ],
+      "note": "Built in U2; its tests stay green in this Unit's full run."
+    },
+    {
+      "id": "AC2.4.3",
+      "status": "OK",
+      "target": "app/jobs/tests/test_us2_4_deadline.py",
+      "tests": [
+        "test_ac2_4_3_a_job_read_at_17_59_utc_on_its_deadline_is_shown_as_open"
+      ],
+      "note": "Built in U2; its tests stay green in this Unit's full run."
+    },
+    {
+      "id": "AC2.4.4",
+      "status": "OK",
+      "target": "app/jobs/tests/test_us2_4_deadline.py",
+      "tests": [
+        "test_ac2_4_4_job_read_after_cutoff_is_closed_and_not_listed"
+      ],
+      "note": "Built in U2; its tests stay green in this Unit's full run."
+    },
+    {
+      "id": "AC3.2.2",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_4_reject.py",
+      "tests": [
+        "test_ac3_2_2_a_rejected_applicant_applying_to_the_same_open_job_again_answers_409"
+      ],
+      "note": "Deferred from an earlier Unit and closed here."
+    },
+    {
+      "id": "AC3.2.3",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_5_withdraw.py",
+      "tests": [
+        "test_ac3_2_3_a_withdrawn_applicant_applying_to_the_same_open_job_again_answers_409"
+      ],
+      "note": "Deferred from an earlier Unit and closed here."
+    },
+    {
+      "id": "AC3.2.1",
+      "status": "OK",
+      "target": "app/applications/tests/test_us3_2_once.py",
+      "tests": [
+        "test_ac3_2_1_the_same_email_in_another_case_with_a_trailing_space_answers_409"
+      ],
+      "note": "Built in U3; its tests stay green in this Unit's full run."
+    },
+    {
+      "id": "AC3.2.4",
+      "status": "OK",
+      "target": "app/applications/tests/test_us3_2_once.py",
+      "tests": [
+        "test_ac3_2_4_the_same_person_applying_to_another_job_is_accepted"
+      ],
+      "note": "Built in U3; its tests stay green in this Unit's full run."
+    },
+    {
+      "id": "AC3.2.5",
+      "status": "OK",
+      "target": "app/applications/tests/test_us3_2_once.py",
+      "tests": [
+        "test_ac3_2_5_two_identical_applications_at_the_same_moment_save_exactly_one"
+      ],
+      "note": "Built in U3; its tests stay green in this Unit's full run."
+    },
+    {
+      "id": "AC3.2.6",
+      "status": "OK",
+      "target": "app/applications/tests/test_us3_2_once.py",
+      "tests": [
+        "test_ac3_2_6_a_refused_duplicate_leaves_no_cv_file_behind"
+      ],
+      "note": "Built in U3; its tests stay green in this Unit's full run."
+    },
+    {
+      "id": "AC4.1.1",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_1_list.py",
+      "tests": [
+        "test_ac4_1_1_every_applicant_is_listed_with_name_job_step_and_applied_date_paged"
+      ]
+    },
+    {
+      "id": "AC4.1.2",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_1_list.py",
+      "tests": [
+        "test_ac4_1_2_the_count_for_each_of_the_seven_steps_adds_up_to_the_total",
+        "test_ac4_1_2_counts_follow_the_job_filter_but_not_the_step_filter"
+      ]
+    },
+    {
+      "id": "AC4.1.3",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_1_list.py",
+      "tests": [
+        "test_ac4_1_3_job_and_step_filters_list_only_matching_applicants"
+      ]
+    },
+    {
+      "id": "AC4.1.4",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_1_list.py",
+      "tests": [
+        "test_ac4_1_4_newest_and_oldest_sort_by_applied_date_with_the_id_as_tiebreaker"
+      ]
+    },
+    {
+      "id": "AC4.1.5",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_1_list.py",
+      "tests": [
+        "test_ac4_1_5_an_applicant_at_screening_is_offered_only_the_screening_moves"
+      ]
+    },
+    {
+      "id": "AC4.1.6",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_1_list.py",
+      "tests": [
+        "test_ac4_1_6_an_applicant_at_hired_or_withdrawn_is_offered_no_move"
+      ],
+      "also": [
+        "e2e/tests/pipeline.spec.ts: AC4.5.1 and AC4.1.6 a recorded withdrawal is final and offers no move"
+      ]
+    },
+    {
+      "id": "AC4.1.7",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_1_list.py",
+      "tests": [
+        "test_ac4_1_7_no_applicants_matching_the_filter_gives_an_empty_list",
+        "test_ac4_1_7_a_well_formed_job_id_that_does_not_exist_gives_an_empty_list"
+      ]
+    },
+    {
+      "id": "AC4.1.8",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_1_list.py",
+      "tests": [
+        "test_ac4_1_8_a_page_size_of_101_answers_422_naming_page_size"
+      ]
+    },
+    {
+      "id": "AC4.1.9",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_1_list.py",
+      "tests": [
+        "test_ac4_1_9_the_next_page_shows_the_next_applicants_and_keeps_the_filters"
+      ]
+    },
+    {
+      "id": "AC4.1.10",
+      "status": "OK",
+      "target": "e2e/tests/pipeline.spec.ts",
+      "tests": [
+        "AC4.1.10 while a move is sending the dialog shows Moving and cannot be sent twice"
+      ]
+    },
+    {
+      "id": "AC4.1.11",
+      "status": "OK",
+      "target": "web/tests/applicants-panel.test.js",
+      "tests": [
+        "on 500 shows a plain error and leaves the row unchanged"
+      ]
+    },
+    {
+      "id": "AC4.1.12",
+      "status": "OK",
+      "target": "web/tests/applicants-panel.test.js",
+      "tests": [
+        "shows the loading state while the list is fetched"
+      ]
+    },
+    {
+      "id": "AC4.1.13",
+      "status": "OK",
+      "target": "web/tests/applicants-panel.test.js",
+      "tests": [
+        "shows a plain error, never a blank panel, when the server answers 500"
+      ]
+    },
+    {
+      "id": "AC4.2.1",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_2_forward.py",
+      "tests": [
+        "test_ac4_2_1_an_applicant_at_applied_moved_to_screening_is_at_screening"
+      ],
+      "also": [
+        "e2e/tests/pipeline.spec.ts: AC4.2.1 the recruiter moves an applicant forward to Screening"
+      ]
+    },
+    {
+      "id": "AC4.2.2",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_2_forward.py",
+      "tests": [
+        "test_ac4_2_2_an_applicant_at_screening_moved_to_interview_is_at_interview"
+      ]
+    },
+    {
+      "id": "AC4.2.3",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_2_forward.py",
+      "tests": [
+        "test_ac4_2_3_skipping_screening_answers_409_naming_the_step_and_allowed_moves"
+      ]
+    },
+    {
+      "id": "AC4.2.4",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_2_forward.py",
+      "tests": [
+        "test_ac4_2_4_an_applicant_at_applied_moved_to_hired_answers_409_and_stays_applied"
+      ]
+    },
+    {
+      "id": "AC4.2.5",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_2_forward.py",
+      "tests": [
+        "test_ac4_2_5_a_forward_move_succeeds_without_a_reason"
+      ]
+    },
+    {
+      "id": "AC4.2.6",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_2_forward.py",
+      "tests": [
+        "test_ac4_2_6_an_optional_reason_on_a_forward_move_is_recorded_with_the_move"
+      ]
+    },
+    {
+      "id": "AC4.3.6",
+      "status": "N/A",
+      "target": "Completed in U5: moving back from Interview cancels the Scheduled interview. U4 calls interviews.services.cancel_scheduled (a stub returning 0) at that point."
+    },
+    {
+      "id": "AC4.3.1",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_3_back.py",
+      "tests": [
+        "test_ac4_3_1_an_applicant_at_screening_moved_back_to_applied_with_a_reason_is_at_applied"
+      ],
+      "also": [
+        "e2e/tests/pipeline.spec.ts: AC4.3.1 and AC4.6.4 a back move without a reason keeps the dialog open with the message beside it"
+      ]
+    },
+    {
+      "id": "AC4.3.2",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_3_back.py",
+      "tests": [
+        "test_ac4_3_2_moving_back_without_a_reason_answers_422_naming_reason"
+      ]
+    },
+    {
+      "id": "AC4.3.3",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_3_back.py",
+      "tests": [
+        "test_ac4_3_3_an_applicant_at_interview_moved_back_two_steps_answers_409_and_stays"
+      ]
+    },
+    {
+      "id": "AC4.3.4",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_3_back.py",
+      "tests": [
+        "test_ac4_3_4_a_reason_of_501_characters_answers_422_naming_reason",
+        "test_ac4_3_4_edge_a_reason_of_exactly_500_bangla_characters_is_accepted"
+      ]
+    },
+    {
+      "id": "AC4.3.5",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_3_back.py",
+      "tests": [
+        "test_ac4_3_5_a_bangla_reason_is_shown_unchanged_in_the_history",
+        "test_ac4_3_5_edge_a_decomposed_reason_is_stored_in_its_composed_form"
+      ]
+    },
+    {
+      "id": "AC4.4.2",
+      "status": "N/A",
+      "target": "Completed in U5 (rejecting at Offer needs a completed interview to reach Offer). The rule table is checked here by unit/test_moves.py: test_ac4_4_2_table_an_applicant_at_offer_can_be_rejected_so_offer_is_remembered."
+    },
+    {
+      "id": "AC4.4.1",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_4_reject.py",
+      "tests": [
+        "test_ac4_4_1_a_rejected_applicant_is_at_rejected_and_the_earlier_step_is_remembered"
+      ],
+      "also": [
+        "e2e/tests/pipeline.spec.ts: AC4.4.1 and AC4.4.3 the recruiter rejects an applicant and undoes the rejection"
+      ]
+    },
+    {
+      "id": "AC4.4.3",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_4_reject.py",
+      "tests": [
+        "test_ac4_4_3_undoing_a_rejection_from_screening_with_a_reason_returns_to_screening"
+      ],
+      "also": [
+        "e2e/tests/pipeline.spec.ts: AC4.4.1 and AC4.4.3 the recruiter rejects an applicant and undoes the rejection"
+      ]
+    },
+    {
+      "id": "AC4.4.4",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_4_reject.py",
+      "tests": [
+        "test_ac4_4_4_an_undo_targeting_interview_answers_409_naming_the_only_allowed_move"
+      ]
+    },
+    {
+      "id": "AC4.4.5",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_4_reject.py",
+      "tests": [
+        "test_ac4_4_5_an_undo_without_a_reason_answers_422_naming_reason"
+      ]
+    },
+    {
+      "id": "AC4.4.6",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_4_reject.py",
+      "tests": [
+        "test_ac4_4_6_rejecting_a_hired_applicant_answers_409_and_the_step_stays_hired"
+      ]
+    },
+    {
+      "id": "AC4.4.7",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_4_reject.py",
+      "tests": [
+        "test_ac4_4_7_a_rejected_applicant_moved_anywhere_but_their_earlier_step_answers_409"
+      ]
+    },
+    {
+      "id": "AC4.5.1",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_5_withdraw.py",
+      "tests": [
+        "test_ac4_5_1_a_withdrawal_with_a_reason_from_any_active_step_is_at_withdrawn"
+      ],
+      "also": [
+        "e2e/tests/pipeline.spec.ts: AC4.5.1 and AC4.1.6 a recorded withdrawal is final and offers no move"
+      ]
+    },
+    {
+      "id": "AC4.5.2",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_5_withdraw.py",
+      "tests": [
+        "test_ac4_5_2_a_withdrawal_without_a_reason_answers_422_naming_reason"
+      ]
+    },
+    {
+      "id": "AC4.5.3",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_5_withdraw.py",
+      "tests": [
+        "test_ac4_5_3_any_move_of_a_withdrawn_applicant_answers_409_and_the_step_stays"
+      ]
+    },
+    {
+      "id": "AC4.5.4",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_5_withdraw.py",
+      "tests": [
+        "test_ac4_5_4_recording_a_withdrawal_for_a_rejected_applicant_answers_409"
+      ]
+    },
+    {
+      "id": "AC4.5.5",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_5_withdraw.py",
+      "tests": [
+        "test_ac4_5_5_the_history_shows_who_recorded_the_withdrawal_when_and_why"
+      ]
+    },
+    {
+      "id": "AC4.6.1",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_6_refused.py",
+      "tests": [
+        "test_ac4_6_1_every_move_outside_the_allowed_list_answers_409_with_step_and_allowed_moves"
+      ]
+    },
+    {
+      "id": "AC4.6.2",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_6_refused.py",
+      "tests": [
+        "test_ac4_6_2_an_unknown_target_step_answers_422_naming_to_step"
+      ]
+    },
+    {
+      "id": "AC4.6.3",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_6_refused.py",
+      "tests": [
+        "test_ac4_6_3_after_a_refused_move_nothing_about_the_applicant_changed_and_no_history"
+      ]
+    },
+    {
+      "id": "AC4.6.4",
+      "status": "OK",
+      "target": "e2e/tests/pipeline.spec.ts",
+      "tests": [
+        "AC4.3.1 and AC4.6.4 a back move without a reason keeps the dialog open with the message beside it"
+      ],
+      "also": [
+        "web/tests/applicants-panel.test.js: on 422 shows the reason message beside the reason field",
+        "web/tests/applicants-panel.test.js: on 409 keeps the dialog open with the message and refreshes the row"
+      ]
+    },
+    {
+      "id": "AC4.6.5",
+      "status": "N/A",
+      "target": "Completed in U5: Offer needs a completed interview. U4 refuses it with 409 through the has_completed_interview stub."
+    },
+    {
+      "id": "AC4.6.6",
+      "status": "N/A",
+      "target": "Completed in U6: Hired needs an accepted offer. U4 refuses it with 409 through the has_accepted_offer stub."
+    },
+    {
+      "id": "AC4.7.1",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_7_history.py",
+      "tests": [
+        "test_ac4_7_1_three_moves_are_listed_in_order_with_recruiter_time_steps_and_reason"
+      ],
+      "also": [
+        "e2e/tests/pipeline.spec.ts: AC4.7.1 and AC4.9.1 the history panel lists the moves in Dhaka time and the CV downloads"
+      ]
+    },
+    {
+      "id": "AC4.7.2",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_7_history.py",
+      "tests": [
+        "test_ac4_7_2_a_move_time_is_stored_in_utc_and_returned_as_utc",
+        "test_ac4_7_2_the_page_shows_times_in_dhaka"
+      ]
+    },
+    {
+      "id": "AC4.7.3",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_7_history.py",
+      "tests": [
+        "test_ac4_7_3_no_endpoint_updates_or_deletes_a_history_entry"
+      ]
+    },
+    {
+      "id": "AC4.7.4",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_7_history.py",
+      "tests": [
+        "test_ac4_7_4_the_model_refuses_to_edit_or_delete_a_saved_history_entry",
+        "test_ac4_7_4_deleting_the_application_or_the_recruiter_cannot_remove_the_history",
+        "test_ac4_7_4_edge_a_move_to_the_same_step_cannot_be_stored"
+      ]
+    },
+    {
+      "id": "AC4.7.5",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_7_history.py",
+      "tests": [
+        "test_ac4_7_5_an_interviewer_requesting_the_history_answers_403"
+      ]
+    },
+    {
+      "id": "AC4.7.6",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_7_history.py",
+      "tests": [
+        "test_ac4_7_6_a_long_history_is_paged_with_at_most_100_entries_per_page",
+        "test_ac4_7_6_a_history_page_size_of_101_answers_422_naming_page_size"
+      ]
+    },
+    {
+      "id": "AC4.7.7",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_7_history.py",
+      "tests": [
+        "test_ac4_7_7_an_applicant_with_no_moves_has_an_empty_history"
+      ]
+    },
+    {
+      "id": "AC4.8.1",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_8_concurrency.py",
+      "tests": [
+        "test_ac4_8_1_to_ac4_8_3_two_moves_with_the_same_version_at_once_give_one_clear_result"
+      ]
+    },
+    {
+      "id": "AC4.8.2",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_8_concurrency.py",
+      "tests": [
+        "test_ac4_8_1_to_ac4_8_3_two_moves_with_the_same_version_at_once_give_one_clear_result"
+      ],
+      "also": [
+        "app/applications/tests/test_us4_6_refused.py: test_ac4_6_1_every_move_outside_the_allowed_list_answers_409_with_step_and_allowed_moves"
+      ],
+      "note": "The range-named test asserts the stale 409 body carries current_step and allowed_moves."
+    },
+    {
+      "id": "AC4.8.3",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_8_concurrency.py",
+      "tests": [
+        "test_ac4_8_1_to_ac4_8_3_two_moves_with_the_same_version_at_once_give_one_clear_result"
+      ]
+    },
+    {
+      "id": "AC4.8.4",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_8_concurrency.py",
+      "tests": [
+        "test_ac4_8_4_a_move_sent_with_an_older_version_answers_409_even_if_it_would_be_allowed"
+      ]
+    },
+    {
+      "id": "AC4.8.5",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_8_concurrency.py",
+      "tests": [
+        "test_ac4_8_5_a_lock_held_longer_than_5_seconds_answers_409_try_again_and_changes_nothing"
+      ]
+    },
+    {
+      "id": "AC4.9.1",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_9_cv.py",
+      "tests": [
+        "test_ac4_9_1_a_recruiter_downloads_the_cv_as_an_attachment_with_its_original_name",
+        "test_ac4_9_1_a_bangla_original_name_is_sent_as_a_utf8_filename",
+        "test_ac4_9_1_a_docx_cv_is_sent_with_the_word_content_type"
+      ],
+      "also": [
+        "e2e/tests/pipeline.spec.ts: AC4.7.1 and AC4.9.1 the history panel lists the moves in Dhaka time and the CV downloads"
+      ]
+    },
+    {
+      "id": "AC4.9.2",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_9_cv.py",
+      "tests": [
+        "test_ac4_9_2_the_cv_endpoint_answers_401_when_no_one_is_signed_in"
+      ]
+    },
+    {
+      "id": "AC4.9.3",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_9_cv.py",
+      "tests": [
+        "test_ac4_9_3_the_cv_endpoint_answers_403_for_an_interviewer"
+      ]
+    },
+    {
+      "id": "AC4.9.4",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_9_cv.py",
+      "tests": [
+        "test_ac4_9_4_an_unknown_application_id_answers_404"
+      ]
+    },
+    {
+      "id": "AC4.9.5",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_9_cv.py",
+      "tests": [
+        "test_ac4_9_5_the_stored_file_name_is_a_generated_name_not_the_uploaded_name"
+      ]
+    },
+    {
+      "id": "AC5.6.1",
+      "status": "N/A",
+      "target": "Completed in U5 (interviews). U4 provides the cancel_scheduled and has_completed_interview seams only."
+    },
+    {
+      "id": "AC5.6.2",
+      "status": "N/A",
+      "target": "Completed in U5 (interviews). U4 provides the cancel_scheduled and has_completed_interview seams only."
+    },
+    {
+      "id": "AC5.6.3",
+      "status": "N/A",
+      "target": "Completed in U5 (interviews). U4 provides the cancel_scheduled and has_completed_interview seams only."
+    },
+    {
+      "id": "AC5.6.4",
+      "status": "N/A",
+      "target": "Completed in U5 (interviews). U4 provides the cancel_scheduled and has_completed_interview seams only."
+    },
+    {
+      "id": "AC5.6.5",
+      "status": "N/A",
+      "target": "Completed in U5 (interviews). U4 provides the cancel_scheduled and has_completed_interview seams only."
+    },
+    {
+      "id": "AC5.6.6",
+      "status": "N/A",
+      "target": "Completed in U5 (interviews). U4 provides the cancel_scheduled and has_completed_interview seams only."
+    },
+    {
+      "id": "AC6.6.1",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.6.2",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.6.3",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.6.4",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.6.5",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.6.6",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.6.7",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.9.1",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.9.2",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.9.3",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.9.4",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.9.5",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.9.6",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.10.1",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.10.2",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.10.3",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.10.4",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.10.5",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.10.6",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.10.7",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "AC6.10.8",
+      "status": "N/A",
+      "target": "Completed in U6 (offers). U4 provides hired_count, has_accepted_offer and withdraw_open_offer seams only."
+    },
+    {
+      "id": "NFR9.5",
+      "status": "OK",
+      "target": "app/applications/tests/test_pipeline_service.py",
+      "tests": [
+        "test_nfr9_5_the_list_uses_the_same_number_of_queries_for_1_and_20_rows"
+      ],
+      "note": "Efficiency check only; no benchmark (NFR9 withdrawn)."
+    },
+    {
+      "id": "NFR1.9",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_6_refused.py",
+      "tests": [
+        "test_ac4_6_2_an_unknown_target_step_answers_422_naming_to_step",
+        "test_a_missing_or_malformed_version_answers_422_naming_version",
+        "test_every_bad_move_field_is_named_in_one_answer_and_the_value_is_not_echoed"
+      ],
+      "also": [
+        "app/applications/tests/test_us4_3_back.py: test_ac4_3_2_moving_back_without_a_reason_answers_422_naming_reason",
+        "app/applications/tests/test_us4_3_back.py: test_ac4_3_4_a_reason_of_501_characters_answers_422_naming_reason"
+      ]
+    },
+    {
+      "id": "NFR1.10",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_6_refused.py",
+      "tests": [
+        "test_ac4_6_1_every_move_outside_the_allowed_list_answers_409_with_step_and_allowed_moves",
+        "test_interview_to_offer_and_offer_to_hired_answer_409_explaining_what_is_needed_until_u5_u6"
+      ],
+      "also": [
+        "app/applications/tests/test_us4_8_concurrency.py: test_ac4_8_4_a_move_sent_with_an_older_version_answers_409_even_if_it_would_be_allowed"
+      ]
+    },
+    {
+      "id": "NFR5.20",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_6_refused.py",
+      "tests": [
+        "test_every_applicant_address_answers_401_when_signed_out",
+        "test_every_applicant_address_answers_403_for_an_interviewer",
+        "test_every_applicant_address_answers_404_for_an_unknown_applicant",
+        "test_a_signed_out_visitor_moving_an_applicant_answers_401",
+        "test_an_interviewer_moving_an_applicant_answers_403_forbidden_even_without_a_token"
+      ],
+      "also": [
+        "app/applications/tests/test_us4_1_list.py: test_a_signed_out_visitor_opening_the_applicants_page_is_sent_to_sign_in",
+        "app/applications/tests/test_us4_1_list.py: test_an_interviewer_opening_the_applicants_page_answers_403",
+        "app/applications/tests/test_us4_7_history.py: test_ac4_7_5_an_interviewer_requesting_the_history_answers_403",
+        "app/applications/tests/test_us4_9_cv.py: test_ac4_9_2_the_cv_endpoint_answers_401_when_no_one_is_signed_in",
+        "app/applications/tests/test_us4_9_cv.py: test_ac4_9_3_the_cv_endpoint_answers_403_for_an_interviewer",
+        "app/applications/tests/test_us4_9_cv.py: test_ac4_9_4_an_unknown_application_id_answers_404"
+      ]
+    },
+    {
+      "id": "NFR5.21",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_6_refused.py",
+      "tests": [
+        "test_a_move_without_a_csrf_token_answers_403_csrf_failed_and_changes_nothing"
+      ]
+    },
+    {
+      "id": "NFR5.22",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_9_cv.py",
+      "tests": [
+        "test_ac4_9_1_a_recruiter_downloads_the_cv_as_an_attachment_with_its_original_name",
+        "test_ac4_9_1_a_bangla_original_name_is_sent_as_a_utf8_filename",
+        "test_ac4_9_1_a_docx_cv_is_sent_with_the_word_content_type",
+        "test_ac4_9_5_the_stored_file_name_is_a_generated_name_not_the_uploaded_name"
+      ],
+      "note": "For a non-ASCII original name Django writes only filename*=utf-8'' (no ASCII fallback); the test checks that form."
+    },
+    {
+      "id": "NFR5.23",
+      "status": "OK",
+      "target": "app/applications/tests/test_pipeline_service.py",
+      "tests": [
+        "test_nfr5_23_markup_in_a_name_is_shown_as_text_on_the_page",
+        "test_nfr5_23_markup_in_a_reason_comes_back_as_plain_text_and_the_screen_never_uses_html"
+      ]
+    },
+    {
+      "id": "NFR6.7",
+      "status": "OK",
+      "target": "app/applications/tests/test_pipeline_service.py",
+      "tests": [
+        "test_nfr6_8_move_log_lines_carry_ids_steps_and_result_but_no_personal_data",
+        "test_nfr6_9_cv_download_log_lines_carry_ids_and_result_but_no_personal_data"
+      ],
+      "also": [
+        "app/applications/tests/test_pipeline_service.py: test_nfr6_10_the_audit_entry_holds_the_steps_only"
+      ],
+      "note": "The test names use the nfr-design log ids NFR6.8 and NFR6.9; both verify NFR6.7."
+    },
+    {
+      "id": "NFR7.10",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_8_concurrency.py",
+      "tests": [
+        "test_ac4_8_1_to_ac4_8_3_two_moves_with_the_same_version_at_once_give_one_clear_result"
+      ]
+    },
+    {
+      "id": "NFR7.11",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_8_concurrency.py",
+      "tests": [
+        "test_ac4_8_4_a_move_sent_with_an_older_version_answers_409_even_if_it_would_be_allowed"
+      ]
+    },
+    {
+      "id": "NFR7.12",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_8_concurrency.py",
+      "tests": [
+        "test_ac4_8_5_a_lock_held_longer_than_5_seconds_answers_409_try_again_and_changes_nothing"
+      ]
+    },
+    {
+      "id": "NFR8.5",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_1_list.py",
+      "tests": [
+        "test_ac4_1_8_a_page_size_of_101_answers_422_naming_page_size",
+        "test_ac4_1_9_the_next_page_shows_the_next_applicants_and_keeps_the_filters",
+        "test_a_page_past_the_end_falls_back_to_page_1"
+      ],
+      "also": [
+        "app/applications/tests/unit/test_moves.py: test_paginate_or_first_falls_back_to_page_1_past_the_end_keeping_the_page_size",
+        "app/applications/tests/unit/test_moves.py: test_paginate_or_first_never_hides_an_invalid_page_or_page_size"
+      ]
+    },
+    {
+      "id": "NFR8.6",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_7_history.py",
+      "tests": [
+        "test_ac4_7_6_a_long_history_is_paged_with_at_most_100_entries_per_page",
+        "test_ac4_7_6_a_history_page_size_of_101_answers_422_naming_page_size"
+      ]
+    },
+    {
+      "id": "NFR12.11",
+      "status": "OK",
+      "target": "app/applications/tests/test_pipeline_service.py",
+      "tests": [
+        "test_br5_2_a_failing_side_effect_rolls_back_step_version_history_and_audit"
+      ],
+      "also": [
+        "app/applications/tests/test_us4_6_refused.py: test_ac4_6_3_after_a_refused_move_nothing_about_the_applicant_changed_and_no_history"
+      ]
+    },
+    {
+      "id": "NFR12.12",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_7_history.py",
+      "tests": [
+        "test_ac4_7_3_no_endpoint_updates_or_deletes_a_history_entry",
+        "test_ac4_7_4_the_model_refuses_to_edit_or_delete_a_saved_history_entry",
+        "test_ac4_7_4_deleting_the_application_or_the_recruiter_cannot_remove_the_history"
+      ]
+    },
+    {
+      "id": "NFR12.13",
+      "status": "OK",
+      "target": "app/applications/tests/test_seed.py",
+      "tests": [
+        "test_br6_1_a_second_seed_changes_no_step_and_adds_no_move",
+        "test_br6_1_a_database_with_a_move_gets_no_seed_moves"
+      ]
+    },
+    {
+      "id": "NFR12.6",
+      "status": "OK",
+      "target": "app/applications/tests/test_seed.py",
+      "tests": [
+        "test_br6_1_a_second_seed_changes_no_step_and_adds_no_move",
+        "test_br6_1_a_second_seed_changes_no_application_and_no_cv_file"
+      ],
+      "note": "U2's seed idempotence rule, extended to the pipeline moves (NFR12.13)."
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_7_history.py",
+      "tests": [
+        "test_ac4_7_2_a_move_time_is_stored_in_utc_and_returned_as_utc",
+        "test_ac4_7_2_the_page_shows_times_in_dhaka"
+      ],
+      "also": [
+        "web/tests/applicants-panel.test.js: shows a UTC instant as its Dhaka day and time",
+        "e2e/tests/pipeline.spec.ts: AC4.7.1 and AC4.9.1 the history panel lists the moves in Dhaka time and the CV downloads"
+      ]
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "app/applications/tests/unit/test_moves.py",
+      "tests": [
+        "test_br1_1_the_moves_from_each_step_follow_the_table_in_order",
+        "test_br1_1_no_step_ever_allows_moving_to_itself"
+      ],
+      "also": [
+        "app/applications/tests/test_us4_6_refused.py: test_every_allowed_move_from_every_step_succeeds_and_sets_rejected_from"
+      ]
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "app/applications/tests/unit/test_moves.py",
+      "tests": [
+        "test_br1_2_a_reason_is_required_to_go_back_withdraw_or_undo_only",
+        "test_br1_2_no_reason_cleans_to_empty"
+      ],
+      "also": [
+        "app/applications/tests/test_us4_3_back.py: test_ac4_3_2_moving_back_without_a_reason_answers_422_naming_reason",
+        "app/applications/tests/test_us4_5_withdraw.py: test_ac4_5_2_a_withdrawal_without_a_reason_answers_422_naming_reason",
+        "app/applications/tests/test_us4_4_reject.py: test_ac4_4_5_an_undo_without_a_reason_answers_422_naming_reason"
+      ]
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "app/applications/tests/unit/test_moves.py",
+      "tests": [
+        "test_br1_3_a_bangla_reason_is_kept_unchanged_and_only_trimmed",
+        "test_br1_3_a_decomposed_reason_is_stored_composed",
+        "test_br1_3_a_reason_is_measured_in_characters_after_cleaning"
+      ],
+      "also": [
+        "app/applications/tests/test_us4_3_back.py: test_ac4_3_4_a_reason_of_501_characters_answers_422_naming_reason"
+      ]
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_6_refused.py",
+      "tests": [
+        "test_ac4_6_1_every_move_outside_the_allowed_list_answers_409_with_step_and_allowed_moves"
+      ],
+      "also": [
+        "app/applications/tests/test_us4_2_forward.py: test_ac4_2_3_skipping_screening_answers_409_naming_the_step_and_allowed_moves"
+      ]
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_6_refused.py",
+      "tests": [
+        "test_ac4_6_2_an_unknown_target_step_answers_422_naming_to_step"
+      ]
+    },
+    {
+      "id": "BR1.6",
+      "status": "OK",
+      "target": "app/applications/tests/unit/test_moves.py",
+      "tests": [
+        "test_br1_6_a_rejection_can_only_be_undone_to_the_step_it_came_from",
+        "test_br1_6_a_rejection_with_no_active_earlier_step_offers_no_move"
+      ],
+      "also": [
+        "app/applications/tests/test_pipeline_service.py: test_br1_6_rejecting_sets_rejected_from_and_undoing_clears_it"
+      ]
+    },
+    {
+      "id": "BR1.7",
+      "status": "OK",
+      "target": "app/applications/tests/unit/test_moves.py",
+      "tests": [
+        "test_br1_7_hired_and_withdrawn_are_final_in_the_api_shape_too"
+      ],
+      "also": [
+        "app/applications/tests/test_us4_5_withdraw.py: test_ac4_5_3_any_move_of_a_withdrawn_applicant_answers_409_and_the_step_stays",
+        "app/applications/tests/test_us4_4_reject.py: test_ac4_4_6_rejecting_a_hired_applicant_answers_409_and_the_step_stays_hired"
+      ]
+    },
+    {
+      "id": "BR1.8",
+      "status": "OK",
+      "target": "app/applications/tests/test_pipeline_service.py",
+      "tests": [
+        "test_br1_8_the_pipeline_asks_the_gate_and_moves_once_it_answers_true",
+        "test_a_move_refused_by_a_gate_is_a_conflict_the_caller_can_read"
+      ],
+      "also": [
+        "app/applications/tests/test_us4_6_refused.py: test_interview_to_offer_and_offer_to_hired_answer_409_explaining_what_is_needed_until_u5_u6"
+      ],
+      "note": "The real interview and offer checks arrive in U5 and U6."
+    },
+    {
+      "id": "BR5.1",
+      "status": "OK",
+      "target": "app/applications/tests/test_pipeline_service.py",
+      "tests": [
+        "test_br5_1_the_temporary_checks_answer_false_and_zero_until_u5_and_u6"
+      ],
+      "note": "Temporary checks; U5 and U6 replace them."
+    },
+    {
+      "id": "BR1.9",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_2_forward.py",
+      "tests": [
+        "test_ac2_4_5_moves_on_a_job_closed_at_its_deadline_are_allowed_as_before",
+        "test_ac2_4_5_moves_on_a_job_the_recruiter_closed_are_allowed_too"
+      ]
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_8_concurrency.py",
+      "tests": [
+        "test_ac4_8_4_a_move_sent_with_an_older_version_answers_409_even_if_it_would_be_allowed"
+      ]
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_8_concurrency.py",
+      "tests": [
+        "test_ac4_8_1_to_ac4_8_3_two_moves_with_the_same_version_at_once_give_one_clear_result"
+      ]
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_8_concurrency.py",
+      "tests": [
+        "test_ac4_8_5_a_lock_held_longer_than_5_seconds_answers_409_try_again_and_changes_nothing"
+      ]
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "app/applications/tests/test_pipeline_service.py",
+      "tests": [
+        "test_br2_4_a_move_raises_the_version_by_exactly_one_each_time",
+        "test_nfr6_10_the_audit_entry_holds_the_steps_only"
+      ],
+      "also": [
+        "app/applications/tests/test_pipeline_service.py: test_br5_2_a_failing_side_effect_rolls_back_step_version_history_and_audit"
+      ]
+    },
+    {
+      "id": "BR5.2",
+      "status": "OK",
+      "target": "app/applications/tests/test_pipeline_service.py",
+      "tests": [
+        "test_br5_2_the_side_effects_run_for_the_right_moves",
+        "test_br5_2_a_failing_side_effect_rolls_back_step_version_history_and_audit"
+      ]
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_7_history.py",
+      "tests": [
+        "test_ac4_7_1_three_moves_are_listed_in_order_with_recruiter_time_steps_and_reason",
+        "test_ac4_7_3_no_endpoint_updates_or_deletes_a_history_entry",
+        "test_ac4_7_6_a_long_history_is_paged_with_at_most_100_entries_per_page"
+      ]
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_7_history.py",
+      "tests": [
+        "test_ac4_7_2_a_move_time_is_stored_in_utc_and_returned_as_utc",
+        "test_ac4_7_2_the_page_shows_times_in_dhaka"
+      ],
+      "also": [
+        "web/tests/applicants-panel.test.js: shows a UTC instant as its Dhaka day and time"
+      ]
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_6_refused.py",
+      "tests": [
+        "test_every_applicant_address_answers_401_when_signed_out",
+        "test_every_applicant_address_answers_403_for_an_interviewer",
+        "test_every_applicant_address_answers_404_for_an_unknown_applicant"
+      ],
+      "also": [
+        "app/applications/tests/test_us4_1_list.py: test_an_interviewer_opening_the_applicants_page_answers_403"
+      ]
+    },
+    {
+      "id": "BR4.2",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_9_cv.py",
+      "tests": [
+        "test_ac4_9_1_a_recruiter_downloads_the_cv_as_an_attachment_with_its_original_name",
+        "test_ac4_9_2_the_cv_endpoint_answers_401_when_no_one_is_signed_in",
+        "test_ac4_9_3_the_cv_endpoint_answers_403_for_an_interviewer",
+        "test_ac4_9_4_an_unknown_application_id_answers_404"
+      ]
+    },
+    {
+      "id": "BR4.3",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_1_list.py",
+      "tests": [
+        "test_ac4_1_3_job_and_step_filters_list_only_matching_applicants",
+        "test_ac4_1_4_newest_and_oldest_sort_by_applied_date_with_the_id_as_tiebreaker",
+        "test_ac4_1_8_a_page_size_of_101_answers_422_naming_page_size",
+        "test_every_bad_filter_is_named_in_one_answer"
+      ]
+    },
+    {
+      "id": "BR4.4",
+      "status": "OK",
+      "target": "app/applications/tests/test_us4_1_list.py",
+      "tests": [
+        "test_ac4_1_2_counts_follow_the_job_filter_but_not_the_step_filter",
+        "test_ac4_1_2_the_count_for_each_of_the_seven_steps_adds_up_to_the_total"
+      ]
+    },
+    {
+      "id": "BR4.5",
+      "status": "OK",
+      "target": "app/applications/tests/unit/test_moves.py",
+      "tests": [
+        "test_br4_5_the_api_shape_lists_target_kind_and_reason_required"
+      ],
+      "also": [
+        "app/applications/tests/test_us4_1_list.py: test_ac4_1_5_an_applicant_at_screening_is_offered_only_the_screening_moves"
+      ]
+    },
+    {
+      "id": "BR4.6",
+      "status": "OK",
+      "target": "web/tests/applicants-panel.test.js",
+      "tests": [
+        "shows the loading state while the list is fetched",
+        "shows the empty state when nothing matches",
+        "shows a plain error, never a blank panel, when the server answers 500",
+        "shows Moving and cannot send twice while the move is on its way",
+        "on 409 keeps the dialog open with the message and refreshes the row"
+      ],
+      "also": [
+        "e2e/tests/pipeline.spec.ts: AC4.1.10 while a move is sending the dialog shows Moving and cannot be sent twice"
+      ]
+    },
+    {
+      "id": "BR5.3",
+      "status": "OK",
+      "target": "app/applications/tests/test_pipeline_service.py",
+      "tests": [
+        "test_br5_3_hired_count_counts_the_hired_applicants_and_the_job_closes_when_full",
+        "test_br5_3_a_job_with_no_hires_counts_0_in_the_subquery_and_stays_listed",
+        "test_br5_3_hired_count_agrees_with_the_subquery_for_every_job"
+      ]
+    },
+    {
+      "id": "BR6.1",
+      "status": "OK",
+      "target": "app/applications/tests/test_seed.py",
+      "tests": [
+        "test_br6_1_the_first_seed_moves_applicants_through_the_pipeline_service",
+        "test_br6_1_a_second_seed_changes_no_step_and_adds_no_move",
+        "test_br6_1_a_database_with_a_move_gets_no_seed_moves"
+      ]
+    }
+  ]
+}

@@ -15,8 +15,7 @@ import django_filters
 from django.db.models import Q, QuerySet
 from rest_framework import serializers
 
-from core.errors import Invalid
-from core.pagination import PageRequest, page_request
+from core.pagination import PageRequest, page_errors, page_request
 from jobs import selectors
 from jobs.models import Job
 
@@ -31,7 +30,6 @@ SEARCH_FIELDS = (
     "salary_max",
     "ordering",
 )
-PAGE_FIELDS = ("page", "page_size")
 WHOLE_NUMBER_MESSAGES = {
     "invalid": "Enter a whole number.",
     "min_value": "Enter a whole number of 0 or more.",
@@ -113,11 +111,7 @@ def parse_public_query(params) -> PublicQuery:
     """Validate the whole query string at once, so a 422 names every bad field."""
     query = PublicJobQuerySerializer(data=_given(params, SEARCH_FIELDS))
     errors = {} if query.is_valid() else dict(query.errors)
-    for name in PAGE_FIELDS:
-        try:
-            page_request({name: params.get(name)})
-        except Invalid as exc:
-            errors.update(exc.fields)
+    errors.update(page_errors(params))
     if errors:
         raise serializers.ValidationError(errors)
     return PublicQuery(search=query.validated_data, page=page_request(params))

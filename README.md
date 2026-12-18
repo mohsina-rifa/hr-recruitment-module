@@ -15,11 +15,28 @@ docker compose up
 
 Then open <http://localhost:8000/> for the public job list (search, filters and each job's own page at `/jobs/<id>`; they work with JavaScript turned off), or <http://localhost:8000/login> for staff.
 
-An open job's page has the apply form: full name, email and a CV, which must be a real PDF or DOCX file of at most 5 MB. Each email can apply once per job. The form works with JavaScript turned off; with it on, the browser checks the CV's size and type before sending.
+An open job's page has the apply form: full name, email and a CV, which must be a real PDF or DOCX file of at most 5 MB. Each email can apply once per job, whatever happens to the application later. The form works with JavaScript turned off; with it on, the browser checks the CV's size and type before sending.
+
+## Applicants and their steps
+
+Recruiters reach two panels from the header: **Jobs** (`/recruiter/`) and **Applicants** (`/recruiter/applicants`). The Applicants panel lists every applicant with their job, step and applied date (in Dhaka time), the number of applicants at each step, filters by job and step, and newest or oldest first. The filters and the page number stay in the address, and the list, filters and pages also work with JavaScript turned off.
+
+Each applicant follows Applied → Screening → Interview → Offer → Hired. The **Move** dialog offers only the moves allowed from the applicant's current step:
+
+- forward one step, or back one step with a reason;
+- reject from any active step, and undo a rejection back to the step it came from, with a reason;
+- record a withdrawal with a reason;
+- Hired and Withdrawn are final, so they offer no move.
+
+A refused move explains the current step and what is allowed, and the dialog stays open. If two recruiters move the same applicant at once, one move is saved and the other is asked to look again. A closed job never stops its applicants from being moved.
+
+Until interviews and offers are added, the moves Interview → Offer and Offer → Hired are always refused with a message: Offer needs a completed interview and Hired needs an accepted offer.
+
+The **History** button shows every move of an applicant, oldest first, with the recruiter, the time in Dhaka and the reason. The history can never be changed or deleted. The history panel also has **Download CV**, which only a signed-in recruiter can use; the CV downloads under the name it was uploaded with.
 
 ## Where CVs are kept
 
-CVs are stored privately, outside the static files, under a random file name; no address on the site serves them. The folder is set by `PRIVATE_MEDIA_ROOT`: in Docker it is `/data/private/cvs` on the `private_media` volume, and on your machine `./build/private/cvs` by default. `docker compose down -v` deletes that volume together with the database volume, so CVs and applications are always removed together.
+CVs are stored privately, outside the static files, under a random file name; only the recruiter-only download (`/api/v1/applications/<id>/cv`) sends them, and only as a download that is never cached. The folder is set by `PRIVATE_MEDIA_ROOT`: in Docker it is `/data/private/cvs` on the `private_media` volume, and on your machine `./build/private/cvs` by default. `docker compose down -v` deletes that volume together with the database volume, so CVs and applications are always removed together.
 
 On start the app container applies the migrations, loads the invented seed data (only when `SEED_ON_START=true`, and only what is missing), collects the static files and starts gunicorn. The health check is <http://localhost:8000/api/v1/health>.
 
@@ -35,7 +52,7 @@ All seed users are invented. Their password is the value of `SEED_USER_PASSWORD`
 | `farhana@acme.example` | Interviewer |
 | `rakib@acme.example` | Interviewer |
 
-The seed also adds three open published jobs, one of them written in Bangla, one job the recruiter closed by hand and one whose deadline has passed, and three invented applications with small CV files on the open jobs. Jobs are seeded only when the database holds no job yet, and applications only when it holds no application yet, so a database seeded by an older version keeps its data; to start again from the seed data, run `docker compose down -v` and then `docker compose up` (this deletes everything in the database and every stored CV).
+The seed also adds three open published jobs, one of them written in Bangla, one job the recruiter closed by hand and one whose deadline has passed, and four invented applications with small CV files on the open jobs, moved to Screening, Interview, Rejected and Withdrawn. Jobs are seeded only when the database holds no job yet, applications only when it holds no application yet, and moves only when no move has been made yet, so a database seeded by an older version keeps its data; to start again from the seed data, run `docker compose down -v` and then `docker compose up` (this deletes everything in the database and every stored CV).
 
 ## Run the tests
 

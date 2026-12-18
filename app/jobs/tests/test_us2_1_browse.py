@@ -203,7 +203,11 @@ def _job_rows_and_audit_count():
     from audit.models import AuditEntry
     from jobs.models import Job
 
-    return list(Job.objects.order_by("id").values()), AuditEntry.objects.count()
+    # Job audit entries only: since u4 the seed also moves seeded applicants, which audits them.
+    return (
+        list(Job.objects.order_by("id").values()),
+        AuditEntry.objects.filter(target_type="job").count(),
+    )
 
 
 def test_br6_1_seed_run_a_second_time_leaves_every_job_row_unchanged(db, settings):

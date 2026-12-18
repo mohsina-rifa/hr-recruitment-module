@@ -1,6 +1,7 @@
 // Registers the page components with Alpine. Loaded as a module before Alpine
 // itself, so the components exist when Alpine starts; no inline scripts.
 import { createApiClient } from "./api.js";
+import { applicantsPanel } from "./applicants-panel.js";
 import { applyForm } from "./apply-form.js";
 import { jobsPanel } from "./jobs-panel.js";
 import { loginForm, signOut } from "./session.js";
@@ -15,12 +16,21 @@ function navigate(path) {
   window.location.assign(path);
 }
 
+// The address bar as the applicants panel reads and updates it: filters stay in the link.
+const pageLink = {
+  read: () => window.location.search,
+  write: (query) => window.history.replaceState(null, "", `${window.location.pathname}${query}`),
+};
+
 document.addEventListener("alpine:init", () => {
   const api = createApiClient(window.fetch.bind(window), () => document.cookie);
   window.Alpine.data("loginForm", () => loginForm(api, navigate));
   window.Alpine.data("signOut", () => signOut(api, navigate));
   window.Alpine.data("jobsPanel", () =>
     jobsPanel(api, readJson("jobs-data", []), () => window.location.reload()),
+  );
+  window.Alpine.data("applicantsPanel", () =>
+    applicantsPanel(api, readJson("applicants-data", {}), pageLink),
   );
   window.Alpine.data("applyForm", () =>
     applyForm(api, readJson("apply-state", {}), (form) => new FormData(form)),

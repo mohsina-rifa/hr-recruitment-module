@@ -2,8 +2,15 @@ from django.urls import path
 
 from accounts.api import LoginView, LogoutView, MeView
 from accounts.views import login_page, my_interviews_page
-from applications.api import ApplyView
-from applications.views import apply_page
+from applications.api import (
+    ApplicationCvView,
+    ApplicationDetailView,
+    ApplicationHistoryView,
+    ApplicationListView,
+    ApplicationMoveView,
+    ApplyView,
+)
+from applications.views import apply_page, recruiter_applicants_page
 from core.api import HealthView
 from jobs.api import (
     JobCloseView,
@@ -35,6 +42,27 @@ api_patterns = [
         ApplyView.as_view(),
         name="public-job-applications",
     ),
+    path("api/v1/applications", ApplicationListView.as_view(), name="applications"),
+    path(
+        "api/v1/applications/<int:application_id>",
+        ApplicationDetailView.as_view(),
+        name="application-detail",
+    ),
+    path(
+        "api/v1/applications/<int:application_id>/moves",
+        ApplicationMoveView.as_view(),
+        name="application-moves",
+    ),
+    path(
+        "api/v1/applications/<int:application_id>/history",
+        ApplicationHistoryView.as_view(),
+        name="application-history",
+    ),
+    path(
+        "api/v1/applications/<int:application_id>/cv",
+        ApplicationCvView.as_view(),
+        name="application-cv",
+    ),
 ]
 
 page_patterns = [
@@ -43,6 +71,7 @@ page_patterns = [
     path("jobs/<int:job_id>/apply", apply_page, name="job-apply"),
     path("login", login_page, name="login"),
     path("recruiter/", recruiter_jobs_page, name="recruiter"),
+    path("recruiter/applicants", recruiter_applicants_page, name="recruiter-applicants"),
     path("my/interviews", my_interviews_page, name="my-interviews"),
 ]
 

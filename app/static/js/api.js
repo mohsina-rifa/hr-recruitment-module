@@ -60,6 +60,7 @@ export function createApiClient(fetchFn, readCookies) {
   }
 
   return {
+    get: (url) => send("GET", url),
     post: (url, body) => send("POST", url, body),
     patch: (url, body) => send("PATCH", url, body),
   };

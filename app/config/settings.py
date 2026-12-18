@@ -65,6 +65,7 @@ INSTALLED_APPS = [
     "audit",
     "jobs",
     "applications",
+    "interviews",
     "offers",
 ]
 
@@ -160,6 +161,8 @@ SPECTACULAR_SETTINGS = {
     "VERSION": "1",
     "SERVE_INCLUDE_SCHEMA": False,
     "COMPONENT_SPLIT_REQUEST": True,
+    # Every step field (step, rejected_from, from_step, to_step) uses the one step list.
+    "ENUM_NAME_OVERRIDES": {"StepEnum": "applications.models.Application.Step"},
 }
 
 SEED_ON_START = _flag("SEED_ON_START")

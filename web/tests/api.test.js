@@ -89,6 +89,16 @@ describe("createApiClient", () => {
     expect(fetchFn.mock.calls[0][1].method).toBe("PATCH");
   });
 
+  it("uses GET with no body for reads", async () => {
+    const fetchFn = vi.fn().mockResolvedValue(jsonResponse(200, { count: 0 }));
+
+    const result = await createApiClient(fetchFn, () => "").get("/api/v1/applications");
+
+    expect(fetchFn.mock.calls[0][1].method).toBe("GET");
+    expect(fetchFn.mock.calls[0][1].body).toBeUndefined();
+    expect(result.data).toEqual({ count: 0 });
+  });
+
   it("reports an unreachable server instead of throwing", async () => {
     const api = createApiClient(vi.fn().mockRejectedValue(new TypeError("offline")), () => "");
 

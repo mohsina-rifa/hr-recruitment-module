@@ -1,0 +1,237 @@
+{% extends "recruiter/base.html" %}
+{% block title %}Applicants{% endblock %}
+{% block panel %}
+  {# With JavaScript off the server rows, the GET form and the pager links do the work; applicants-panel.js takes over when it runs. Every value is shown with autoescaping or x-text only. #}
+  <section class="panel"
+           x-data="applicantsPanel"
+           aria-labelledby="applicants-heading">
+    <div class="panel-header">
+      <h1 id="applicants-heading">Applicants</h1>
+    </div>
+    {% if counts %}
+      <h2 class="visually-hidden">Applicants per step</h2>
+      <ul class="step-counts" data-testid="step-counts">
+        {% for value, label, count in counts %}
+          <li>
+            {{ label }}: <strong x-text="counts.{{ value }}">{{ count }}</strong>
+          </li>
+        {% endfor %}
+        <li>
+          Total: <strong x-text="total">{{ total }}</strong>
+        </li>
+      </ul>
+    {% endif %}
+    <form method="get"
+          action="{% url 'recruiter-applicants' %}"
+          class="filter-form"
+          aria-label="Filter applicants"
+          x-on:submit.prevent="applyFilters">
+      <div class="field">
+        <label for="filter-job">Job</label>
+        <select id="filter-job" name="job" x-model="filters.job">
+          <option value="">All jobs</option>
+          {% for job_id, title in job_choices %}
+            <option value="{{ job_id }}"
+                    {% if values.job == job_id|stringformat:"s" %}selected{% endif %}>{{ title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="filter-step">Step</label>
+        <select id="filter-step" name="step" x-model="filters.step">
+          <option value="">All steps</option>
+          {% for value, label in step_choices %}
+            <option value="{{ value }}" {% if values.step == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="filter-sort">Sort by applied date</label>
+        <select id="filter-sort" name="sort" x-model="filters.sort">
+          {% for value, label in sort_choices %}
+            <option value="{{ value }}" {% if values.sort == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="button primary">Show applicants</button>
+        <a class="button" href="{% url 'recruiter-applicants' %}">Clear filters</a>
+      </div>
+    </form>
+    {% if filter_error %}
+      <p class="notice error" role="alert">{{ filter_error }}</p>
+    {% endif %}
+    <div class="panel-status" role="status" aria-live="polite">
+      <p x-show="loading" x-cloak>Loading applicants…</p>
+      <p class="notice error" x-show="loadError" x-text="loadError" x-cloak></p>
+      <p class="empty-state"
+         data-testid="applicants-empty"
+         x-show="isEmpty"
+         {% if rows or filter_error %}x-cloak{% endif %}>No applicants match these filters.</p>
+    </div>
+    <table class="jobs-table applicants-table"
+           x-show="hasRows"
+           x-bind:aria-busy="loading ? 'true' : 'false'"
+           {% if not rows %}x-cloak{% endif %}>
+      <caption class="visually-hidden">Applicants, sorted by applied date</caption>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Job</th>
+          <th scope="col">Step</th>
+          <th scope="col">Applied (Dhaka)</th>
+          <th scope="col">
+            <span class="visually-hidden">Actions</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody x-show="plain">
+        {% for row in rows %}
+          <tr>
+            <td data-label="Name">{{ row.full_name }}</td>
+            <td data-label="Job">{{ row.job.title }}</td>
+            <td data-label="Step">{{ row.get_step_display }}</td>
+            <td data-label="Applied (Dhaka)">{{ row.applied_text }}</td>
+            <td></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+      <tbody x-cloak x-bind:class="loading ? 'stale' : ''">
+        <template x-for="row in rows" x-bind:key="row.id">
+          <tr data-testid="applicant-row">
+            <td data-label="Name" x-text="row.full_name"></td>
+            <td data-label="Job" x-text="row.job.title"></td>
+            <td data-label="Step" x-text="row.step_label"></td>
+            <td data-label="Applied (Dhaka)" x-text="row.applied_text"></td>
+            <td class="row-actions">
+              <button type="button"
+                      class="button"
+                      x-bind:data-id="row.id"
+                      x-on:click="openHistory">History</button>
+              <template x-if="row.has_moves">
+                <button type="button"
+                        class="button primary"
+                        x-bind:data-id="row.id"
+                        x-on:click="openMove">Move</button>
+              </template>
+            </td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+    {% if page %}
+      <nav class="pagination" aria-label="Applicant pages">
+        <span x-text="pageText">Page {{ page.page }}, {{ page.count }} applicant{{ page.count|pluralize }}</span>
+        {% if previous_url %}
+          <a href="{{ previous_url }}" x-show="plain">Previous page</a>
+        {% endif %}
+        {% if next_url %}
+          <a href="{{ next_url }}" x-show="plain">Next page</a>
+        {% endif %}
+        <a x-cloak
+           x-show="previousUrl"
+           x-bind:href="previousUrl"
+           x-on:click.prevent="previousPage">Previous page</a>
+        <a x-cloak
+           x-show="nextUrl"
+           x-bind:href="nextUrl"
+           x-on:click.prevent="nextPage">Next page</a>
+      </nav>
+    {% endif %}
+    <dialog class="dialog"
+            x-ref="moveDialog"
+            aria-labelledby="move-heading"
+            x-on:cancel="cancelMove"
+            x-on:close="moveClosed">
+      <form novalidate x-on:submit.prevent="sendMove">
+        <h2 id="move-heading" x-text="moveTitle">Move</h2>
+        <fieldset class="choices" aria-describedby="move-message">
+          <legend>Choose the move</legend>
+          <template x-for="option in dialog.options" x-bind:key="option.to_step">
+            <label class="choice">
+              <input type="radio"
+                     name="to_step"
+                     data-autofocus
+                     x-bind:value="option.to_step"
+                     x-model="dialog.choice">
+              <span x-text="option.label"></span>
+            </label>
+          </template>
+        </fieldset>
+        <p class="field-error"
+           id="move-message"
+           role="alert"
+           data-testid="move-message"
+           x-text="dialog.message"></p>
+        <div class="field" x-show="dialog.choice">
+          <label for="move-reason">
+            Reason <span x-show="reasonRequired">(required)</span>
+          </label>
+          <textarea id="move-reason"
+                    name="reason"
+                    rows="3"
+                    maxlength="500"
+                    x-model="dialog.reason"
+                    x-bind:aria-required="reasonRequired ? 'true' : 'false'"
+                    aria-describedby="move-reason-error move-reason-count"></textarea>
+          <p class="field-help" id="move-reason-count" x-text="reasonCount"></p>
+          <p class="field-error"
+             id="move-reason-error"
+             data-testid="move-reason-error"
+             x-text="dialog.fieldErrors.reason"></p>
+        </div>
+        <div class="form-actions">
+          <button type="submit"
+                  class="button primary"
+                  x-bind:disabled="dialog.sending"
+                  x-bind:aria-busy="dialog.sending ? 'true' : 'false'"
+                  x-text="sendLabel">Send move</button>
+          <button type="button"
+                  class="button"
+                  x-bind:disabled="dialog.sending"
+                  x-on:click="closeMove">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="dialog"
+            x-ref="historyDialog"
+            aria-labelledby="history-heading"
+            x-on:close="historyClosed">
+      <h2 id="history-heading" x-text="historyTitle">History</h2>
+      <p x-show="history.loading">Loading history…</p>
+      <p class="notice error"
+         role="alert"
+         x-show="history.error"
+         x-text="history.error"></p>
+      <p x-show="historyEmpty">No moves have been made yet.</p>
+      <ol class="history-list">
+        <template x-for="entry in history.entries" x-bind:key="entry.id">
+          <li data-testid="history-entry">
+            <strong x-text="entry.move_text"></strong>
+            <span class="field-help" x-text="entry.when_text"></span>
+            <span x-show="entry.reason" x-text="entry.reason"></span>
+          </li>
+        </template>
+      </ol>
+      <nav class="pagination" aria-label="History pages">
+        <button type="button"
+                class="button"
+                x-show="historyHasPrevious"
+                x-on:click="previousHistoryPage">Earlier moves</button>
+        <button type="button"
+                class="button"
+                x-show="historyHasNext"
+                x-on:click="nextHistoryPage">Later moves</button>
+      </nav>
+      <div class="form-actions">
+        <a class="button" x-bind:href="historyCvUrl">Download CV</a>
+        <button type="button"
+                class="button primary"
+                x-show="historyCanMove"
+                x-on:click="moveFromHistory">Move</button>
+        <button type="button" class="button" data-autofocus x-on:click="closeHistory">Close</button>
+      </div>
+    </dialog>
+    {{ panel_data|json_script:"applicants-data" }}
+  </section>
+{% endblock %}

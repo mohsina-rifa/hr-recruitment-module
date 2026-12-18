@@ -19,16 +19,20 @@ class Command(BaseCommand):
         # Each area's seed is imported here, not at module level, so loading this
         # command never imports the areas in a cycle (R-07).
         from accounts.seed import seed_recruiter, seed_users
-        from applications.seed import seed_applications
+        from applications.seed import seed_applications, seed_pipeline
         from core import time as clock
         from jobs.seed import seed_jobs
 
         now = clock.now_utc()
         with transaction.atomic():
             users = seed_users(settings.SEED_USER_PASSWORD)
-            jobs = seed_jobs(seed_recruiter(), now)
+            recruiter = seed_recruiter()
+            jobs = seed_jobs(recruiter, now)
             # After the jobs, so a fresh database has open jobs to apply to.
             applications = seed_applications(now)
+            # After the applications, so there are applicants to move.
+            moves = seed_pipeline(recruiter, now)
         self.stdout.write(
-            f"Seed done: {users} users, {jobs} jobs and {applications} applications added."
+            f"Seed done: {users} users, {jobs} jobs, {applications} applications "
+            f"and {moves} pipeline moves added."
         )

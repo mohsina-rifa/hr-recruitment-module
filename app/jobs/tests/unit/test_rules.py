@@ -6,7 +6,6 @@ from unittest import mock
 
 import pytest
 
-from applications.selectors import hired_count
 from core.errors import Conflict, Invalid
 from jobs.rules import check_deadline_edit, check_openings, check_publish
 from offers.selectors import reserved_count
@@ -89,6 +88,6 @@ def test_jobs_reads_hired_and_reserved_counts_from_their_owning_areas():
     reserved.assert_called_once_with(7, MORNING)
 
 
-def test_hired_and_reserved_counts_are_zero_until_u4_and_u6_replace_them():
-    assert hired_count(7) == 0
+def test_the_reserved_count_is_zero_until_u6_replaces_it():
+    # u4 made hired_count real; its integration test is in test_pipeline_service.py.
     assert reserved_count(7, MORNING) == 0

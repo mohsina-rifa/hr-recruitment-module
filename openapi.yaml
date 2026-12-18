@@ -3,6 +3,276 @@ info:
   title: Acme Digital Recruitment API
   version: '1'
 paths:
+  /api/v1/applications:
+    get:
+      operationId: applications_list
+      parameters:
+      - in: query
+        name: job
+        schema:
+          type: integer
+        description: Only this job's applicants
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: Page number, from 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+        description: Entries per page, 1 to 100 (default 20)
+      - in: query
+        name: sort
+        schema:
+          type: string
+          enum:
+          - newest
+          - oldest
+        description: By applied date (default newest)
+      - in: query
+        name: step
+        schema:
+          type: string
+          enum:
+          - applied
+          - hired
+          - interview
+          - offer
+          - rejected
+          - screening
+          - withdrawn
+        description: Only applicants at this step
+      tags:
+      - applications
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicantPage'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
+  /api/v1/applications/{application_id}:
+    get:
+      operationId: applications_read
+      parameters:
+      - in: path
+        name: application_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - applications
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicantRow'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+  /api/v1/applications/{application_id}/cv:
+    get:
+      operationId: applications_cv
+      parameters:
+      - in: path
+        name: application_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - applications
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.wordprocessingml.document:
+              schema:
+                type: string
+                format: binary
+          description: The CV as an attachment
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+  /api/v1/applications/{application_id}/history:
+    get:
+      operationId: applications_history
+      description: 'Read only: no method here changes or deletes a history entry (405,
+        AC4.7.3).'
+      parameters:
+      - in: path
+        name: application_id
+        schema:
+          type: integer
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: Page number, from 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+        description: Entries per page, 1 to 100 (default 20)
+      tags:
+      - applications
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HistoryPage'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
+  /api/v1/applications/{application_id}/moves:
+    post:
+      operationId: applications_move
+      description: |-
+        View mixin for recruiter writes checked in the order 401, 403 role, 403 csrf_failed.
+
+        Session authentication normally checks CSRF while signing the user in, so an
+        interviewer without a token would get csrf_failed instead of forbidden (BR5.5).
+        `csrf_after_role` moves that check to `CsrfChecked`, after `IsRecruiter`; the two
+        are only ever set together here, so no view can skip the check.
+      parameters:
+      - in: path
+        name: application_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - applications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MoveRequestRequest'
+        required: true
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicantRow'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MoveConflict'
+          description: Refused move or stale version (with current_step and allowed_moves),
+            or try_again
   /api/v1/auth/login:
     post:
       operationId: auth_login
@@ -579,6 +849,99 @@ paths:
           description: Invalid input; `fields` names each field
 components:
   schemas:
+    Actor:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+      required:
+      - id
+      - name
+    AllowedMove:
+      type: object
+      properties:
+        to_step:
+          $ref: '#/components/schemas/StepEnum'
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        reason_required:
+          type: boolean
+      required:
+      - kind
+      - reason_required
+      - to_step
+    ApplicantPage:
+      type: object
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+          maximum: 100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApplicantRow'
+        counts:
+          $ref: '#/components/schemas/StepCounts'
+        total:
+          type: integer
+      required:
+      - count
+      - counts
+      - page
+      - page_size
+      - results
+      - total
+    ApplicantRow:
+      type: object
+      description: One applicant as the recruiter screen lists it, with the moves
+        allowed now (BR4.5).
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        job:
+          allOf:
+          - $ref: '#/components/schemas/JobRef'
+          readOnly: true
+        step:
+          allOf:
+          - $ref: '#/components/schemas/StepEnum'
+          readOnly: true
+        rejected_from:
+          readOnly: true
+          oneOf:
+          - $ref: '#/components/schemas/StepEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        version:
+          type: integer
+          readOnly: true
+        allowed_moves:
+          type: array
+          items:
+            $ref: '#/components/schemas/AllowedMove'
+          readOnly: true
+      required:
+      - allowed_moves
+      - created_at
+      - full_name
+      - id
+      - job
+      - rejected_from
+      - step
+      - version
     ApplicationCreated:
       type: object
       properties:
@@ -616,6 +979,9 @@ components:
       - cv
       - email
       - full_name
+    BlankEnum:
+      enum:
+      - ''
     ClosedReasonEnum:
       enum:
       - deadline_passed
@@ -665,6 +1031,57 @@ components:
           type: string
       required:
       - status
+    HistoryEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        actor:
+          allOf:
+          - $ref: '#/components/schemas/Actor'
+          readOnly: true
+        from_step:
+          allOf:
+          - $ref: '#/components/schemas/StepEnum'
+          readOnly: true
+        to_step:
+          allOf:
+          - $ref: '#/components/schemas/StepEnum'
+          readOnly: true
+        reason:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - actor
+      - created_at
+      - from_step
+      - id
+      - reason
+      - to_step
+    HistoryPage:
+      type: object
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+          maximum: 100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/HistoryEntry'
+      required:
+      - count
+      - page
+      - page_size
+      - results
     Job:
       type: object
       properties:
@@ -754,6 +1171,16 @@ components:
       - page
       - page_size
       - results
+    JobRef:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+      required:
+      - id
+      - title
     JobRequest:
       type: object
       properties:
@@ -803,6 +1230,20 @@ components:
       - salary_max
       - salary_min
       - title
+    KindEnum:
+      enum:
+      - forward
+      - back
+      - reject
+      - withdraw
+      - undo_reject
+      type: string
+      description: |-
+        * `forward` - forward
+        * `back` - back
+        * `reject` - reject
+        * `withdraw` - withdraw
+        * `undo_reject` - undo_reject
     LoginRequest:
       type: object
       properties:
@@ -817,6 +1258,52 @@ components:
       required:
       - email
       - password
+    MoveConflict:
+      type: object
+      description: 'The 409 body of a refused move: the shared error body plus what
+        is allowed now.'
+      properties:
+        status:
+          type: integer
+        code:
+          type: string
+        message:
+          type: string
+        request_id:
+          type: string
+        fields:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+        current_step:
+          $ref: '#/components/schemas/StepEnum'
+        allowed_moves:
+          type: array
+          items:
+            $ref: '#/components/schemas/AllowedMove'
+      required:
+      - code
+      - message
+      - request_id
+      - status
+    MoveRequestRequest:
+      type: object
+      description: The move body as the OpenAPI document shows it; MoveSerializer
+        does the checking.
+      properties:
+        to_step:
+          $ref: '#/components/schemas/StepEnum'
+        version:
+          type: integer
+          minimum: 1
+        reason:
+          type: string
+          maxLength: 500
+      required:
+      - to_step
+      - version
     NullEnum:
       enum:
       - null
@@ -994,6 +1481,31 @@ components:
         * `draft` - Draft
         * `published` - Published
         * `closed` - Closed
+    StepCounts:
+      type: object
+      properties:
+        applied:
+          type: integer
+        screening:
+          type: integer
+        interview:
+          type: integer
+        offer:
+          type: integer
+        hired:
+          type: integer
+        rejected:
+          type: integer
+        withdrawn:
+          type: integer
+      required:
+      - applied
+      - hired
+      - interview
+      - offer
+      - rejected
+      - screening
+      - withdrawn
     StepEnum:
       enum:
       - applied

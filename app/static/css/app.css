@@ -302,6 +302,87 @@ textarea {
   margin-top: 0;
 }
 
+/* Recruiter applicants panel. The current page is underlined, not only coloured. */
+.site-nav {
+  display: flex;
+  gap: var(--gap);
+}
+
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+.step-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem var(--gap);
+  margin: 0 0 var(--gap);
+  padding: 0;
+  list-style: none;
+}
+
+.filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 var(--gap);
+}
+
+/* A long job title would otherwise widen the select past a phone screen. */
+.filter-form .field {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.filter-form select {
+  max-width: 100%;
+}
+
+.stale {
+  opacity: 0.5;
+}
+
+.field-help {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.dialog {
+  width: min(34rem, calc(100vw - 2rem));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--gap);
+  overflow-wrap: anywhere;
+}
+
+.dialog::backdrop {
+  background: rgb(31 41 51 / 50%);
+}
+
+.choices {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  font-weight: 400;
+}
+
+.history-list {
+  padding-left: 1.25rem;
+}
+
+.history-list li {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.5rem;
+}
+
 /* Phones: each table row becomes a stacked card with its column name beside each value. */
 @media (max-width: 640px) {
   .jobs-table thead {

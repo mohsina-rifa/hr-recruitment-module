@@ -12,7 +12,7 @@ from pathlib import Path
 
 from django.conf import settings
 
-AREAS = ("config", "core", "accounts", "audit", "jobs", "applications", "offers")
+AREAS = ("config", "core", "accounts", "audit", "jobs", "applications", "interviews", "offers")
 SKIPPED_PARTS = {"tests", "migrations"}
 
 

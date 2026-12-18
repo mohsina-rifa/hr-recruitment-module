@@ -12,3 +12,13 @@ def reserved_count(job_id: int, now: datetime) -> int:
     already so callers never change.
     """
     return 0
+
+
+def has_accepted_offer(application_id: int) -> bool:
+    """Whether the application has an Accepted offer: the gate for Offer -> Hired.
+
+    Answers False in u4-pipeline-screen, which has no offers yet, so the pipeline refuses
+    Offer -> Hired with its explaining message. u6-offers replaces this with the real
+    check (contract C8).
+    """
+    return False

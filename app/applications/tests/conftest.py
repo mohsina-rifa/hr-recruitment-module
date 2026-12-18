@@ -3,6 +3,7 @@
 import pytest
 from rest_framework.test import APIClient
 
+from applications.tests.support import staff_csrf_client
 from core.tests.support import FROZEN_NOW
 from jobs.tests.factories import make_published_job
 
@@ -18,6 +19,16 @@ def open_job(db, frozen_now):
         employment_type="permanent",
         deadline="2026-12-31",
     )
+
+
+@pytest.fixture
+def recruiter_csrf(recruiter):
+    return staff_csrf_client(recruiter)
+
+
+@pytest.fixture
+def interviewer_csrf(interviewer):
+    return staff_csrf_client(interviewer)
 
 
 @pytest.fixture

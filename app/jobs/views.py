@@ -13,27 +13,12 @@ from rest_framework.exceptions import ValidationError
 from core import time as clock
 from core.auth import RECRUITER, staff_page_required
 from core.errors import Invalid, NotFound
-from core.pagination import paginate
+from core.pagination import page_links, paginate
 from jobs import filters, rules, selectors
 from jobs.models import Job
 from jobs.serializers import JobSerializer
 
 LIST_ONLY_FIELDS = ("ordering", "page", "page_size")
-
-
-def _page_links(page: dict, params) -> dict:
-    """Previous and next links that keep every other field of the query (BR3.7)."""
-
-    def link(number):
-        query = params.copy()
-        query["page"] = number
-        return f"?{query.urlencode()}"
-
-    shown_so_far = page["page"] * page["page_size"]
-    return {
-        "previous_url": link(page["page"] - 1) if page["page"] > 1 else None,
-        "next_url": link(page["page"] + 1) if shown_so_far < page["count"] else None,
-    }
 
 
 def _messages(detail) -> dict[str, str]:
@@ -68,7 +53,7 @@ def job_list_page(request):
     page = paginate(filters.search_public_jobs(now, query.search), request.GET)
     context["page"] = page
     context["jobs"] = _with_salary_text(page["results"])
-    context.update(_page_links(page, request.GET))
+    context.update(page_links(page, request.GET))
     return render(request, "public/job_list.html", context)
 
 
@@ -137,6 +122,6 @@ def recruiter_jobs_page(request):
         "jobs": jobs,
         "jobs_data": jobs_data,
         "employment_types": Job.EmploymentType.choices,
-        **_page_links(page, request.GET),
+        **page_links(page, request.GET),
     }
     return render(request, "recruiter/jobs.html", context)
