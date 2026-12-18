@@ -69,12 +69,15 @@ build/
 .DS_Store
 .venv/
 
-# Local assignment inputs (kept locally, not committed)
+# Local inputs (kept locally, not committed)
 common-instructions.md
 dos_and_donts.md
-hr-question-paper-project.md
 team-fullstack.txt
 common-mistakes.md
+
+# assignment files
+hr-question-paper-project.md
+crm-question-paper-project.md
 
 # AI-DLC local framework and runtime records
 /aidlc/
