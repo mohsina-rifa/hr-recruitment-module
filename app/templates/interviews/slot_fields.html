@@ -1,0 +1,70 @@
+{# The interviewer and the Dhaka start and end of a booking, shared by the Schedule and Reschedule dialogs; bound to the component's `slot`. Text reaches the page through x-text only. #}
+<p class="field-error"
+   role="alert"
+   data-testid="slot-message"
+   x-text="slot.message"></p>
+<div class="field">
+  <label for="{{ prefix }}-interviewer">Interviewer</label>
+  <select id="{{ prefix }}-interviewer"
+          name="interviewer"
+          data-autofocus
+          x-model="slot.interviewer"
+          aria-describedby="{{ prefix }}-interviewer-error">
+    <option value="">Choose an interviewer</option>
+    <template x-for="person in slot.interviewers" x-bind:key="person.value">
+      <option x-bind:value="person.value"
+              x-bind:selected="person.value === slot.interviewer"
+              x-text="person.name"></option>
+    </template>
+  </select>
+  <p class="field-error"
+     id="{{ prefix }}-interviewer-error"
+     data-testid="slot-error-interviewer"
+     x-text="slot.fieldErrors.interviewer"></p>
+</div>
+<fieldset class="choices" aria-describedby="{{ prefix }}-starts-error">
+  <legend>Start (Dhaka time)</legend>
+  <div class="field-row">
+    <div class="field">
+      <label for="{{ prefix }}-start-date">Start date</label>
+      <input id="{{ prefix }}-start-date"
+             type="date"
+             name="start_date"
+             x-model="slot.startDate">
+    </div>
+    <div class="field">
+      <label for="{{ prefix }}-start-time">Start time</label>
+      <input id="{{ prefix }}-start-time"
+             type="time"
+             name="start_time"
+             x-model="slot.startTime">
+    </div>
+  </div>
+  <p class="field-error"
+     id="{{ prefix }}-starts-error"
+     data-testid="slot-error-starts_at"
+     x-text="slot.fieldErrors.starts_at"></p>
+</fieldset>
+<fieldset class="choices" aria-describedby="{{ prefix }}-ends-error">
+  <legend>End (Dhaka time)</legend>
+  <div class="field-row">
+    <div class="field">
+      <label for="{{ prefix }}-end-date">End date</label>
+      <input id="{{ prefix }}-end-date"
+             type="date"
+             name="end_date"
+             x-model="slot.endDate">
+    </div>
+    <div class="field">
+      <label for="{{ prefix }}-end-time">End time</label>
+      <input id="{{ prefix }}-end-time"
+             type="time"
+             name="end_time"
+             x-model="slot.endTime">
+    </div>
+  </div>
+  <p class="field-error"
+     id="{{ prefix }}-ends-error"
+     data-testid="slot-error-ends_at"
+     x-text="slot.fieldErrors.ends_at"></p>
+</fieldset>

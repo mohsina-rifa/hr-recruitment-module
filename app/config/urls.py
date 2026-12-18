@@ -1,7 +1,7 @@
 from django.urls import path
 
 from accounts.api import LoginView, LogoutView, MeView
-from accounts.views import login_page, my_interviews_page
+from accounts.views import login_page
 from applications.api import (
     ApplicationCvView,
     ApplicationDetailView,
@@ -12,6 +12,16 @@ from applications.api import (
 )
 from applications.views import apply_page, recruiter_applicants_page
 from core.api import HealthView
+from interviews.api import (
+    InterviewCancelView,
+    InterviewDetailView,
+    InterviewerListView,
+    InterviewListCreateView,
+    MyInterviewCompleteView,
+    MyInterviewDetailView,
+    MyInterviewListView,
+)
+from interviews.views import my_interviews_page, recruiter_interviews_page
 from jobs.api import (
     JobCloseView,
     JobDetailView,
@@ -63,6 +73,29 @@ api_patterns = [
         ApplicationCvView.as_view(),
         name="application-cv",
     ),
+    path("api/v1/interviews", InterviewListCreateView.as_view(), name="interviews"),
+    path(
+        "api/v1/interviews/<int:interview_id>",
+        InterviewDetailView.as_view(),
+        name="interview-detail",
+    ),
+    path(
+        "api/v1/interviews/<int:interview_id>/cancel",
+        InterviewCancelView.as_view(),
+        name="interview-cancel",
+    ),
+    path("api/v1/my/interviews", MyInterviewListView.as_view(), name="my-interviews-api"),
+    path(
+        "api/v1/my/interviews/<int:interview_id>",
+        MyInterviewDetailView.as_view(),
+        name="my-interview-detail",
+    ),
+    path(
+        "api/v1/my/interviews/<int:interview_id>/complete",
+        MyInterviewCompleteView.as_view(),
+        name="my-interview-complete",
+    ),
+    path("api/v1/users", InterviewerListView.as_view(), name="users"),
 ]
 
 page_patterns = [
@@ -72,6 +105,7 @@ page_patterns = [
     path("login", login_page, name="login"),
     path("recruiter/", recruiter_jobs_page, name="recruiter"),
     path("recruiter/applicants", recruiter_applicants_page, name="recruiter-applicants"),
+    path("recruiter/interviews", recruiter_interviews_page, name="recruiter-interviews"),
     path("my/interviews", my_interviews_page, name="my-interviews"),
 ]
 

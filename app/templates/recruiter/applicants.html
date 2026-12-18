@@ -58,86 +58,9 @@
         <a class="button" href="{% url 'recruiter-applicants' %}">Clear filters</a>
       </div>
     </form>
-    {% if filter_error %}
-      <p class="notice error" role="alert">{{ filter_error }}</p>
-    {% endif %}
-    <div class="panel-status" role="status" aria-live="polite">
-      <p x-show="loading" x-cloak>Loading applicants…</p>
-      <p class="notice error" x-show="loadError" x-text="loadError" x-cloak></p>
-      <p class="empty-state"
-         data-testid="applicants-empty"
-         x-show="isEmpty"
-         {% if rows or filter_error %}x-cloak{% endif %}>No applicants match these filters.</p>
-    </div>
-    <table class="jobs-table applicants-table"
-           x-show="hasRows"
-           x-bind:aria-busy="loading ? 'true' : 'false'"
-           {% if not rows %}x-cloak{% endif %}>
-      <caption class="visually-hidden">Applicants, sorted by applied date</caption>
-      <thead>
-        <tr>
-          <th scope="col">Name</th>
-          <th scope="col">Job</th>
-          <th scope="col">Step</th>
-          <th scope="col">Applied (Dhaka)</th>
-          <th scope="col">
-            <span class="visually-hidden">Actions</span>
-          </th>
-        </tr>
-      </thead>
-      <tbody x-show="plain">
-        {% for row in rows %}
-          <tr>
-            <td data-label="Name">{{ row.full_name }}</td>
-            <td data-label="Job">{{ row.job.title }}</td>
-            <td data-label="Step">{{ row.get_step_display }}</td>
-            <td data-label="Applied (Dhaka)">{{ row.applied_text }}</td>
-            <td></td>
-          </tr>
-        {% endfor %}
-      </tbody>
-      <tbody x-cloak x-bind:class="loading ? 'stale' : ''">
-        <template x-for="row in rows" x-bind:key="row.id">
-          <tr data-testid="applicant-row">
-            <td data-label="Name" x-text="row.full_name"></td>
-            <td data-label="Job" x-text="row.job.title"></td>
-            <td data-label="Step" x-text="row.step_label"></td>
-            <td data-label="Applied (Dhaka)" x-text="row.applied_text"></td>
-            <td class="row-actions">
-              <button type="button"
-                      class="button"
-                      x-bind:data-id="row.id"
-                      x-on:click="openHistory">History</button>
-              <template x-if="row.has_moves">
-                <button type="button"
-                        class="button primary"
-                        x-bind:data-id="row.id"
-                        x-on:click="openMove">Move</button>
-              </template>
-            </td>
-          </tr>
-        </template>
-      </tbody>
-    </table>
-    {% if page %}
-      <nav class="pagination" aria-label="Applicant pages">
-        <span x-text="pageText">Page {{ page.page }}, {{ page.count }} applicant{{ page.count|pluralize }}</span>
-        {% if previous_url %}
-          <a href="{{ previous_url }}" x-show="plain">Previous page</a>
-        {% endif %}
-        {% if next_url %}
-          <a href="{{ next_url }}" x-show="plain">Next page</a>
-        {% endif %}
-        <a x-cloak
-           x-show="previousUrl"
-           x-bind:href="previousUrl"
-           x-on:click.prevent="previousPage">Previous page</a>
-        <a x-cloak
-           x-show="nextUrl"
-           x-bind:href="nextUrl"
-           x-on:click.prevent="nextPage">Next page</a>
-      </nav>
-    {% endif %}
+    {% include "partials/list_status.html" with error=filter_error loading_text="Loading applicants…" empty_testid="applicants-empty" empty_text="No applicants match these filters." with_notice=True %}
+    {% include "recruiter/applicants_table.html" with table_class="applicants-table" caption="Applicants, sorted by applied date" row_testid="applicant-row" %}
+    {% include "partials/pager.html" with pages_label="Applicant pages" noun="applicant" %}
     <dialog class="dialog"
             x-ref="moveDialog"
             aria-labelledby="move-heading"
@@ -231,6 +154,27 @@
                 x-on:click="moveFromHistory">Move</button>
         <button type="button" class="button" data-autofocus x-on:click="closeHistory">Close</button>
       </div>
+    </dialog>
+    <dialog class="dialog"
+            x-ref="scheduleDialog"
+            aria-labelledby="schedule-heading"
+            x-on:cancel="keepScheduleWhileSending"
+            x-on:close="scheduleClosed">
+      <form novalidate x-on:submit.prevent="sendSchedule">
+        <h2 id="schedule-heading" x-text="scheduleTitle">Schedule an interview</h2>
+        {% include "interviews/slot_fields.html" with prefix="schedule" %}
+        <div class="form-actions">
+          <button type="submit"
+                  class="button primary"
+                  x-bind:disabled="slot.sending"
+                  x-bind:aria-busy="slot.sending ? 'true' : 'false'"
+                  x-text="scheduleLabel">Schedule</button>
+          <button type="button"
+                  class="button"
+                  x-bind:disabled="slot.sending"
+                  x-on:click="closeSchedule">Close</button>
+        </div>
+      </form>
     </dialog>
     {{ panel_data|json_script:"applicants-data" }}
   </section>

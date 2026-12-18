@@ -24,8 +24,7 @@ from applications.tests.support import (
     upload,
 )
 from core.errors import Conflict
-from core.logging import JsonFormatter, PersonalDataFilter, RequestIdFilter
-from core.tests.support import FROZEN_NOW, assert_error
+from core.tests.support import FROZEN_NOW, assert_error, log_lines
 
 CANCEL = "interviews.services.cancel_scheduled"
 WITHDRAW = "offers.services.withdraw_open_offer"
@@ -146,27 +145,13 @@ def test_br1_8_the_pipeline_asks_the_gate_and_moves_once_it_answers_true(
     assert moved.step == to_step
 
 
-def test_br5_1_the_temporary_checks_answer_false_and_zero_until_u5_and_u6():
-    from interviews import selectors as interview_selectors
-    from interviews import services as interview_services
+# The interview checks are real since u5 and are tested in app/interviews/tests.
+def test_br5_1_the_temporary_offer_checks_answer_false_until_u6():
     from offers import selectors as offer_selectors
     from offers import services as offer_services
 
-    assert interview_selectors.has_completed_interview(1) is False
-    assert interview_services.cancel_scheduled(1, None, FROZEN_NOW) == 0
     assert offer_selectors.has_accepted_offer(1) is False
     assert offer_services.withdraw_open_offer(1, None, FROZEN_NOW) is False
-
-
-def _lines(caplog, logger_name) -> list[dict]:
-    formatter = JsonFormatter()
-    lines = []
-    for record in caplog.records:
-        if record.name == logger_name:
-            RequestIdFilter().filter(record)
-            PersonalDataFilter().filter(record)
-            lines.append(json.loads(formatter.format(record)))
-    return lines
 
 
 def test_nfr6_8_move_log_lines_carry_ids_steps_and_result_but_no_personal_data(
@@ -182,7 +167,7 @@ def test_nfr6_8_move_log_lines_carry_ids_steps_and_result_but_no_personal_data(
         move_api(recruiter_csrf, application.id, "screening", version=2, csrf=False)
         move_api(recruiter_csrf, 999999, "screening", version=1)
 
-    lines = _lines(caplog, "applications.pipeline")
+    lines = log_lines(caplog, "applications.pipeline")
     assert [line["result"] for line in lines] == [
         "moved",
         "stale",
@@ -212,7 +197,7 @@ def test_nfr6_9_cv_download_log_lines_carry_ids_and_result_but_no_personal_data(
         (cv_dir / application.cv_file).unlink()
         recruiter_client.get(f"/api/v1/applications/{application.id}/cv")
 
-    lines = _lines(caplog, "applications.cv")
+    lines = log_lines(caplog, "applications.cv")
     assert [(line["message"], line["result"]) for line in lines] == [
         ("application.cv_download", "sent"),
         ("application.cv_download", "missing"),

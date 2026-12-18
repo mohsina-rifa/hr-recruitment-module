@@ -1,0 +1,38 @@
+{% extends "partials/staff_table.html" %}
+{# The applicant list of the Applicants page, with its History, Move and Schedule interview buttons. #}
+{% block head %}
+  <th scope="col">Name</th>
+  <th scope="col">Job</th>
+  <th scope="col">Step</th>
+  <th scope="col">Applied (Dhaka)</th>
+{% endblock %}
+{% block plain_cells %}
+  <td data-label="Name">{{ row.full_name }}</td>
+  <td data-label="Job">{{ row.job.title }}</td>
+  <td data-label="Step">{{ row.get_step_display }}</td>
+  <td data-label="Applied (Dhaka)">{{ row.applied_text }}</td>
+{% endblock %}
+{% block cells %}
+  <td data-label="Name" x-text="row.full_name"></td>
+  <td data-label="Job" x-text="row.job.title"></td>
+  <td data-label="Step" x-text="row.step_label"></td>
+  <td data-label="Applied (Dhaka)" x-text="row.applied_text"></td>
+  <td class="row-actions">
+    <button type="button"
+            class="button"
+            x-bind:data-id="row.id"
+            x-on:click="openHistory">History</button>
+    <template x-if="row.has_moves">
+      <button type="button"
+              class="button primary"
+              x-bind:data-id="row.id"
+              x-on:click="openMove">Move</button>
+    </template>
+    <template x-if="row.can_schedule">
+      <button type="button"
+              class="button"
+              x-bind:data-id="row.id"
+              x-on:click="openSchedule">Schedule interview</button>
+    </template>
+  </td>
+{% endblock %}

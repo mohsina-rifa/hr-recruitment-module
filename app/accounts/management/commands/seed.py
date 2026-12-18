@@ -7,7 +7,10 @@ from django.db import transaction
 
 
 class Command(BaseCommand):
-    help = "Load the invented sample users, jobs and applications (only when SEED_ON_START=true)."
+    help = (
+        "Load the invented sample users, jobs, applications and interviews "
+        "(only when SEED_ON_START=true)."
+    )
 
     def handle(self, *args, **options):
         if not settings.SEED_ON_START:
@@ -21,6 +24,7 @@ class Command(BaseCommand):
         from accounts.seed import seed_recruiter, seed_users
         from applications.seed import seed_applications, seed_pipeline
         from core import time as clock
+        from interviews.seed import seed_interviews
         from jobs.seed import seed_jobs
 
         now = clock.now_utc()
@@ -32,7 +36,9 @@ class Command(BaseCommand):
             applications = seed_applications(now)
             # After the applications, so there are applicants to move.
             moves = seed_pipeline(recruiter, now)
+            # After the moves, so an applicant is at the Interview step.
+            interviews = seed_interviews(recruiter, now)
         self.stdout.write(
-            f"Seed done: {users} users, {jobs} jobs, {applications} applications "
-            f"and {moves} pipeline moves added."
+            f"Seed done: {users} users, {jobs} jobs, {applications} applications, "
+            f"{moves} pipeline moves and {interviews} interviews added."
         )

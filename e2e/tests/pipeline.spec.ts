@@ -1,36 +1,5 @@
-import { readFileSync } from "node:fs";
-import { expect, test, type Browser, type Page, type TestInfo } from "@playwright/test";
-import { signInAsRecruiter } from "./helpers";
-
-// Invented seed job (app/jobs/seed.py) that stays open for 14 days after the seed.
-const OPEN_SEED_JOB = "Customer Support Lead";
-const REAL_PDF = readFileSync(
-  new URL("../../app/applications/tests/fixtures/real.pdf", import.meta.url),
-);
-const CV_NAME = "invented-applicant-cv.pdf";
-
-// Desktop and phone share one database, so each test applies as a new invented person
-// through the public apply API, then works with that one applicant.
-async function newApplicant(browser: Browser, testInfo: TestInfo, label: string) {
-  const name = `${label} ${testInfo.project.name} ${Date.now()}`;
-  const visitor = await browser.newContext();
-  const page = await visitor.newPage();
-  await page.goto("/login");
-  const token = (await visitor.cookies()).find((cookie) => cookie.name === "csrftoken")?.value;
-  const jobs = await visitor.request.get(`/api/v1/public/jobs?q=${encodeURIComponent(OPEN_SEED_JOB)}`);
-  const jobId = (await jobs.json()).results[0].id;
-  const response = await visitor.request.post(`/api/v1/public/jobs/${jobId}/applications`, {
-    headers: { "X-CSRFToken": token ?? "" },
-    multipart: {
-      full_name: name,
-      email: `${label.replace(/\W/g, "").toLowerCase()}-${testInfo.project.name}-${Date.now()}@example.com`,
-      cv: { name: CV_NAME, mimeType: "application/pdf", buffer: REAL_PDF },
-    },
-  });
-  expect(response.status()).toBe(201);
-  await visitor.close();
-  return { name, jobId };
-}
+import { expect, test, type Page } from "@playwright/test";
+import { CV_NAME, newApplicant, signInAsRecruiter } from "./helpers";
 
 async function openApplicants(page: Page, jobId: number): Promise<void> {
   await signInAsRecruiter(page);

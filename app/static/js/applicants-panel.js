@@ -1,8 +1,12 @@
 // The recruiter's applicants panel: filters and paging kept in the link, the Move
 // dialog and the history panel. The server rendered the first page; this script
 // takes over from the same data and talks to the API through api.js. Names and
-// reasons reach the page through x-text only, never as HTML.
+// reasons reach the page through x-text only, never as HTML. Rows at Interview also offer
+// the Schedule dialog (u5-interviews, BR6.4).
 import { fieldMessages } from "./api.js";
+import { dialogControls } from "./dialogs.js";
+import { dhakaDayTime, emptySlot, loadInterviewers, slotText, submitSlot } from "./interview-slot.js";
+import { buildQuery, compose, fetchPage, listView, pageNavigation } from "./staff-list.js";
 
 export const STEP_LABELS = Object.freeze({
   applied: "Applied",
@@ -38,22 +42,13 @@ const DHAKA_DAY = new Intl.DateTimeFormat("en-GB", {
   month: "short",
   year: "numeric",
 });
-const DHAKA_TIME = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Dhaka",
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
 
 export function dhakaDay(instant) {
   return DHAKA_DAY.format(new Date(instant));
 }
 
 export function dhakaTime(instant) {
-  return `${DHAKA_TIME.format(new Date(instant))} (Dhaka time)`;
+  return `${dhakaDayTime(instant)} (Dhaka time)`;
 }
 
 export function moveLabel(move) {
@@ -67,6 +62,7 @@ export function toRow(row) {
     step_label: STEP_LABELS[row.step],
     applied_text: dhakaDay(row.created_at),
     has_moves: row.allowed_moves.length > 0,
+    can_schedule: row.step === "interview",
     options: row.allowed_moves.map((move) => ({ ...move, label: moveLabel(move) })),
   };
 }
@@ -87,15 +83,7 @@ export function readFilters(search) {
 }
 
 export function filterQuery(filters) {
-  const params = new URLSearchParams();
-  for (const name of FILTER_NAMES) {
-    const value = String(filters[name] ?? "");
-    if (value !== "") {
-      params.set(name, value);
-    }
-  }
-  const query = params.toString();
-  return query ? `?${query}` : "";
+  return buildQuery(filters, FILTER_NAMES);
 }
 
 // The client checks are a convenience only; the server decides (frontend-components.md).
@@ -133,7 +121,8 @@ function emptyHistory() {
 
 export function applicantsPanel(api, initial, link) {
   const paging = initial.paging ?? {};
-  return {
+  const source = { api, link, path: "/api/v1/applications", names: FILTER_NAMES, error: LOAD_ERROR };
+  return compose(listView, pageNavigation, dialogControls, {
     filters: readFilters(link.read()),
     rows: (initial.rows ?? []).map(toRow),
     counts: initial.counts ?? {},
@@ -143,20 +132,10 @@ export function applicantsPanel(api, initial, link) {
     loadError: "",
     dialog: emptyDialog(),
     history: emptyHistory(),
+    slot: emptySlot(),
+    scheduleRow: null,
+    notice: "",
     opener: null,
-
-    // The server's own rows and links are for browsers without this script.
-    get plain() {
-      return false;
-    },
-
-    get hasRows() {
-      return this.rows.length > 0;
-    },
-
-    get isEmpty() {
-      return !this.loading && this.loadError === "" && this.rows.length === 0;
-    },
 
     get pageText() {
       const count = this.paging.count;
@@ -172,35 +151,11 @@ export function applicantsPanel(api, initial, link) {
       return shown < this.paging.count ? filterQuery({ ...this.filters, page: this.paging.page + 1 }) : "";
     },
 
-    async applyFilters() {
-      this.filters.page = "";
-      await this.load();
-    },
-
-    async previousPage() {
-      this.filters.page = String(this.paging.page - 1);
-      await this.load();
-    },
-
-    async nextPage() {
-      this.filters.page = String(this.paging.page + 1);
-      await this.load();
-    },
-
     async load() {
-      const query = filterQuery(this.filters);
-      link.write(query);
-      this.loading = true;
-      this.loadError = "";
-      const result = await api.get(`/api/v1/applications${query}`);
-      this.loading = false;
-      if (!result.ok) {
-        this.rows = [];
-        const fields = Object.values(fieldMessages(result.fields));
-        this.loadError = result.status === 422 && fields.length ? fields.join(" ") : LOAD_ERROR;
-        return;
+      const data = await fetchPage(this, source);
+      if (data) {
+        this.showPage(data);
       }
-      this.showPage(result.data);
     },
 
     showPage(data) {
@@ -220,34 +175,8 @@ export function applicantsPanel(api, initial, link) {
       }
     },
 
-    findRow(id) {
-      return this.rows.find((row) => String(row.id) === String(id));
-    },
-
     replaceRow(fresh) {
       this.rows = this.rows.map((row) => (row.id === fresh.id ? fresh : row));
-    },
-
-    showDialog(ref) {
-      this.$nextTick?.(() => {
-        const element = this.$refs?.[ref];
-        element?.showModal();
-        element?.querySelector("[data-autofocus]")?.focus();
-      });
-    },
-
-    closeDialog(ref, closed) {
-      const element = this.$refs?.[ref];
-      if (element?.open) {
-        // Its close event runs `closed`, as Escape does.
-        element.close();
-      } else {
-        closed.call(this);
-      }
-    },
-
-    restoreFocus() {
-      this.opener?.focus?.();
     },
 
     openMove(event) {
@@ -431,5 +360,56 @@ export function applicantsPanel(api, initial, link) {
       this.closeHistory();
       this.showDialog("moveDialog");
     },
-  };
+
+    // The Schedule dialog, for an applicant at Interview (BR6.4).
+    async openSchedule(event) {
+      const row = this.findRow(event.currentTarget.dataset.id);
+      if (!row || !row.can_schedule) {
+        return;
+      }
+      this.opener = event.currentTarget;
+      this.scheduleRow = row;
+      this.slot = emptySlot();
+      this.notice = "";
+      this.showDialog("scheduleDialog");
+      await loadInterviewers(api, this.slot);
+    },
+
+    get scheduleTitle() {
+      return this.scheduleRow ? `Schedule an interview for ${this.scheduleRow.full_name}` : "Schedule an interview";
+    },
+
+    get scheduleLabel() {
+      return this.slot.sending ? "Scheduling…" : "Schedule";
+    },
+
+    // On 409 or 422 the dialog stays open with the message (W1 step 5).
+    async sendSchedule() {
+      const row = this.scheduleRow;
+      const booked = await submitSlot(this.slot, (body) =>
+        api.post("/api/v1/interviews", { application: row.id, ...body }),
+      );
+      if (booked) {
+        this.notice = `Interview booked for ${row.full_name}: ${slotText(booked.starts_at, booked.ends_at)}.`;
+        this.closeSchedule();
+      }
+    },
+
+    // Escape closes the dialog, except while a booking is on its way.
+    keepScheduleWhileSending(event) {
+      if (this.slot.sending) {
+        event.preventDefault();
+      }
+    },
+
+    closeSchedule() {
+      this.closeDialog("scheduleDialog", this.scheduleClosed);
+    },
+
+    scheduleClosed() {
+      this.scheduleRow = null;
+      this.slot = emptySlot();
+      this.restoreFocus();
+    },
+  });
 }

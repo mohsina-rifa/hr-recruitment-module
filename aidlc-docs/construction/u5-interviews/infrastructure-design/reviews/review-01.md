@@ -1,0 +1,29 @@
+## Review
+
+**Verdict:** READY
+**Reviewer:** aidlc-architecture-reviewer-agent
+**Date:** 2026-12-18T00:00:00Z
+**Iteration:** 1
+**Verdict Dictated:** no
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Major | aidlc/spaces/default/intents/261211-recruitment-system/construction/u5-interviews/infrastructure-design/infrastructure-specification.md > Changes from U4 > URLs and Templates and static files rows | The spec lists the page `/my/interviews` and the template `templates/interviewer/my_interviews.html` as new and says all pages are added to `config/urls.py`. They already exist: `config/urls.py` has `path("my/interviews", my_interviews_page, name="my-interviews")`, the view is `accounts.views.my_interviews_page`, and the template is a placeholder page. A developer following the spec would add a duplicate route, or put the view in `interviews/views.py` while the URL still points at `accounts.views`. | Say that the existing route, view and template are changed, not added. Name where the real view lives (move it to `interviews.views` and repoint the import in `config/urls.py`, or keep it in `accounts.views`). Only `/recruiter/interviews` and the seven API paths are new. | New |
+| R-02 | Minor | infrastructure-specification.md > Database row | The migration depends on "the Applications migrations", which is not a resolvable name. The FK to Application needs `("applications", "0001_initial")` at least. The latest is `0003_pipeline_event_append_only_trigger`. The FK to User needs the accounts migration or `migrations.swappable_dependency(settings.AUTH_USER_MODEL)`. The `applicant_key` column, copied from Application `email_key`, is also not mentioned in the Database row. | Name the exact dependencies. Pin Applications to its latest migration, add the user dependency, and list `applicant_key` among the columns. | New |
+| R-03 | Minor | infrastructure-specification.md > Area row | It lists `models.py`, `rules.py`, `serializers.py`, `api.py`, `views.py` and `seed.py` as U5's additions. But `interviews/services.py` and `selectors.py` already hold the temporary `cancel_scheduled` and `has_completed_interview`, and the NFR design names the new `InterviewService` and the `selectors` functions (`recruiter_list`, `mine`, `interviewers`). The spec also adds an index on `(status, starts_at)`, which no NFR-design row asks for. The list order is computed from annotated keys, so the index may never be used. | List `services.py` and `selectors.py` as "replace the temporary bodies". Either justify the `(status, starts_at)` index against the NFR9.6 query or drop it. | New |
+| R-04 | Minor | infrastructure-specification.md > Templates row, and the existing `templates/recruiter/base.html` | The Interviews link goes into `recruiter/base.html`, which has a Jobs and Applicants `<nav>`. The interviewer page extends the root `base.html`, which has no nav. "The interviewer header gets a My interviews link in `base.html`" does not say which `base.html`. Because `/my/interviews` is the interviewer's only page, a link on it is only needed if a nav is added. | Say which file gets which link. Drop the interviewer link, or say how an interviewer nav is built. | New |
+| R-05 | Minor | aidlc/spaces/default/intents/261211-recruitment-system/construction/u5-interviews/infrastructure-design/traceability.json > coverage for NFR11.8, NFR11.9, NFR10.5, NFR13.6 | These point to "infrastructure-specification.md: NFR11.8" and so on. The spec never mentions those IDs. The content sits in the Templates, OpenAPI and Dependencies rows only. The "named pytest group" targets for NFR12.14 and NFR12.16 also have no matching group in `cicd-pipeline.md`. The groups are Validation, Access, Paging and Time. The only rollback test named is the NFR12.15 one, and the PROTECT and DELETE 405 behaviour has no test. | Add the NFR IDs to the spec rows that cover them. Add a named group for NFR12.14 (service write and audit roll back together) and a test that DELETE answers 405 and PROTECT blocks a deletion (NFR12.16). | New |
+| R-06 | Minor | infrastructure-specification.md > Seed row | The seed command prints a summary line, and `seed_interviews` runs inside the same `transaction.atomic()` block, after `seed_pipeline`. The row does not say it joins that block, takes `recruiter` and `now`, or adds its count to the "Seed done" message. It also needs an interviewer user from `seed_users`, and the spec does not confirm one exists. | State the call site (inside the atomic block, with `recruiter` and `now`), the output message change, and that an interviewer seed user is used. | New |
+
+### Validation Tool Results
+
+| Tool | Result | Interpretation |
+|---|---|---|
+| traceability sensor (reported by caller) | PASS | IDs resolve. The target text in the Minor traceability finding above is still not matched in the artifacts. |
+| Manual check against `config/urls.py`, `core/migrations/0001_btree_gist.py`, `accounts/management/commands/seed.py`, `templates/recruiter/base.html` and `Makefile` | Dependency `("core", "0001_btree_gist")` correct. Constraint names `no_interviewer_clash` and `no_applicant_clash` match the contract (C7 and named_constraints). `interviews` is in `INSTALLED_APPS` and `AREAS`. No new dependency, so `make audit` is unchanged. The `/my/interviews` route already exists. | Only the findings above. |
+
+### Summary
+
+The infrastructure design is sound and stays within U5. It adds no containers, settings or dependencies, and every NFR from the NFR design has a home or a test group. The one real issue is that it treats the existing `/my/interviews` page, view and template as new. The rest are precision gaps: unpinned migration dependencies, unlabelled traceability targets, and missing test groups for NFR12.14 and NFR12.16.

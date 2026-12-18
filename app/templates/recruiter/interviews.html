@@ -1,0 +1,108 @@
+{% extends "recruiter/base.html" %}
+{% block title %}Interviews{% endblock %}
+{% block panel %}
+  {# With JavaScript off the server rows, the GET form and the pager links do the work; interviews-panel.js takes over when it runs. Every value is shown with autoescaping or x-text only. #}
+  <section class="panel"
+           x-data="interviewsPanel"
+           aria-labelledby="interviews-heading">
+    <div class="panel-header">
+      <h1 id="interviews-heading">Interviews</h1>
+    </div>
+    <form method="get"
+          action="{% url 'recruiter-interviews' %}"
+          class="filter-form"
+          aria-label="Filter interviews"
+          x-on:submit.prevent="applyFilters">
+      <div class="field">
+        <label for="filter-status">Status</label>
+        <select id="filter-status" name="status" x-model="filters.status">
+          <option value="">All statuses</option>
+          {% for value, label in status_choices %}
+            <option value="{{ value }}"
+                    {% if values.status == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="filter-interviewer">Interviewer</label>
+        <select id="filter-interviewer"
+                name="interviewer"
+                x-model="filters.interviewer">
+          <option value="">All interviewers</option>
+          {% for person_id, name in interviewer_choices %}
+            <option value="{{ person_id }}"
+                    {% if values.interviewer == person_id|stringformat:"s" %}selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="button primary">Show interviews</button>
+        <a class="button" href="{% url 'recruiter-interviews' %}">Clear filters</a>
+      </div>
+    </form>
+    {% include "partials/list_status.html" with error=filter_error loading_text="Loading interviews…" empty_testid="interviews-empty" empty_text="No interviews match these filters." with_notice=True %}
+    {% include "interviews/table.html" with recruiter=True caption="Interviews, upcoming Scheduled ones first" row_testid="interview-row" %}
+    {% include "partials/pager.html" with pages_label="Interview pages" noun="interview" %}
+    <dialog class="dialog"
+            x-ref="rescheduleDialog"
+            aria-labelledby="reschedule-heading"
+            x-on:cancel="keepWhileSending"
+            x-on:close="rescheduleClosed">
+      <form novalidate x-on:submit.prevent="sendReschedule">
+        <h2 id="reschedule-heading" x-text="rescheduleTitle">Reschedule the interview</h2>
+        {% include "interviews/slot_fields.html" with prefix="reschedule" %}
+        <div class="form-actions">
+          <button type="submit"
+                  class="button primary"
+                  x-bind:disabled="slot.sending"
+                  x-bind:aria-busy="slot.sending ? 'true' : 'false'"
+                  x-text="rescheduleLabel">Save new time</button>
+          <button type="button"
+                  class="button"
+                  x-bind:disabled="slot.sending"
+                  x-on:click="closeReschedule">Close</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="dialog"
+            x-ref="cancelDialog"
+            aria-labelledby="cancel-heading"
+            x-on:cancel="keepWhileSending"
+            x-on:close="cancelClosed">
+      <form novalidate x-on:submit.prevent="sendCancel">
+        <h2 id="cancel-heading" x-text="cancelTitle">Cancel the interview</h2>
+        <p class="field-error"
+           role="alert"
+           data-testid="cancel-message"
+           x-text="cancel.message"></p>
+        <div class="field">
+          <label for="cancel-reason">Reason (optional)</label>
+          <textarea id="cancel-reason"
+                    name="reason"
+                    rows="3"
+                    maxlength="500"
+                    data-autofocus
+                    x-model="cancel.reason"
+                    aria-describedby="cancel-reason-error cancel-reason-count"></textarea>
+          <p class="field-help" id="cancel-reason-count" x-text="reasonCount"></p>
+          <p class="field-error"
+             id="cancel-reason-error"
+             data-testid="cancel-reason-error"
+             x-text="cancel.fieldErrors.reason"></p>
+        </div>
+        <div class="form-actions">
+          <button type="submit"
+                  class="button primary"
+                  x-bind:disabled="cancel.sending"
+                  x-bind:aria-busy="cancel.sending ? 'true' : 'false'"
+                  x-text="cancelLabel">Cancel interview</button>
+          <button type="button"
+                  class="button"
+                  x-bind:disabled="cancel.sending"
+                  x-on:click="closeCancel">Keep interview</button>
+        </div>
+      </form>
+    </dialog>
+    {{ panel_data|json_script:"interviews-data" }}
+  </section>
+{% endblock %}

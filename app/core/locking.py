@@ -1,6 +1,7 @@
 """Write transactions with a bounded wait for row locks.
 
-Lock order, always: job -> application -> interview/offer. Taking locks in one
+Lock order, always: job -> application -> interview advisory keys (sorted) ->
+interview/offer rows. Taking locks in one
 order means two workflows cannot wait on each other; the 5 s timeout is the
 safety net, and a deadlock or timeout answers 409 try_again. Nothing retries
 automatically, so a request never runs twice.

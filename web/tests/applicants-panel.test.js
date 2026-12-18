@@ -16,6 +16,11 @@ import {
   toEntry,
   toRow,
 } from "../../app/static/js/applicants-panel.js";
+import { SAVE_ERROR } from "../../app/static/js/interview-slot.js";
+import { INTERVIEW, INTERVIEWERS as STAFF } from "./interview-fixtures.js";
+
+const INTERVIEWERS = { results: STAFF.results.slice(0, 1) };
+const BOOKED = { ...INTERVIEW };
 
 const SCREENING_MOVES = [
   { to_step: "interview", kind: "forward", reason_required: false },
@@ -402,5 +407,105 @@ describe("the history panel (AC4.7.1, AC4.7.6, AC4.7.7)", () => {
     await panel.openHistory(event);
     panel.closeHistory();
     expect(panel.history.row).toBe(null);
+  });
+});
+
+// u5-interviews: the Schedule dialog for an applicant at Interview (AC5.1.1, AC5.2.2, BR6.4).
+describe("the Schedule dialog (AC5.1.1, AC5.1.2, AC5.2.2)", () => {
+  const AT_INTERVIEW = { ...ROW, step: "interview" };
+
+  function schedulePanel(post) {
+    const api = {
+      get: vi.fn().mockResolvedValue(ok(INTERVIEWERS)),
+      post: vi.fn().mockResolvedValue(post),
+    };
+    const initial = { rows: [AT_INTERVIEW], counts: COUNTS, total: 1, paging: { count: 1, page: 1, page_size: 20 } };
+    return { panel: applicantsPanel(api, initial, { read: () => "", write: vi.fn() }), api };
+  }
+
+  async function openFilled(panel) {
+    await panel.openSchedule(clickOn(ROW.id));
+    Object.assign(panel.slot, {
+      interviewer: "2",
+      startDate: "2026-06-15",
+      startTime: "10:00",
+      endDate: "2026-06-15",
+      endTime: "11:00",
+    });
+  }
+
+  it("is offered only for a row at Interview", async () => {
+    const { panel } = makePanel();
+    expect(toRow(ROW).can_schedule).toBe(false);
+    expect(toRow(AT_INTERVIEW).can_schedule).toBe(true);
+
+    await panel.openSchedule(clickOn(ROW.id));
+
+    expect(panel.scheduleRow).toBe(null);
+  });
+
+  it("fetches the interviewers when it opens", async () => {
+    const { panel, api } = schedulePanel(ok(BOOKED));
+
+    await panel.openSchedule(clickOn(ROW.id));
+
+    expect(api.get).toHaveBeenCalledWith("/api/v1/users?role=interviewer");
+    expect(panel.scheduleTitle).toBe("Schedule an interview for নুসরাত জাহান");
+    expect(panel.slot.interviewers.map((person) => person.name)).toEqual(["Farhana Islam"]);
+  });
+
+  it("on 201 books with the +06:00 offset, closes and says when", async () => {
+    const { panel, api } = schedulePanel({ ...ok(BOOKED), status: 201 });
+    await openFilled(panel);
+
+    await panel.sendSchedule();
+
+    expect(api.post).toHaveBeenCalledWith("/api/v1/interviews", {
+      application: 7,
+      interviewer: 2,
+      starts_at: "2026-06-15T10:00:00+06:00",
+      ends_at: "2026-06-15T11:00:00+06:00",
+    });
+    expect(panel.notice).toBe(
+      "Interview booked for নুসরাত জাহান: 15 Jun 2026, 10:00 to 11:00 (Dhaka time).",
+    );
+    expect(panel.scheduleRow).toBe(null);
+  });
+
+  it("on 409 keeps the dialog open with the clash message", async () => {
+    const { panel } = schedulePanel(failed(409, {}, {}, "The interviewer is busy at that time."));
+    await openFilled(panel);
+
+    await panel.sendSchedule();
+
+    expect(panel.slot.message).toBe("The interviewer is busy at that time.");
+    expect(panel.scheduleRow).not.toBe(null);
+    expect(panel.scheduleLabel).toBe("Schedule");
+  });
+
+  it("on 422 shows the message beside the named field", async () => {
+    const message = "The end must be after the start.";
+    const { panel } = schedulePanel(failed(422, {}, { ends_at: [message] }, "Some fields are invalid."));
+    await openFilled(panel);
+
+    await panel.sendSchedule();
+
+    expect(panel.slot.fieldErrors.ends_at).toBe(message);
+  });
+
+  it("on 500 shows a plain error, and Escape waits while a booking is sending", async () => {
+    const { panel } = schedulePanel(failed(500));
+    await openFilled(panel);
+    await panel.sendSchedule();
+    expect(panel.slot.message).toBe(SAVE_ERROR);
+
+    const escape = { preventDefault: vi.fn() };
+    panel.slot.sending = true;
+    panel.keepScheduleWhileSending(escape);
+    expect(escape.preventDefault).toHaveBeenCalled();
+    expect(panel.scheduleLabel).toBe("Scheduling…");
+    panel.slot.sending = false;
+    panel.closeSchedule();
+    expect(panel.scheduleRow).toBe(null);
   });
 });

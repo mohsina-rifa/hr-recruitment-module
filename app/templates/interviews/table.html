@@ -1,0 +1,58 @@
+{% extends "partials/staff_table.html" %}
+{# The interview list of both the recruiter's Interviews page and the interviewer's My interviews. `recruiter` adds the Interviewer column, the cancel reason and the Reschedule and Cancel buttons; otherwise the row offers Complete once the interview has ended. #}
+{% block head %}
+  <th scope="col">Applicant</th>
+  <th scope="col">Job</th>
+  {% if recruiter %}<th scope="col">Interviewer</th>{% endif %}
+  <th scope="col">When</th>
+  <th scope="col">Status</th>
+{% endblock %}
+{% block plain_cells %}
+  <td data-label="Applicant">{{ row.application.full_name }}</td>
+  <td data-label="Job">{{ row.application.job.title }}</td>
+  {% if recruiter %}<td data-label="Interviewer">{{ row.interviewer.full_name }}</td>{% endif %}
+  <td data-label="When">{{ row.slot_text }}</td>
+  <td data-label="Status">
+    {{ row.get_status_display }}
+    {% if recruiter and row.cancel_reason %}<span class="status-note">{{ row.cancel_reason }}</span>{% endif %}
+    {% if row.note %}<span class="status-note">{{ row.note }}</span>{% endif %}
+  </td>
+{% endblock %}
+{% block cells %}
+  <td data-label="Applicant" x-text="row.application.name"></td>
+  <td data-label="Job" x-text="row.application.job.title"></td>
+  {% if recruiter %}<td data-label="Interviewer" x-text="row.interviewer.name"></td>{% endif %}
+  <td data-label="When" x-text="row.slot_text"></td>
+  <td data-label="Status">
+    <span x-text="row.status_label"></span>
+    {% if recruiter %}
+      <span class="status-note"
+            x-show="row.cancel_reason"
+            x-text="row.cancel_reason"></span>
+    {% endif %}
+    <span class="status-note" x-show="row.note" x-text="row.note"></span>
+  </td>
+  <td class="row-actions">
+    {% if recruiter %}
+      <template x-if="row.is_scheduled">
+        <button type="button"
+                class="button"
+                x-bind:data-id="row.id"
+                x-on:click="openReschedule">Reschedule</button>
+      </template>
+      <template x-if="row.is_scheduled">
+        <button type="button"
+                class="button"
+                x-bind:data-id="row.id"
+                x-on:click="openCancel">Cancel interview</button>
+      </template>
+    {% else %}
+      <template x-if="row.can_complete">
+        <button type="button"
+                class="button primary"
+                x-bind:data-id="row.id"
+                x-on:click="openComplete">Complete</button>
+      </template>
+    {% endif %}
+  </td>
+{% endblock %}

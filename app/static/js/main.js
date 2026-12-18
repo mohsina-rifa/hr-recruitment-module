@@ -3,7 +3,9 @@
 import { createApiClient } from "./api.js";
 import { applicantsPanel } from "./applicants-panel.js";
 import { applyForm } from "./apply-form.js";
+import { interviewsPanel } from "./interviews-panel.js";
 import { jobsPanel } from "./jobs-panel.js";
+import { myInterviews } from "./my-interviews.js";
 import { loginForm, signOut } from "./session.js";
 
 // Data the server rendered into a JSON script element (Django's json_script).
@@ -16,7 +18,7 @@ function navigate(path) {
   window.location.assign(path);
 }
 
-// The address bar as the applicants panel reads and updates it: filters stay in the link.
+// The address bar as the staff panels read and update it: filters stay in the link.
 const pageLink = {
   read: () => window.location.search,
   write: (query) => window.history.replaceState(null, "", `${window.location.pathname}${query}`),
@@ -31,6 +33,12 @@ document.addEventListener("alpine:init", () => {
   );
   window.Alpine.data("applicantsPanel", () =>
     applicantsPanel(api, readJson("applicants-data", {}), pageLink),
+  );
+  window.Alpine.data("interviewsPanel", () =>
+    interviewsPanel(api, readJson("interviews-data", {}), pageLink),
+  );
+  window.Alpine.data("myInterviews", () =>
+    myInterviews(api, readJson("my-interviews-data", {}), pageLink),
   );
   window.Alpine.data("applyForm", () =>
     applyForm(api, readJson("apply-state", {}), (form) => new FormData(form)),

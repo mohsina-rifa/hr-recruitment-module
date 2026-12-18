@@ -1,0 +1,20 @@
+{# The pager of a staff list. The server's links work without JavaScript; the panel's own links take over when it runs. Needs `page`, `previous_url` and `next_url` in the context, plus `pages_label` and `noun`. #}
+{% if page %}
+  <nav class="pagination" aria-label="{{ pages_label }}">
+    <span x-text="pageText">Page {{ page.page }}, {{ page.count }} {{ noun }}{{ page.count|pluralize }}</span>
+    {% if previous_url %}
+      <a href="{{ previous_url }}" x-show="plain">Previous page</a>
+    {% endif %}
+    {% if next_url %}
+      <a href="{{ next_url }}" x-show="plain">Next page</a>
+    {% endif %}
+    <a x-cloak
+       x-show="previousUrl"
+       x-bind:href="previousUrl"
+       x-on:click.prevent="previousPage">Previous page</a>
+    <a x-cloak
+       x-show="nextUrl"
+       x-bind:href="nextUrl"
+       x-on:click.prevent="nextPage">Next page</a>
+  </nav>
+{% endif %}

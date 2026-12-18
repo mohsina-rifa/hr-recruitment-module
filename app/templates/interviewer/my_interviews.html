@@ -4,8 +4,54 @@
   {% include "partials/sign_out.html" %}
 {% endblock %}
 {% block content %}
-  <section class="panel" aria-labelledby="interviews-heading">
+  {# Only this interviewer's interviews. With JavaScript off the server rows and pager links do the work; my-interviews.js refreshes the list and adds the Complete dialog. Every value is shown with autoescaping or x-text only. #}
+  <section class="panel"
+           x-data="myInterviews"
+           aria-labelledby="interviews-heading">
     <h1 id="interviews-heading">My interviews</h1>
-    <p class="empty-state">No interviews are assigned to you yet.</p>
+    {% include "partials/list_status.html" with error=page_error loading_text="Loading your interviews…" empty_testid="my-interviews-empty" empty_text="You have no interviews yet." with_notice=False %}
+    {% include "interviews/table.html" with recruiter=False caption="My interviews, upcoming Scheduled ones first" row_testid="my-interview-row" %}
+    {% include "partials/pager.html" with pages_label="Interview pages" noun="interview" %}
+    <dialog class="dialog"
+            x-ref="completeDialog"
+            aria-labelledby="complete-heading"
+            x-on:cancel="keepWhileSending"
+            x-on:close="completeClosed">
+      <form novalidate x-on:submit.prevent="sendComplete">
+        <h2 id="complete-heading" x-text="completeTitle">Complete the interview</h2>
+        <p class="field-error"
+           role="alert"
+           data-testid="complete-message"
+           x-text="complete.message"></p>
+        <div class="field">
+          <label for="complete-note">Note (required)</label>
+          <textarea id="complete-note"
+                    name="note"
+                    rows="4"
+                    maxlength="1000"
+                    aria-required="true"
+                    data-autofocus
+                    x-model="complete.note"
+                    aria-describedby="complete-note-error complete-note-count"></textarea>
+          <p class="field-help" id="complete-note-count" x-text="noteCount"></p>
+          <p class="field-error"
+             id="complete-note-error"
+             data-testid="note-error"
+             x-text="complete.fieldErrors.note"></p>
+        </div>
+        <div class="form-actions">
+          <button type="submit"
+                  class="button primary"
+                  x-bind:disabled="complete.sending"
+                  x-bind:aria-busy="complete.sending ? 'true' : 'false'"
+                  x-text="completeLabel">Mark completed</button>
+          <button type="button"
+                  class="button"
+                  x-bind:disabled="complete.sending"
+                  x-on:click="closeComplete">Close</button>
+        </div>
+      </form>
+    </dialog>
+    {{ panel_data|json_script:"my-interviews-data" }}
   </section>
 {% endblock %}

@@ -1,9 +1,12 @@
 """Shared test data and checks: the fixed clock, the fixture password and the error body."""
 
+import json
 import threading
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from types import SimpleNamespace
+
+from core.logging import JsonFormatter, PersonalDataFilter, RequestIdFilter
 
 # Sunday 14 June 2026, 10:00 in Dhaka (UTC+6): the "today" used in the stories.
 FROZEN_NOW = datetime(2026, 6, 14, 4, 0, tzinfo=UTC)
@@ -23,6 +26,18 @@ def assert_error(response, status, code, field=None):
     return body
 
 
+def log_lines(caplog, logger_name) -> list[dict]:
+    """The captured records of one logger as the JSON lines the app writes, after its filters."""
+    formatter = JsonFormatter()
+    lines = []
+    for record in caplog.records:
+        if record.name == logger_name:
+            RequestIdFilter().filter(record)
+            PersonalDataFilter().filter(record)
+            lines.append(json.loads(formatter.format(record)))
+    return lines
+
+
 class FakeDriverError(Exception):
     """Stands in for the psycopg error Django wraps: it carries sqlstate and diag."""
 
@@ -37,6 +52,31 @@ def db_error(error_class, sqlstate, constraint=None):
     error = error_class("database said no")
     error.__cause__ = FakeDriverError(sqlstate, constraint)
     return error
+
+
+def send_together(requests):
+    """Send every request at the same moment, each from its own thread and connection.
+
+    Needs a `django_db(transaction=True)` test, so each connection sees the committed data.
+    """
+    from django.db import connection
+
+    start = threading.Barrier(len(requests))
+    responses = [None] * len(requests)
+
+    def send(index, request):
+        try:
+            start.wait(timeout=5)
+            responses[index] = request()
+        finally:
+            connection.close()
+
+    threads = [threading.Thread(target=send, args=item) for item in enumerate(requests)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    return responses
 
 
 @contextmanager

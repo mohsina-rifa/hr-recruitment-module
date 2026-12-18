@@ -1,0 +1,15 @@
+{# The screen states of a staff list: the server's error for a bad link, then loading, a failed load, a success notice and the empty list. The empty message shows without JavaScript only when the server found no rows. Needs `rows` in the context, plus `error`, `loading_text`, `empty_testid`, `empty_text` and `with_notice`. #}
+{% if error %}
+  <p class="notice error" role="alert">{{ error }}</p>
+{% endif %}
+<div class="panel-status" role="status" aria-live="polite">
+  <p x-show="loading" x-cloak>{{ loading_text }}</p>
+  <p class="notice error" x-show="loadError" x-text="loadError" x-cloak></p>
+  {% if with_notice %}
+    <p class="notice success" x-show="notice" x-text="notice" x-cloak></p>
+  {% endif %}
+  <p class="empty-state"
+     data-testid="{{ empty_testid }}"
+     x-show="isEmpty"
+     {% if rows or error %}x-cloak{% endif %}>{{ empty_text }}</p>
+</div>

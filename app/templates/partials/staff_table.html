@@ -1,0 +1,30 @@
+{# The table frame of a staff list: the server's rows for browsers without JavaScript, then the panel's rows. A list's own table extends this and fills the head, plain_cells and cells blocks. Needs `rows` in the context, plus `caption`, `row_testid` and, when wanted, `table_class`. #}
+<table class="jobs-table{% if table_class %} {{ table_class }}{% endif %}"
+       x-show="hasRows"
+       x-bind:aria-busy="loading ? 'true' : 'false'"
+       {% if not rows %}x-cloak{% endif %}>
+  <caption class="visually-hidden">{{ caption }}</caption>
+  <thead>
+    <tr>
+      {% block head %}{% endblock %}
+      <th scope="col">
+        <span class="visually-hidden">Actions</span>
+      </th>
+    </tr>
+  </thead>
+  <tbody x-show="plain">
+    {% for row in rows %}
+      <tr>
+        {% block plain_cells %}{% endblock %}
+        <td></td>
+      </tr>
+    {% endfor %}
+  </tbody>
+  <tbody x-cloak x-bind:class="loading ? 'stale' : ''">
+    <template x-for="row in rows" x-bind:key="row.id">
+      <tr data-testid="{{ row_testid }}">
+        {% block cells %}{% endblock %}
+      </tr>
+    </template>
+  </tbody>
+</table>

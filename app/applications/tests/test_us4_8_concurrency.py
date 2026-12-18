@@ -1,9 +1,6 @@
 """US4.8 Simultaneous moves stay correct, with real database connections in threads."""
 
-import threading
-
 import pytest
-from django.db import connection
 
 from applications.tests.support import (
     assert_moved,
@@ -14,7 +11,7 @@ from applications.tests.support import (
     reloaded,
     staff_csrf_client,
 )
-from core.tests.support import FROZEN_NOW, assert_error, row_locked
+from core.tests.support import FROZEN_NOW, assert_error, row_locked, send_together
 from jobs.tests.factories import make_published_job
 
 pytestmark = pytest.mark.django_db(transaction=True)
@@ -25,32 +22,12 @@ def screening(frozen_now):
     return make_application(make_published_job(FROZEN_NOW, deadline="2026-12-31"), "screening")
 
 
-def _send_together(requests):
-    """Send every request at the same moment, each from its own thread and connection."""
-    start = threading.Barrier(len(requests))
-    responses = [None] * len(requests)
-
-    def send(index, request):
-        try:
-            start.wait(timeout=5)
-            responses[index] = request()
-        finally:
-            connection.close()
-
-    threads = [threading.Thread(target=send, args=item) for item in enumerate(requests)]
-    for thread in threads:
-        thread.start()
-    for thread in threads:
-        thread.join()
-    return responses
-
-
 def test_ac4_8_1_to_ac4_8_3_two_moves_with_the_same_version_at_once_give_one_clear_result(
     recruiter, screening
 ):
     clients = [staff_csrf_client(recruiter), staff_csrf_client(recruiter)]
 
-    responses = _send_together(
+    responses = send_together(
         [
             lambda: move_api(clients[0], screening.id, "interview", version=1),
             lambda: move_api(clients[1], screening.id, "rejected", version=1),

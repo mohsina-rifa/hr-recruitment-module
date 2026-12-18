@@ -30,9 +30,23 @@ Each applicant follows Applied → Screening → Interview → Offer → Hired. 
 
 A refused move explains the current step and what is allowed, and the dialog stays open. If two recruiters move the same applicant at once, one move is saved and the other is asked to look again. A closed job never stops its applicants from being moved.
 
-Until interviews and offers are added, the moves Interview → Offer and Offer → Hired are always refused with a message: Offer needs a completed interview and Hired needs an accepted offer.
+Interview → Offer is allowed once the applicant has a Completed interview. Until offers are added, Offer → Hired is always refused with a message: Hired needs an accepted offer.
 
 The **History** button shows every move of an applicant, oldest first, with the recruiter, the time in Dhaka and the reason. The history can never be changed or deleted. The history panel also has **Download CV**, which only a signed-in recruiter can use; the CV downloads under the name it was uploaded with.
+
+## Interviews
+
+An applicant at the Interview step has a **Schedule interview** button on the Applicants panel. The dialog asks for an interviewer and a start and end date and time, always entered and shown in Dhaka time. Recruiters see every interview on the **Interviews** panel (`/recruiter/interviews`): upcoming Scheduled interviews first, soonest first, then the Completed and Cancelled ones, newest first. It filters by status and interviewer, and its filters and page number stay in the address. A Scheduled interview can be **rescheduled** (another time or interviewer) or **cancelled** with an optional reason.
+
+Booking rules:
+
+- The end must be after the start.
+- No interview may touch a Friday or Saturday in Dhaka. The end itself is not part of the interview, so Thursday 23:00 to Friday 00:00 is allowed.
+- An interviewer cannot have two interviews at the same time, and neither can an applicant, even across jobs. Back-to-back interviews (one ends at 11:00, the next starts at 11:00) are allowed. A clash is refused with "The interviewer is busy at that time." or "The applicant has another interview then.", and the dialog stays open. A cancelled interview frees its slot.
+- When two recruiters book the same slot at once, exactly one booking is saved.
+- Moving an applicant away from Interview cancels their Scheduled interviews; Completed interviews stay.
+
+Interviewers sign in to **My interviews** (`/my/interviews`), which lists only their own interviews. Once an interview has ended, its **Complete** button asks for a note of at most 1,000 characters (required) and marks it Completed. Interviewers cannot move applicants or see other interviewers' interviews.
 
 ## Where CVs are kept
 
@@ -52,7 +66,7 @@ All seed users are invented. Their password is the value of `SEED_USER_PASSWORD`
 | `farhana@acme.example` | Interviewer |
 | `rakib@acme.example` | Interviewer |
 
-The seed also adds three open published jobs, one of them written in Bangla, one job the recruiter closed by hand and one whose deadline has passed, and four invented applications with small CV files on the open jobs, moved to Screening, Interview, Rejected and Withdrawn. Jobs are seeded only when the database holds no job yet, applications only when it holds no application yet, and moves only when no move has been made yet, so a database seeded by an older version keeps its data; to start again from the seed data, run `docker compose down -v` and then `docker compose up` (this deletes everything in the database and every stored CV).
+The seed also adds three open published jobs, one of them written in Bangla, one job the recruiter closed by hand and one whose deadline has passed, and four invented applications with small CV files on the open jobs, moved to Screening, Interview, Rejected and Withdrawn. The applicant at Interview gets two interviews: one Scheduled with Farhana on the next working day, 10:00 to 11:00, and one Completed with Rakib on the working day before. Jobs are seeded only when the database holds no job yet, applications only when it holds no application yet, moves only when no move has been made yet, and interviews only when no interview exists yet, so a database seeded by an older version keeps its data; to start again from the seed data, run `docker compose down -v` and then `docker compose up` (this deletes everything in the database and every stored CV).
 
 ## Run the tests
 
