@@ -86,3 +86,9 @@ crm-question-paper-project.md
 # Python bytecode caches
 __pycache__/
 *.py[cod]
+
+# CRM (week-2-crm): local AI-DLC runtime and venv stay out of Git;
+# aidlc-docs/ (the committed record copy) is tracked
+week-2-crm/aidlc/
+week-2-crm/.aidlc/
+week-2-crm/.venv/
