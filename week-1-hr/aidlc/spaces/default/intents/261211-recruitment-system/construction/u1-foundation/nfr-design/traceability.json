@@ -1,0 +1,194 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-foundation",
+  "upstream_ids": [
+    "NFR9.1",
+    "NFR8.1",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR5.3",
+    "NFR5.4",
+    "NFR5.5",
+    "NFR5.6",
+    "NFR5.7",
+    "NFR6.1",
+    "NFR14.1",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR8.2",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR2.1",
+    "NFR13.1",
+    "NFR1.3",
+    "NFR4.1",
+    "NFR5.8",
+    "NFR6.2",
+    "NFR7.3",
+    "NFR10.1",
+    "NFR11.1",
+    "NFR12.4",
+    "NFR12.5",
+    "NFR13.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "performance-design.md: no cache, indexed queries"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "performance-design.md: shared paginator 20/100"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "security-design.md: serializer and service validation"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "security-design.md: core/errors.py exception handler"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "security-design.md: default slow hasher"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "security-design.md: ORM only"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "security-design.md: auto-escaping, Alpine CSP"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "security-design.md: CSRF middleware and csrf_protect"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "security-design.md: SessionAuth, role permissions, scoped querysets"
+    },
+    {
+      "id": "NFR5.6",
+      "status": "OK",
+      "target": "security-design.md: one generic 401"
+    },
+    {
+      "id": "NFR5.7",
+      "status": "OK",
+      "target": "security-design.md: environment-only settings"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "security-design.md: logging filter"
+    },
+    {
+      "id": "NFR14.1",
+      "status": "OK",
+      "target": "security-design.md: field max lengths"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "scalability-design.md: job row lock"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "scalability-design.md: lock_timeout and try_again"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "scalability-design.md: paginator on every list"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "reliability-design.md: compose health, migrate, seed"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "reliability-design.md: make test"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "reliability-design.md: health endpoint"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "reliability-design.md: core/time.py single clock"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "reliability-design.md: make lint and import-cycle test"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "observability-design.md: stable error code on every error log line"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "security-design.md: UTF-8 and NFC normalisation"
+    },
+    {
+      "id": "NFR5.8",
+      "status": "OK",
+      "target": "security-design.md: custom user model and session cookie"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "observability-design.md: request id middleware, stderr logs"
+    },
+    {
+      "id": "NFR7.3",
+      "status": "OK",
+      "target": "scalability-design.md: PostgreSQL 17 with btree_gist"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "reliability-design.md: drf-spectacular and OpenAPI test"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "security-design.md: labels, 360 px, states, words not colour"
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "observability-design.md: health endpoint as liveness"
+    },
+    {
+      "id": "NFR12.5",
+      "status": "OK",
+      "target": "reliability-design.md: Compose, Gunicorn, WhiteNoise, Makefile"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "reliability-design.md: lint and audit tools"
+    }
+  ]
+}

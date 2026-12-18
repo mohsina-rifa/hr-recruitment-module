@@ -1,0 +1,26 @@
+## Review
+
+**Verdict:** READY
+**Reviewer:** aidlc-architecture-reviewer-agent
+**Date:** 2026-12-18
+**Iteration:** 1
+**Verdict Dictated:** no
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Major | aidlc/spaces/default/intents/261211-recruitment-system/construction/u4-pipeline-screen/infrastructure-design/traceability.json and cicd-pipeline.md > pytest list | Traceability cites tests that cicd-pipeline.md never names: "Bangla reason test" (NFR4.4), "reason length tests" (NFR14.4), "UTC stored, Dhaka shown tests" (NFR2.4), "markup escaping tests" (NFR5.23), "401/403/404 tests" (NFR5.20), "move CSRF test" (NFR5.21), "CV download tests" including the headers (NFR5.22), "page size and page-past-end tests" (NFR8.5), "history paging tests" (NFR8.6), "stale version test" (NFR7.11), "refused-move body tests" (NFR1.10). The pytest list only says "AC-named scenario tests for US4.1–US4.9". It also omits a test for the new shared `core.pagination.paginate_or_first` helper and a U2 regression showing `_staff_jobs_page` is unchanged. | Add these tests to the pytest bullet list as named items, including the `paginate_or_first` test and the U2 regression check. Or change each traceability target to the test group that actually covers it. | New |
+| R-02 | Minor | .../infrastructure-design/infrastructure-specification.md > Changes from U3 | The changes table leaves out edits the NFR design implies. The first is the shared helper `core.pagination.paginate_or_first` (scalability-design NFR8.5). The second is the "extra conflict keys" change to `to_problem` named in logical-components.md. That one contradicts security-design NFR1.10, which says `to_problem` needs no change. The table also omits the `interviews` entry in `AREAS` of `app/core/tests/test_import_cycles.py`, which `cicd-pipeline.md` mentions. The current `AREAS` tuple has no `interviews`. | Add a Core row (`paginate_or_first`, and `to_problem` only if it really changes) and an import-cycle-test row. Settle the `to_problem` contradiction in favour of the NFR1.10 reading, since `Conflict` already carries `extra`. | New |
+| R-03 | Minor | .../infrastructure-design/infrastructure-specification.md > Seed and INSTALLED_APPS rows | The Seed row says `seed_pipeline` "runs after `seed_applications`" but does not name the file that changes. That is the seed management command, which `app/entrypoint.sh` calls and which also backs `make seed`. The INSTALLED_APPS row does not name `app/config/settings.py` or the `interviews` app config class. | Name the files: `applications/seed.py`, the seed command hook, `config/settings.py`, and `interviews/apps.py`. State that `make seed` and the entrypoint both pick up the hook. | New |
+| R-04 | Minor | .../infrastructure-design/infrastructure-specification.md > Database row | The row lists the PipelineEvent migration and the PipelineEvent index but does not say that `Application` gets a second index, `(step, created_at)`, in the same migration `0002`. Only `0001_initial` exists today. | Say that both indexes are in one new migration `0002`, with PipelineEvent and its PROTECT foreign keys. Say that the `makemigrations --check` test covers it. | New |
+
+### Validation Tool Results
+
+| Tool | Result | Interpretation |
+|---|---|---|
+| Manual cross-check against the repo | `app/interviews/` does not exist yet; `INSTALLED_APPS` has no `interviews`; `AREAS` lacks `interviews`; `offers/` has no `services.py`; `Application.rejected_from` and `version` exist; only migration `0001` exists | These match the planned changes. The design is implementable. Local-only stance is consistent with team.md: no new containers, no CI, no alerting, no new dependency. |
+
+### Summary
+
+The infrastructure matches the NFR design and stays local-only, with nothing added beyond the Unit. The main gap is that traceability points to named tests that the CI/CD test plan does not list. A few implied changes (the core helpers, the import-cycle `AREAS` entry, the seed hook and settings) are also not named. One Major and three Minor findings, so the verdict is READY.

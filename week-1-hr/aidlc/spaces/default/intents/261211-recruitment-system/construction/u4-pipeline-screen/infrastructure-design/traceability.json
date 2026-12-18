@@ -1,0 +1,158 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u4-pipeline-screen",
+  "upstream_ids": [
+    "NFR9.5",
+    "NFR1.9",
+    "NFR1.10",
+    "NFR5.20",
+    "NFR5.21",
+    "NFR5.22",
+    "NFR5.23",
+    "NFR6.7",
+    "NFR7.10",
+    "NFR7.11",
+    "NFR7.12",
+    "NFR8.5",
+    "NFR8.6",
+    "NFR12.11",
+    "NFR12.12",
+    "NFR12.13",
+    "NFR2.4",
+    "NFR4.4",
+    "NFR14.4",
+    "NFR11.6",
+    "NFR11.7",
+    "NFR10.4",
+    "NFR13.5",
+    "NFR6.10",
+    "NFR6.9"
+  ],
+  "coverage": [
+    {
+      "id": "NFR9.5",
+      "status": "OK",
+      "target": "infrastructure-specification.md: indexes in the Applications migration; cicd-pipeline.md: query-count test"
+    },
+    {
+      "id": "NFR1.9",
+      "status": "OK",
+      "target": "cicd-pipeline.md: named pytest validation and refusal group"
+    },
+    {
+      "id": "NFR1.10",
+      "status": "OK",
+      "target": "cicd-pipeline.md: named pytest validation and refusal group"
+    },
+    {
+      "id": "NFR5.20",
+      "status": "OK",
+      "target": "cicd-pipeline.md: named pytest access group; infrastructure-specification.md: five API URLs and recruiter page"
+    },
+    {
+      "id": "NFR5.21",
+      "status": "OK",
+      "target": "cicd-pipeline.md: named pytest access group"
+    },
+    {
+      "id": "NFR5.22",
+      "status": "OK",
+      "target": "cicd-pipeline.md: named pytest CV download group"
+    },
+    {
+      "id": "NFR5.23",
+      "status": "OK",
+      "target": "cicd-pipeline.md: named pytest escaping group"
+    },
+    {
+      "id": "NFR6.7",
+      "status": "OK",
+      "target": "monitoring-design.md: move and download log events by ids only"
+    },
+    {
+      "id": "NFR7.10",
+      "status": "OK",
+      "target": "cicd-pipeline.md: barrier concurrency test"
+    },
+    {
+      "id": "NFR7.11",
+      "status": "OK",
+      "target": "cicd-pipeline.md: named pytest validation and refusal group"
+    },
+    {
+      "id": "NFR7.12",
+      "status": "OK",
+      "target": "infrastructure-specification.md: U1 locked() 5 s lock_timeout; cicd-pipeline.md: real lock-wait test"
+    },
+    {
+      "id": "NFR8.5",
+      "status": "OK",
+      "target": "cicd-pipeline.md: named pytest paging group"
+    },
+    {
+      "id": "NFR8.6",
+      "status": "OK",
+      "target": "cicd-pipeline.md: named pytest paging group"
+    },
+    {
+      "id": "NFR12.11",
+      "status": "OK",
+      "target": "cicd-pipeline.md: side-effect rollback test"
+    },
+    {
+      "id": "NFR12.12",
+      "status": "OK",
+      "target": "infrastructure-specification.md: PipelineEvent migration with PROTECT; cicd-pipeline.md: append-only tests"
+    },
+    {
+      "id": "NFR12.13",
+      "status": "OK",
+      "target": "infrastructure-specification.md: seed_pipeline on start when no PipelineEvent exists"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "cicd-pipeline.md: named pytest time group"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "cicd-pipeline.md: named pytest validation and refusal group"
+    },
+    {
+      "id": "NFR14.4",
+      "status": "OK",
+      "target": "cicd-pipeline.md: named pytest validation and refusal group"
+    },
+    {
+      "id": "NFR11.6",
+      "status": "OK",
+      "target": "infrastructure-specification.md: applicants-panel.js static file; cicd-pipeline.md: Vitest and Playwright panel tests"
+    },
+    {
+      "id": "NFR11.7",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Playwright keyboard and phone runs"
+    },
+    {
+      "id": "NFR10.4",
+      "status": "OK",
+      "target": "infrastructure-specification.md: openapi.yaml regenerated with make openapi"
+    },
+    {
+      "id": "NFR13.5",
+      "status": "OK",
+      "target": "cicd-pipeline.md: make lint and make audit unchanged; no dependency added"
+    },
+    {
+      "id": "NFR6.10",
+      "status": "OK",
+      "target": "monitoring-design.md: PipelineEvent rows and application.moved audit entries"
+    },
+    {
+      "id": "NFR6.9",
+      "status": "OK",
+      "target": "monitoring-design.md: application.cv_download events"
+    }
+  ]
+}

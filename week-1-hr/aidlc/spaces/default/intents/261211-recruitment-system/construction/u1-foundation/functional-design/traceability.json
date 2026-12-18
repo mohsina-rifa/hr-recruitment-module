@@ -1,0 +1,287 @@
+{
+  "stage": "functional-design",
+  "unit": "u1-foundation",
+  "upstream_ids": [
+    "AC1.1.1",
+    "AC1.1.2",
+    "AC1.1.3",
+    "AC1.1.4",
+    "AC1.1.5",
+    "AC1.1.6",
+    "AC1.1.7",
+    "AC1.1.8",
+    "AC1.2.1",
+    "AC1.2.2",
+    "AC1.2.3",
+    "AC1.2.4",
+    "AC1.2.5",
+    "AC1.2.6",
+    "AC1.2.7",
+    "AC1.2.8",
+    "AC1.3.1",
+    "AC1.3.2",
+    "AC1.3.3",
+    "AC1.3.4",
+    "AC1.3.5",
+    "AC1.4.1",
+    "AC1.4.2",
+    "AC1.4.3",
+    "AC1.4.4",
+    "AC1.4.5",
+    "AC1.4.6",
+    "AC1.4.7",
+    "AC1.4.8",
+    "AC1.4.9",
+    "AC1.4.10",
+    "AC1.4.11",
+    "AC1.4.12",
+    "AC1.4.13",
+    "AC1.4.14",
+    "AC1.4.15",
+    "AC1.4.16",
+    "AC1.5.1",
+    "AC1.5.2",
+    "AC1.5.3",
+    "AC1.5.4",
+    "AC1.5.5"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.1.1",
+      "status": "OK",
+      "target": "BR1.1"
+    },
+    {
+      "id": "AC1.1.2",
+      "status": "OK",
+      "target": "BR1.2"
+    },
+    {
+      "id": "AC1.1.3",
+      "status": "OK",
+      "target": "BR1.2"
+    },
+    {
+      "id": "AC1.1.4",
+      "status": "OK",
+      "target": "BR1.3"
+    },
+    {
+      "id": "AC1.1.5",
+      "status": "OK",
+      "target": "BR1.4"
+    },
+    {
+      "id": "AC1.1.6",
+      "status": "OK",
+      "target": "BR1.5"
+    },
+    {
+      "id": "AC1.1.7",
+      "status": "OK",
+      "target": "BR1.5"
+    },
+    {
+      "id": "AC1.1.8",
+      "status": "OK",
+      "target": "BR1.6"
+    },
+    {
+      "id": "AC1.2.1",
+      "status": "OK",
+      "target": "BR2.1"
+    },
+    {
+      "id": "AC1.2.2",
+      "status": "OK",
+      "target": "BR2.1"
+    },
+    {
+      "id": "AC1.2.3",
+      "status": "OK",
+      "target": "BR2.2"
+    },
+    {
+      "id": "AC1.2.4",
+      "status": "OK",
+      "target": "BR2.2"
+    },
+    {
+      "id": "AC1.2.5",
+      "status": "OK",
+      "target": "BR2.3"
+    },
+    {
+      "id": "AC1.2.6",
+      "status": "OK",
+      "target": "BR2.4"
+    },
+    {
+      "id": "AC1.2.7",
+      "status": "OK",
+      "target": "BR2.5"
+    },
+    {
+      "id": "AC1.2.8",
+      "status": "OK",
+      "target": "BR2.6"
+    },
+    {
+      "id": "AC1.3.1",
+      "status": "OK",
+      "target": "BR3.1"
+    },
+    {
+      "id": "AC1.3.2",
+      "status": "OK",
+      "target": "BR3.2"
+    },
+    {
+      "id": "AC1.3.3",
+      "status": "OK",
+      "target": "BR3.3"
+    },
+    {
+      "id": "AC1.3.4",
+      "status": "OK",
+      "target": "BR3.3"
+    },
+    {
+      "id": "AC1.3.5",
+      "status": "OK",
+      "target": "BR3.4"
+    },
+    {
+      "id": "AC1.4.1",
+      "status": "OK",
+      "target": "BR4.1"
+    },
+    {
+      "id": "AC1.4.2",
+      "status": "OK",
+      "target": "BR4.2"
+    },
+    {
+      "id": "AC1.4.3",
+      "status": "OK",
+      "target": "BR4.2"
+    },
+    {
+      "id": "AC1.4.4",
+      "status": "OK",
+      "target": "BR4.2"
+    },
+    {
+      "id": "AC1.4.5",
+      "status": "OK",
+      "target": "BR4.2"
+    },
+    {
+      "id": "AC1.4.6",
+      "status": "OK",
+      "target": "BR4.2"
+    },
+    {
+      "id": "AC1.4.7",
+      "status": "OK",
+      "target": "BR4.3"
+    },
+    {
+      "id": "AC1.4.8",
+      "status": "OK",
+      "target": "BR4.4"
+    },
+    {
+      "id": "AC1.4.9",
+      "status": "OK",
+      "target": "BR4.2"
+    },
+    {
+      "id": "AC1.4.10",
+      "status": "OK",
+      "target": "BR4.2"
+    },
+    {
+      "id": "AC1.4.11",
+      "status": "OK",
+      "target": "BR4.2"
+    },
+    {
+      "id": "AC1.4.12",
+      "status": "OK",
+      "target": "BR4.2"
+    },
+    {
+      "id": "AC1.4.13",
+      "status": "OK",
+      "target": "BR3.3"
+    },
+    {
+      "id": "AC1.4.14",
+      "status": "OK",
+      "target": "BR4.5"
+    },
+    {
+      "id": "AC1.4.15",
+      "status": "OK",
+      "target": "BR4.5"
+    },
+    {
+      "id": "AC1.4.16",
+      "status": "OK",
+      "target": "BR4.6"
+    },
+    {
+      "id": "AC1.5.1",
+      "status": "OK",
+      "target": "BR5.1"
+    },
+    {
+      "id": "AC1.5.2",
+      "status": "OK",
+      "target": "BR5.1"
+    },
+    {
+      "id": "AC1.5.3",
+      "status": "OK",
+      "target": "BR5.2"
+    },
+    {
+      "id": "AC1.5.4",
+      "status": "OK",
+      "target": "BR5.3"
+    },
+    {
+      "id": "AC1.5.5",
+      "status": "OK",
+      "target": "BR3.3"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR4.7",
+      "status": "N/A",
+      "target": "SRS capacity rule (FR1.6, FR6.6); its criteria are in US6.6"
+    },
+    {
+      "id": "BR5.4",
+      "status": "N/A",
+      "target": "SRS audit rule (FR4.6); audit entries are read in later stories"
+    },
+    {
+      "id": "BR6.1",
+      "status": "N/A",
+      "target": "technical rule approved by the person on 2026-12-15: one time helper, now passed explicitly"
+    },
+    {
+      "id": "BR6.2",
+      "status": "N/A",
+      "target": "technical rule from unit-of-work.md R-02: zero counts replaced in u4 and u6"
+    },
+    {
+      "id": "BR6.3",
+      "status": "N/A",
+      "target": "technical rule from ADR-002 and R-07: no import cycles"
+    }
+  ]
+}
