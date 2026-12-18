@@ -1,0 +1,187 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-apply",
+  "version": 1,
+  "writes": [
+    {
+      "path": "README.md"
+    },
+    {
+      "path": "app/accounts/management/commands/seed.py"
+    },
+    {
+      "path": "app/applications/api.py"
+    },
+    {
+      "path": "app/applications/cv.py"
+    },
+    {
+      "path": "app/applications/middleware.py"
+    },
+    {
+      "path": "app/applications/migrations/0001_initial.py"
+    },
+    {
+      "path": "app/applications/migrations/__init__.py"
+    },
+    {
+      "path": "app/applications/models.py"
+    },
+    {
+      "path": "app/applications/rules.py"
+    },
+    {
+      "path": "app/applications/seed.py"
+    },
+    {
+      "path": "app/applications/seed_cvs/invented-cv.docx"
+    },
+    {
+      "path": "app/applications/seed_cvs/invented-cv.pdf"
+    },
+    {
+      "path": "app/applications/serializers.py"
+    },
+    {
+      "path": "app/applications/services.py"
+    },
+    {
+      "path": "app/applications/tests/__init__.py"
+    },
+    {
+      "path": "app/applications/tests/conftest.py"
+    },
+    {
+      "path": "app/applications/tests/fixtures/encrypted.pdf"
+    },
+    {
+      "path": "app/applications/tests/fixtures/fake-pdf.txt"
+    },
+    {
+      "path": "app/applications/tests/fixtures/image.png"
+    },
+    {
+      "path": "app/applications/tests/fixtures/real.docx"
+    },
+    {
+      "path": "app/applications/tests/fixtures/real.pdf"
+    },
+    {
+      "path": "app/applications/tests/fixtures/sheet.xlsx"
+    },
+    {
+      "path": "app/applications/tests/fixtures/truncated.pdf"
+    },
+    {
+      "path": "app/applications/tests/fixtures/zipbomb.docx"
+    },
+    {
+      "path": "app/applications/tests/support.py"
+    },
+    {
+      "path": "app/applications/tests/test_apply_service.py"
+    },
+    {
+      "path": "app/applications/tests/test_concurrency.py"
+    },
+    {
+      "path": "app/applications/tests/test_seed.py"
+    },
+    {
+      "path": "app/applications/tests/test_us3_1_apply.py"
+    },
+    {
+      "path": "app/applications/tests/test_us3_2_once.py"
+    },
+    {
+      "path": "app/applications/tests/test_us3_3_cv.py"
+    },
+    {
+      "path": "app/applications/tests/test_us3_4_page.py"
+    },
+    {
+      "path": "app/applications/tests/unit/__init__.py"
+    },
+    {
+      "path": "app/applications/tests/unit/test_cv.py"
+    },
+    {
+      "path": "app/applications/tests/unit/test_rules.py"
+    },
+    {
+      "path": "app/applications/tests/unit/test_serializer_annotations.py"
+    },
+    {
+      "path": "app/applications/views.py"
+    },
+    {
+      "path": "app/config/settings.py"
+    },
+    {
+      "path": "app/config/urls.py"
+    },
+    {
+      "path": "app/conftest.py"
+    },
+    {
+      "path": "app/core/tests/support.py"
+    },
+    {
+      "path": "app/jobs/selectors.py"
+    },
+    {
+      "path": "app/jobs/services.py"
+    },
+    {
+      "path": "app/jobs/tests/test_concurrency.py"
+    },
+    {
+      "path": "app/jobs/views.py"
+    },
+    {
+      "path": "app/static/css/app.css"
+    },
+    {
+      "path": "app/static/js/api.js"
+    },
+    {
+      "path": "app/static/js/apply-form.js"
+    },
+    {
+      "path": "app/static/js/main.js"
+    },
+    {
+      "path": "app/templates/applications/apply_field.html"
+    },
+    {
+      "path": "app/templates/applications/apply_form.html"
+    },
+    {
+      "path": "app/templates/applications/confirmation.html"
+    },
+    {
+      "path": "app/templates/public/job_detail.html"
+    },
+    {
+      "path": "e2e/scripts/start-app.sh"
+    },
+    {
+      "path": "e2e/tests/apply.spec.ts"
+    },
+    {
+      "path": "openapi.yaml"
+    },
+    {
+      "path": "pyproject.toml"
+    },
+    {
+      "path": "requirements-dev.txt"
+    },
+    {
+      "path": "requirements.txt"
+    },
+    {
+      "path": "web/tests/apply-form.test.js"
+    }
+  ]
+}

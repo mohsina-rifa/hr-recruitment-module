@@ -1,0 +1,176 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u6-offers",
+  "upstream_ids": [
+    "NFR9.8",
+    "NFR9.9",
+    "NFR5.29",
+    "NFR5.30",
+    "NFR5.31",
+    "NFR5.32",
+    "NFR1.13",
+    "NFR1.14",
+    "NFR7.15",
+    "NFR7.16",
+    "NFR7.17",
+    "NFR7.18",
+    "NFR8.8",
+    "NFR12.18",
+    "NFR12.19",
+    "NFR12.20",
+    "NFR12.21",
+    "NFR12.22",
+    "NFR2.6",
+    "NFR4.6",
+    "NFR14.6",
+    "NFR11.10",
+    "NFR11.11",
+    "NFR10.6",
+    "NFR13.7",
+    "NFR3.2",
+    "NFR6.13",
+    "NFR6.14"
+  ],
+  "coverage": [
+    {
+      "id": "NFR9.8",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Queries group"
+    },
+    {
+      "id": "NFR9.9",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Queries group"
+    },
+    {
+      "id": "NFR5.29",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Access group"
+    },
+    {
+      "id": "NFR5.30",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Access group"
+    },
+    {
+      "id": "NFR5.31",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Access group"
+    },
+    {
+      "id": "NFR5.32",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Access group"
+    },
+    {
+      "id": "NFR1.13",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Validation group"
+    },
+    {
+      "id": "NFR1.14",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Validation group"
+    },
+    {
+      "id": "NFR7.15",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Concurrency group"
+    },
+    {
+      "id": "NFR7.16",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Concurrency group"
+    },
+    {
+      "id": "NFR7.17",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Concurrency group"
+    },
+    {
+      "id": "NFR7.18",
+      "status": "OK",
+      "target": "infrastructure-specification.md: NFR7.18; cicd-pipeline.md: Concurrency group"
+    },
+    {
+      "id": "NFR8.8",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Paging group"
+    },
+    {
+      "id": "NFR12.18",
+      "status": "OK",
+      "target": "cicd-pipeline.md: All or nothing group"
+    },
+    {
+      "id": "NFR12.19",
+      "status": "OK",
+      "target": "cicd-pipeline.md: All or nothing group"
+    },
+    {
+      "id": "NFR12.20",
+      "status": "OK",
+      "target": "cicd-pipeline.md: All or nothing group"
+    },
+    {
+      "id": "NFR12.21",
+      "status": "OK",
+      "target": "infrastructure-specification.md: NFR12.21; cicd-pipeline.md: All or nothing group"
+    },
+    {
+      "id": "NFR12.22",
+      "status": "OK",
+      "target": "infrastructure-specification.md: NFR12.22; cicd-pipeline.md: All or nothing group"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Time group"
+    },
+    {
+      "id": "NFR4.6",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Pages and contract group"
+    },
+    {
+      "id": "NFR14.6",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Pages and contract group"
+    },
+    {
+      "id": "NFR11.10",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Pages and contract group"
+    },
+    {
+      "id": "NFR11.11",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Pages and contract group"
+    },
+    {
+      "id": "NFR10.6",
+      "status": "OK",
+      "target": "infrastructure-specification.md: NFR10.6; cicd-pipeline.md: Pages and contract group"
+    },
+    {
+      "id": "NFR13.7",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Pages and contract group"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Pages and contract group"
+    },
+    {
+      "id": "NFR6.13",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Records group"
+    },
+    {
+      "id": "NFR6.14",
+      "status": "OK",
+      "target": "cicd-pipeline.md: Records group"
+    }
+  ]
+}

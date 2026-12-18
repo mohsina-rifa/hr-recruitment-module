@@ -1,0 +1,194 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u1-foundation",
+  "upstream_ids": [
+    "NFR9.1",
+    "NFR8.1",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR5.3",
+    "NFR5.4",
+    "NFR5.5",
+    "NFR5.6",
+    "NFR5.7",
+    "NFR6.1",
+    "NFR14.1",
+    "NFR4.1",
+    "NFR11.1",
+    "NFR5.8",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR7.3",
+    "NFR8.2",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR2.1",
+    "NFR10.1",
+    "NFR12.5",
+    "NFR13.2",
+    "NFR13.1",
+    "NFR12.4",
+    "NFR6.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR9.1",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "monitoring-design.md: stderr logs with error code"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR5.6",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR5.7",
+      "status": "OK",
+      "target": "infrastructure-specification.md: environment settings, .env.example, .dockerignore"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR14.1",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR5.8",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR7.3",
+      "status": "OK",
+      "target": "infrastructure-specification.md: postgres:17 with btree_gist"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "infrastructure-specification.md: Compose db and app with health checks and entrypoint"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md: make test gate"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "monitoring-design.md: health endpoint as Compose liveness"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "N/A",
+      "target": "application-level design with no infrastructure resource (see nfr-design)"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md: OpenAPI check in make test"
+    },
+    {
+      "id": "NFR12.5",
+      "status": "OK",
+      "target": "infrastructure-specification.md: Compose, Gunicorn, WhiteNoise, Makefile"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md: lint and audit tools"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md: make lint gate"
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "monitoring-design.md: health endpoint used by the Compose health check"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "monitoring-design.md: request id on stderr logs"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "stage": "nfr-design",
+  "unit": "u2-public-jobs",
+  "upstream_ids": [
+    "NFR9.2",
+    "NFR8.3",
+    "NFR8.4",
+    "NFR1.4",
+    "NFR1.5",
+    "NFR5.9",
+    "NFR5.10",
+    "NFR5.11",
+    "NFR5.12",
+    "NFR6.3",
+    "NFR14.2",
+    "NFR7.4",
+    "NFR7.5",
+    "NFR7.6",
+    "NFR2.2",
+    "NFR11.2",
+    "NFR12.6"
+  ],
+  "coverage": [
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "performance-design.md: no cache"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "performance-design.md: shared paginator"
+    },
+    {
+      "id": "NFR8.4",
+      "status": "OK",
+      "target": "performance-design.md: open filter in SQL before paging"
+    },
+    {
+      "id": "NFR1.4",
+      "status": "OK",
+      "target": "security-design.md: NFR1.4"
+    },
+    {
+      "id": "NFR1.5",
+      "status": "OK",
+      "target": "security-design.md: NFR1.5"
+    },
+    {
+      "id": "NFR5.9",
+      "status": "OK",
+      "target": "security-design.md: NFR5.9"
+    },
+    {
+      "id": "NFR5.10",
+      "status": "OK",
+      "target": "security-design.md: NFR5.10"
+    },
+    {
+      "id": "NFR5.11",
+      "status": "OK",
+      "target": "security-design.md: NFR5.11"
+    },
+    {
+      "id": "NFR5.12",
+      "status": "OK",
+      "target": "security-design.md: NFR5.12"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "security-design.md: NFR6.3"
+    },
+    {
+      "id": "NFR14.2",
+      "status": "OK",
+      "target": "security-design.md: NFR14.2"
+    },
+    {
+      "id": "NFR7.4",
+      "status": "OK",
+      "target": "scalability-design.md: locked() close and reopen"
+    },
+    {
+      "id": "NFR7.5",
+      "status": "OK",
+      "target": "scalability-design.md: counts under the lock"
+    },
+    {
+      "id": "NFR7.6",
+      "status": "OK",
+      "target": "scalability-design.md: try_again mapping"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "reliability-design.md: job_is_open with cutoff helper"
+    },
+    {
+      "id": "NFR11.2",
+      "status": "OK",
+      "target": "reliability-design.md: 500 page"
+    },
+    {
+      "id": "NFR12.6",
+      "status": "OK",
+      "target": "reliability-design.md: seed_jobs"
+    }
+  ]
+}

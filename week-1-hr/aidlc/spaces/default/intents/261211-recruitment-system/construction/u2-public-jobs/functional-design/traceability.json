@@ -1,0 +1,563 @@
+{
+  "stage": "functional-design",
+  "unit": "u2-public-jobs",
+  "upstream_ids": [
+    "AC1.1.1",
+    "AC1.1.2",
+    "AC1.1.3",
+    "AC1.1.4",
+    "AC1.1.5",
+    "AC1.1.6",
+    "AC1.1.7",
+    "AC1.1.8",
+    "AC1.4.1",
+    "AC1.4.2",
+    "AC1.4.3",
+    "AC1.4.4",
+    "AC1.4.5",
+    "AC1.4.6",
+    "AC1.4.7",
+    "AC1.4.8",
+    "AC1.4.9",
+    "AC1.4.10",
+    "AC1.4.11",
+    "AC1.4.12",
+    "AC1.4.13",
+    "AC1.4.14",
+    "AC1.4.15",
+    "AC1.4.16",
+    "AC1.5.1",
+    "AC1.5.2",
+    "AC1.5.3",
+    "AC1.5.4",
+    "AC1.5.5",
+    "AC2.1.1",
+    "AC2.1.2",
+    "AC2.1.3",
+    "AC2.1.4",
+    "AC2.1.5",
+    "AC2.1.6",
+    "AC2.1.7",
+    "AC2.1.8",
+    "AC2.1.9",
+    "AC2.1.10",
+    "AC2.2.1",
+    "AC2.2.2",
+    "AC2.2.3",
+    "AC2.2.4",
+    "AC2.2.5",
+    "AC2.2.6",
+    "AC2.2.7",
+    "AC2.2.8",
+    "AC2.2.9",
+    "AC2.3.5",
+    "AC2.3.1",
+    "AC2.3.2",
+    "AC2.3.3",
+    "AC2.3.4",
+    "AC2.3.6",
+    "AC2.3.7",
+    "AC2.3.8",
+    "AC2.4.5",
+    "AC2.4.1",
+    "AC2.4.2",
+    "AC2.4.3",
+    "AC2.4.4",
+    "AC2.5.3",
+    "AC2.5.1",
+    "AC2.5.2",
+    "AC2.5.4",
+    "AC2.5.5",
+    "AC2.5.6",
+    "AC6.6.1",
+    "AC6.6.2",
+    "AC6.6.3",
+    "AC6.6.4",
+    "AC6.6.5",
+    "AC6.6.6",
+    "AC6.6.7",
+    "AC6.9.1",
+    "AC6.9.2",
+    "AC6.9.3",
+    "AC6.9.4",
+    "AC6.9.5",
+    "AC6.9.6",
+    "AC6.10.1",
+    "AC6.10.2",
+    "AC6.10.3",
+    "AC6.10.4",
+    "AC6.10.5",
+    "AC6.10.6",
+    "AC6.10.7",
+    "AC6.10.8"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.1.1",
+      "status": "OK",
+      "target": "BR2.1"
+    },
+    {
+      "id": "AC1.1.2",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC1.1.3",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.1.4",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.1.5",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.1.6",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.1.7",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.1.8",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.1",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.2",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.3",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.4",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.5",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.6",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.7",
+      "status": "OK",
+      "target": "BR4.1, BR2.1"
+    },
+    {
+      "id": "AC1.4.8",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.9",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.10",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.11",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.12",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.13",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.14",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.15",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.16",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.5.1",
+      "status": "OK",
+      "target": "BR2.1, BR1.1"
+    },
+    {
+      "id": "AC1.5.2",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.5.3",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.5.4",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.5.5",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC2.1.1",
+      "status": "OK",
+      "target": "BR2.1, BR1.1"
+    },
+    {
+      "id": "AC2.1.2",
+      "status": "OK",
+      "target": "BR2.2"
+    },
+    {
+      "id": "AC2.1.3",
+      "status": "OK",
+      "target": "BR2.2"
+    },
+    {
+      "id": "AC2.1.4",
+      "status": "OK",
+      "target": "BR2.2"
+    },
+    {
+      "id": "AC2.1.5",
+      "status": "OK",
+      "target": "BR2.1, BR4.4"
+    },
+    {
+      "id": "AC2.1.6",
+      "status": "OK",
+      "target": "BR4.4"
+    },
+    {
+      "id": "AC2.1.7",
+      "status": "OK",
+      "target": "BR4.4"
+    },
+    {
+      "id": "AC2.1.8",
+      "status": "OK",
+      "target": "BR4.4, BR3.7"
+    },
+    {
+      "id": "AC2.1.9",
+      "status": "OK",
+      "target": "BR4.4"
+    },
+    {
+      "id": "AC2.1.10",
+      "status": "OK",
+      "target": "BR2.1"
+    },
+    {
+      "id": "AC2.2.1",
+      "status": "OK",
+      "target": "BR3.3"
+    },
+    {
+      "id": "AC2.2.2",
+      "status": "OK",
+      "target": "BR3.5"
+    },
+    {
+      "id": "AC2.2.3",
+      "status": "OK",
+      "target": "BR3.5"
+    },
+    {
+      "id": "AC2.2.4",
+      "status": "OK",
+      "target": "BR3.1"
+    },
+    {
+      "id": "AC2.2.5",
+      "status": "OK",
+      "target": "BR3.1"
+    },
+    {
+      "id": "AC2.2.6",
+      "status": "OK",
+      "target": "BR3.1"
+    },
+    {
+      "id": "AC2.2.7",
+      "status": "OK",
+      "target": "BR3.6"
+    },
+    {
+      "id": "AC2.2.8",
+      "status": "OK",
+      "target": "BR3.4"
+    },
+    {
+      "id": "AC2.2.9",
+      "status": "OK",
+      "target": "BR3.2"
+    },
+    {
+      "id": "AC2.3.5",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC2.3.1",
+      "status": "OK",
+      "target": "BR3.7"
+    },
+    {
+      "id": "AC2.3.2",
+      "status": "OK",
+      "target": "BR3.7"
+    },
+    {
+      "id": "AC2.3.3",
+      "status": "OK",
+      "target": "BR4.1, BR4.2"
+    },
+    {
+      "id": "AC2.3.4",
+      "status": "OK",
+      "target": "BR4.2, BR1.2"
+    },
+    {
+      "id": "AC2.3.6",
+      "status": "OK",
+      "target": "BR4.2"
+    },
+    {
+      "id": "AC2.3.7",
+      "status": "OK",
+      "target": "BR4.3"
+    },
+    {
+      "id": "AC2.3.8",
+      "status": "OK",
+      "target": "BR4.1"
+    },
+    {
+      "id": "AC2.4.5",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC2.4.1",
+      "status": "OK",
+      "target": "BR1.1"
+    },
+    {
+      "id": "AC2.4.2",
+      "status": "OK",
+      "target": "BR1.1"
+    },
+    {
+      "id": "AC2.4.3",
+      "status": "OK",
+      "target": "BR1.1"
+    },
+    {
+      "id": "AC2.4.4",
+      "status": "OK",
+      "target": "BR1.3, BR1.1"
+    },
+    {
+      "id": "AC2.5.3",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC2.5.1",
+      "status": "OK",
+      "target": "BR5.2"
+    },
+    {
+      "id": "AC2.5.2",
+      "status": "OK",
+      "target": "BR5.3"
+    },
+    {
+      "id": "AC2.5.4",
+      "status": "OK",
+      "target": "BR5.2, BR1.1"
+    },
+    {
+      "id": "AC2.5.5",
+      "status": "OK",
+      "target": "BR5.5"
+    },
+    {
+      "id": "AC2.5.6",
+      "status": "OK",
+      "target": "BR5.2"
+    },
+    {
+      "id": "AC6.6.1",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.6.2",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.6.3",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.6.4",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.6.5",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.6.6",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.6.7",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.9.1",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.9.2",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.9.3",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.9.4",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.9.5",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.9.6",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.10.1",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.10.2",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.10.3",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.10.4",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.10.5",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.10.6",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.10.7",
+      "status": "N/A",
+      "target": "u6-offers"
+    },
+    {
+      "id": "AC6.10.8",
+      "status": "N/A",
+      "target": "u6-offers"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR1.4",
+      "status": "N/A",
+      "target": "FR1.7 policy; its criterion AC2.4.5 is tested in u4-pipeline-screen"
+    },
+    {
+      "id": "BR2.3",
+      "status": "N/A",
+      "target": "validation of the single sort order chosen in functional-design-questions.md Q1"
+    },
+    {
+      "id": "BR5.1",
+      "status": "N/A",
+      "target": "FR1.1 close-now endpoint from the SRS API table; no story criterion"
+    },
+    {
+      "id": "BR5.4",
+      "status": "N/A",
+      "target": "FR1.5 openings check; its criterion AC2.5.3 is tested in u6-offers"
+    },
+    {
+      "id": "BR6.1",
+      "status": "N/A",
+      "target": "seed data for closed jobs, unit-of-work.md U2"
+    }
+  ]
+}

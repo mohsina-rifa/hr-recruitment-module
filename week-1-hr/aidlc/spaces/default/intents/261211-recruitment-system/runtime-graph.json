@@ -1,0 +1,1452 @@
+{
+  "workflow_id": "2026-12-11T10:39:18Z",
+  "scope": "classic",
+  "started_at": "2026-12-11T10:39:18Z",
+  "stages": [
+    {
+      "stage_slug": "workspace-scaffold",
+      "started_at": "2026-12-11T10:39:18Z",
+      "completed_at": "2026-12-11T10:39:18Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261211-recruitment-system/initialization/workspace-scaffold/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "workspace-detection",
+      "started_at": "2026-12-11T10:39:18Z",
+      "completed_at": "2026-12-11T10:39:18Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261211-recruitment-system/initialization/workspace-detection/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "state-init",
+      "started_at": "2026-12-11T10:39:18Z",
+      "completed_at": "2026-12-11T10:39:18Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261211-recruitment-system/initialization/state-init/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "practices-discovery",
+      "started_at": "2026-12-11T10:39:18Z",
+      "completed_at": "2026-12-11T11:06:19Z",
+      "agent": "aidlc-pipeline-deploy-agent",
+      "memory_path": "aidlc/spaces/default/intents/261211-recruitment-system/inception/practices-discovery/memory.md",
+      "memory_entries": 13,
+      "memory_breakdown": {
+        "interpretations": 4,
+        "deviations": 4,
+        "tradeoffs": 3,
+        "open_questions": 2
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "0494395c",
+          "result": "passed",
+          "ts": "2026-12-11T10:59:39Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "f16cb74b",
+          "result": "passed",
+          "ts": "2026-12-11T10:59:39Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b30e7eb9",
+          "result": "passed",
+          "ts": "2026-12-11T10:59:40Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "e6eaf12d",
+          "result": "passed",
+          "ts": "2026-12-11T10:59:40Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "9f7c909b",
+          "result": "passed",
+          "ts": "2026-12-11T10:59:41Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "a296a6d5",
+          "result": "passed",
+          "ts": "2026-12-11T10:59:42Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "e89167a1",
+          "result": "passed",
+          "ts": "2026-12-11T10:59:42Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "ebafd38b",
+          "result": "passed",
+          "ts": "2026-12-11T10:59:43Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "bc6e1d3c",
+          "result": "passed",
+          "ts": "2026-12-11T10:59:43Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "37a3df7d",
+          "result": "passed",
+          "ts": "2026-12-11T10:59:44Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "d83cab5f",
+          "result": "passed",
+          "ts": "2026-12-11T11:03:15Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "c4646cab",
+          "result": "passed",
+          "ts": "2026-12-11T11:03:15Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "6bdc4465",
+          "result": "passed",
+          "ts": "2026-12-11T11:03:16Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "e7311be6",
+          "result": "passed",
+          "ts": "2026-12-11T11:03:17Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "23f790cb",
+          "result": "passed",
+          "ts": "2026-12-11T11:03:17Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "595b6ba7",
+          "result": "passed",
+          "ts": "2026-12-11T11:03:18Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "50b8d223",
+          "result": "passed",
+          "ts": "2026-12-11T11:03:18Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "9ad7cd39",
+          "result": "passed",
+          "ts": "2026-12-11T11:03:19Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "023c6cf1",
+          "result": "passed",
+          "ts": "2026-12-11T11:03:19Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "b88b119a",
+          "result": "passed",
+          "ts": "2026-12-11T11:03:20Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 2
+      }
+    },
+    {
+      "stage_slug": "requirements-analysis",
+      "started_at": "2026-12-11T11:06:19Z",
+      "completed_at": "2026-12-11T11:27:44Z",
+      "agent": "aidlc-product-agent",
+      "memory_path": "aidlc/spaces/default/intents/261211-recruitment-system/inception/requirements-analysis/memory.md",
+      "memory_entries": 3,
+      "memory_breakdown": {
+        "interpretations": 2,
+        "deviations": 1,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "7465a58f",
+          "result": "passed",
+          "ts": "2026-12-11T11:19:17Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "a98d6c3c",
+          "result": "passed",
+          "ts": "2026-12-11T11:19:18Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b63aa253",
+          "result": "passed",
+          "ts": "2026-12-11T11:19:18Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "cab83a73",
+          "result": "passed",
+          "ts": "2026-12-11T11:19:19Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "c8809e93",
+          "result": "passed",
+          "ts": "2026-12-11T11:20:15Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "4fdd3d8e",
+          "result": "passed",
+          "ts": "2026-12-11T11:20:16Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "ef1696e0",
+          "result": "passed",
+          "ts": "2026-12-11T11:20:16Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "9fcfca0e",
+          "result": "passed",
+          "ts": "2026-12-11T11:20:17Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "75515085",
+          "result": "passed",
+          "ts": "2026-12-11T11:25:38Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "6cadd30e",
+          "result": "passed",
+          "ts": "2026-12-11T11:25:38Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "46a332f7",
+          "result": "passed",
+          "ts": "2026-12-11T11:25:39Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "b7a2ae17",
+          "result": "passed",
+          "ts": "2026-12-11T11:25:39Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "ad34183e",
+          "result": "passed",
+          "ts": "2026-12-11T11:26:29Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "ed6d2120",
+          "result": "passed",
+          "ts": "2026-12-11T11:26:29Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "bc124a37",
+          "result": "passed",
+          "ts": "2026-12-11T11:26:30Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "e260b72e",
+          "result": "passed",
+          "ts": "2026-12-11T11:26:30Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "user-stories",
+      "started_at": "2026-12-11T11:27:44Z",
+      "completed_at": "2026-12-15T03:18:19Z",
+      "agent": "aidlc-product-agent",
+      "memory_path": "aidlc/spaces/default/intents/261211-recruitment-system/inception/user-stories/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "upstream-coverage",
+          "fire_id": "f3f976a0",
+          "result": "passed",
+          "ts": "2026-12-11T16:52:22Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "4db21009",
+          "result": "passed",
+          "ts": "2026-12-11T16:52:23Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "86e83617",
+          "result": "failed",
+          "ts": "2026-12-11T16:52:27Z",
+          "detail_path": "aidlc/spaces/default/intents/261211-recruitment-system/.aidlc-engine/sensors/user-stories/traceability-86e83617.md"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "95fca5ab",
+          "result": "passed",
+          "ts": "2026-12-11T16:52:37Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "2443e187",
+          "result": "passed",
+          "ts": "2026-12-11T16:53:00Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "a8e48dbe",
+          "result": "passed",
+          "ts": "2026-12-11T16:55:50Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "83945096",
+          "result": "passed",
+          "ts": "2026-12-11T16:55:51Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "fa50e413",
+          "result": "passed",
+          "ts": "2026-12-11T16:55:52Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "8ff373dd",
+          "result": "passed",
+          "ts": "2026-12-11T16:56:09Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "c0dc7e77",
+          "result": "passed",
+          "ts": "2026-12-11T16:56:10Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "a4fae5ed",
+          "result": "passed",
+          "ts": "2026-12-11T16:56:11Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "9c805a11",
+          "result": "passed",
+          "ts": "2026-12-11T16:56:11Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "c7877eb5",
+          "result": "passed",
+          "ts": "2026-12-11T16:56:12Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "14b4dcef",
+          "result": "passed",
+          "ts": "2026-12-11T16:56:12Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "68d267e6",
+          "result": "passed",
+          "ts": "2026-12-15T03:12:58Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "c0a2c2ba",
+          "result": "passed",
+          "ts": "2026-12-15T03:12:59Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "a615ed5a",
+          "result": "passed",
+          "ts": "2026-12-15T03:12:59Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "c7dae7f5",
+          "result": "passed",
+          "ts": "2026-12-15T03:14:41Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "3572d1e3",
+          "result": "passed",
+          "ts": "2026-12-15T03:14:42Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "d6d6131a",
+          "result": "passed",
+          "ts": "2026-12-15T03:14:42Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "1abe52b9",
+          "result": "passed",
+          "ts": "2026-12-15T03:14:58Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b30f36a0",
+          "result": "passed",
+          "ts": "2026-12-15T03:14:59Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "151ea2a1",
+          "result": "passed",
+          "ts": "2026-12-15T03:14:59Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "2d5cfd4e",
+          "result": "passed",
+          "ts": "2026-12-15T03:15:00Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "d71eeb60",
+          "result": "passed",
+          "ts": "2026-12-15T03:15:00Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "a20af230",
+          "result": "passed",
+          "ts": "2026-12-15T03:15:01Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "refined-mockups",
+      "started_at": "2026-12-15T03:18:19Z",
+      "completed_at": null,
+      "agent": "aidlc-design-agent",
+      "memory_path": "aidlc/spaces/default/intents/261211-recruitment-system/inception/refined-mockups/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [],
+      "outcome": "pending",
+      "learnings_captured": null
+    },
+    {
+      "stage_slug": "domain-design",
+      "started_at": "2026-12-15T03:48:20Z",
+      "completed_at": "2026-12-15T03:55:29Z",
+      "agent": "aidlc-architect-agent",
+      "memory_path": "aidlc/spaces/default/intents/261211-recruitment-system/inception/domain-design/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "traceability",
+          "fire_id": "58980209",
+          "result": "passed",
+          "ts": "2026-12-15T03:49:54Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "fc471898",
+          "result": "failed",
+          "ts": "2026-12-15T03:49:54Z",
+          "detail_path": "aidlc/spaces/default/intents/261211-recruitment-system/.aidlc-engine/sensors/domain-design/upstream-coverage-fc471898.md"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "6f28d800",
+          "result": "passed",
+          "ts": "2026-12-15T03:49:55Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "0adc4716",
+          "result": "passed",
+          "ts": "2026-12-15T03:49:55Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "1ace90b8",
+          "result": "passed",
+          "ts": "2026-12-15T03:50:03Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "73631397",
+          "result": "passed",
+          "ts": "2026-12-15T03:51:37Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "2d131516",
+          "result": "passed",
+          "ts": "2026-12-15T03:51:38Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "e7f2d9d9",
+          "result": "passed",
+          "ts": "2026-12-15T03:51:38Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "4a30a496",
+          "result": "passed",
+          "ts": "2026-12-15T03:51:39Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "e34b9488",
+          "result": "passed",
+          "ts": "2026-12-15T03:51:39Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "d95ef2d0",
+          "result": "passed",
+          "ts": "2026-12-15T03:53:59Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "503bf3c2",
+          "result": "passed",
+          "ts": "2026-12-15T03:54:00Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "cceb4eef",
+          "result": "passed",
+          "ts": "2026-12-15T03:54:05Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "53a166e8",
+          "result": "passed",
+          "ts": "2026-12-15T03:54:06Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "1cabe7d9",
+          "result": "passed",
+          "ts": "2026-12-15T03:54:06Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "b62a14cf",
+          "result": "passed",
+          "ts": "2026-12-15T03:54:07Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "8473ed2c",
+          "result": "passed",
+          "ts": "2026-12-15T03:54:07Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "8387dc2e",
+          "result": "passed",
+          "ts": "2026-12-15T03:54:48Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "4f4e1386",
+          "result": "passed",
+          "ts": "2026-12-15T03:54:49Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "226d0ba7",
+          "result": "passed",
+          "ts": "2026-12-15T03:54:49Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "eed79e88",
+          "result": "passed",
+          "ts": "2026-12-15T03:54:50Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "e80c8c7b",
+          "result": "passed",
+          "ts": "2026-12-15T03:54:50Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "units-generation",
+      "started_at": "2026-12-15T03:55:29Z",
+      "completed_at": "2026-12-15T04:14:24Z",
+      "agent": "aidlc-architect-agent",
+      "memory_path": "aidlc/spaces/default/intents/261211-recruitment-system/inception/units-generation/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "7555c1c7",
+          "result": "passed",
+          "ts": "2026-12-15T03:59:09Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "8efe4e28",
+          "result": "passed",
+          "ts": "2026-12-15T03:59:09Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "a3ca644c",
+          "result": "passed",
+          "ts": "2026-12-15T03:59:10Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "01d59f0b",
+          "result": "passed",
+          "ts": "2026-12-15T03:59:10Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "20125d38",
+          "result": "passed",
+          "ts": "2026-12-15T03:59:11Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "fd2d2c7a",
+          "result": "passed",
+          "ts": "2026-12-15T03:59:11Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "193d28b8",
+          "result": "passed",
+          "ts": "2026-12-15T03:59:12Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "63e0211e",
+          "result": "passed",
+          "ts": "2026-12-15T04:00:22Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "ec0ad226",
+          "result": "passed",
+          "ts": "2026-12-15T04:00:23Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "178f44ef",
+          "result": "passed",
+          "ts": "2026-12-15T04:00:23Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "07d27cb6",
+          "result": "passed",
+          "ts": "2026-12-15T04:00:24Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "5076452b",
+          "result": "passed",
+          "ts": "2026-12-15T04:00:24Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "5a526ec5",
+          "result": "passed",
+          "ts": "2026-12-15T04:00:25Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "68b63f2f",
+          "result": "passed",
+          "ts": "2026-12-15T04:03:31Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "8536d7b2",
+          "result": "passed",
+          "ts": "2026-12-15T04:03:31Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "d1af1c8e",
+          "result": "passed",
+          "ts": "2026-12-15T04:03:32Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "9f36700a",
+          "result": "passed",
+          "ts": "2026-12-15T04:03:32Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "a2ed58ef",
+          "result": "passed",
+          "ts": "2026-12-15T04:03:33Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "08792c59",
+          "result": "passed",
+          "ts": "2026-12-15T04:03:33Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "c5f50cde",
+          "result": "passed",
+          "ts": "2026-12-15T04:03:34Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "be205298",
+          "result": "passed",
+          "ts": "2026-12-15T04:03:39Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "afd01e6c",
+          "result": "passed",
+          "ts": "2026-12-15T04:03:39Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "f6e39f1d",
+          "result": "passed",
+          "ts": "2026-12-15T04:03:40Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "ad748c18",
+          "result": "passed",
+          "ts": "2026-12-15T04:03:40Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "7ee7c780",
+          "result": "passed",
+          "ts": "2026-12-15T04:03:41Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "726b2f56",
+          "result": "passed",
+          "ts": "2026-12-15T04:03:41Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "625334ba",
+          "result": "passed",
+          "ts": "2026-12-15T04:04:30Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "49530417",
+          "result": "passed",
+          "ts": "2026-12-15T04:04:31Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "40d110a3",
+          "result": "passed",
+          "ts": "2026-12-15T04:04:31Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "385bec3c",
+          "result": "passed",
+          "ts": "2026-12-15T04:04:32Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "d99e63e1",
+          "result": "passed",
+          "ts": "2026-12-15T04:04:32Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "989f1550",
+          "result": "passed",
+          "ts": "2026-12-15T04:04:33Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "73d55588",
+          "result": "passed",
+          "ts": "2026-12-15T04:14:23Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "contract-design",
+      "started_at": "2026-12-15T04:14:25Z",
+      "completed_at": "2026-12-15T04:30:25Z",
+      "agent": "aidlc-architect-agent",
+      "memory_path": "aidlc/spaces/default/intents/261211-recruitment-system/inception/contract-design/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "7f31266c",
+          "result": "passed",
+          "ts": "2026-12-15T04:23:24Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "9c410566",
+          "result": "passed",
+          "ts": "2026-12-15T04:23:25Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "e0dde78c",
+          "result": "passed",
+          "ts": "2026-12-15T04:24:50Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "a32ce06a",
+          "result": "passed",
+          "ts": "2026-12-15T04:24:51Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "4ba0094a",
+          "result": "passed",
+          "ts": "2026-12-15T04:28:40Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "17f92037",
+          "result": "passed",
+          "ts": "2026-12-15T04:28:40Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "2a30f43f",
+          "result": "passed",
+          "ts": "2026-12-15T04:28:42Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "d49d5b2c",
+          "result": "passed",
+          "ts": "2026-12-15T04:28:42Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "5e1cf253",
+          "result": "passed",
+          "ts": "2026-12-15T04:29:21Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "c8f2e317",
+          "result": "passed",
+          "ts": "2026-12-15T04:29:22Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "delivery-planning",
+      "started_at": "2026-12-15T04:30:25Z",
+      "completed_at": "2026-12-15T04:52:19Z",
+      "agent": "aidlc-delivery-agent",
+      "memory_path": "aidlc/spaces/default/intents/261211-recruitment-system/inception/delivery-planning/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "80bc784e",
+          "result": "passed",
+          "ts": "2026-12-15T04:31:38Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "44debef6",
+          "result": "passed",
+          "ts": "2026-12-15T04:31:38Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b7fa3144",
+          "result": "passed",
+          "ts": "2026-12-15T04:31:39Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "8e5c091a",
+          "result": "passed",
+          "ts": "2026-12-15T04:31:39Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "f6979a39",
+          "result": "passed",
+          "ts": "2026-12-15T04:31:40Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "950961ef",
+          "result": "passed",
+          "ts": "2026-12-15T04:31:40Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "8496b7da",
+          "result": "passed",
+          "ts": "2026-12-15T04:31:41Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "bbdcfe49",
+          "result": "passed",
+          "ts": "2026-12-15T04:31:41Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "c56f5c62",
+          "result": "passed",
+          "ts": "2026-12-15T04:31:42Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "c2100ebe",
+          "result": "passed",
+          "ts": "2026-12-15T04:31:42Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "6c90e371",
+          "result": "passed",
+          "ts": "2026-12-15T04:33:01Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "de484b26",
+          "result": "passed",
+          "ts": "2026-12-15T04:33:02Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b7780ae4",
+          "result": "passed",
+          "ts": "2026-12-15T04:33:03Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "56d8275a",
+          "result": "passed",
+          "ts": "2026-12-15T04:33:03Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "52ccedc3",
+          "result": "passed",
+          "ts": "2026-12-15T04:33:04Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "5ce33b97",
+          "result": "passed",
+          "ts": "2026-12-15T04:33:04Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "functional-design",
+      "started_at": "2026-12-15T04:52:19Z",
+      "completed_at": null,
+      "agent": "aidlc-architect-agent",
+      "memory_path": "aidlc/spaces/default/intents/261211-recruitment-system/construction/functional-design/memory.md",
+      "memory_entries": 3,
+      "memory_breakdown": {
+        "interpretations": 3,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "616ed27f",
+          "result": "passed",
+          "ts": "2026-12-15T05:37:26Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "daff3f31",
+          "result": "passed",
+          "ts": "2026-12-15T05:37:26Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "246479be",
+          "result": "passed",
+          "ts": "2026-12-15T05:37:27Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "cfe50eb9",
+          "result": "passed",
+          "ts": "2026-12-15T05:37:28Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "4f1ace0c",
+          "result": "passed",
+          "ts": "2026-12-15T05:37:29Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "f5bb9dd6",
+          "result": "passed",
+          "ts": "2026-12-15T05:37:29Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "7521a2fa",
+          "result": "passed",
+          "ts": "2026-12-15T05:37:30Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "36d542f4",
+          "result": "passed",
+          "ts": "2026-12-15T05:37:31Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "fa0d6787",
+          "result": "passed",
+          "ts": "2026-12-15T05:37:32Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "4cee0a12",
+          "result": "passed",
+          "ts": "2026-12-15T05:39:00Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "99804f36",
+          "result": "passed",
+          "ts": "2026-12-15T05:39:00Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "e615c0c3",
+          "result": "passed",
+          "ts": "2026-12-15T05:39:01Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "d8ae4b2f",
+          "result": "passed",
+          "ts": "2026-12-15T05:39:01Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "f27b73df",
+          "result": "passed",
+          "ts": "2026-12-15T05:39:02Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "fef419c6",
+          "result": "passed",
+          "ts": "2026-12-17T04:06:58Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "43bd12b5",
+          "result": "passed",
+          "ts": "2026-12-17T04:07:02Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "5e71c512",
+          "result": "passed",
+          "ts": "2026-12-17T04:07:03Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "d21e8217",
+          "result": "passed",
+          "ts": "2026-12-17T04:07:03Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "ab1ec31d",
+          "result": "passed",
+          "ts": "2026-12-17T04:07:04Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "bd5721b6",
+          "result": "passed",
+          "ts": "2026-12-17T04:07:04Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "6ae0adf4",
+          "result": "passed",
+          "ts": "2026-12-17T04:07:05Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "a4edc4dd",
+          "result": "passed",
+          "ts": "2026-12-17T04:08:33Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "2a2da079",
+          "result": "passed",
+          "ts": "2026-12-17T04:08:33Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "4b77d7b0",
+          "result": "passed",
+          "ts": "2026-12-17T05:37:28Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "c6613e15",
+          "result": "passed",
+          "ts": "2026-12-17T05:37:29Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "51ea5412",
+          "result": "passed",
+          "ts": "2026-12-17T05:37:29Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "02ab063a",
+          "result": "passed",
+          "ts": "2026-12-17T05:37:30Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "f202c244",
+          "result": "passed",
+          "ts": "2026-12-17T05:37:31Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "98fb1453",
+          "result": "passed",
+          "ts": "2026-12-17T05:37:31Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "0be8599d",
+          "result": "passed",
+          "ts": "2026-12-17T05:37:32Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "6881105a",
+          "result": "passed",
+          "ts": "2026-12-18T03:17:47Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "4976770a",
+          "result": "passed",
+          "ts": "2026-12-18T03:17:48Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "d621a829",
+          "result": "passed",
+          "ts": "2026-12-18T03:17:48Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "fb8dbdc7",
+          "result": "passed",
+          "ts": "2026-12-18T03:17:49Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "68d5b187",
+          "result": "passed",
+          "ts": "2026-12-18T03:17:49Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "409a0328",
+          "result": "passed",
+          "ts": "2026-12-18T03:17:50Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "d4b0cf21",
+          "result": "passed",
+          "ts": "2026-12-18T03:17:50Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "a721f892",
+          "result": "passed",
+          "ts": "2026-12-18T05:22:20Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "1e01295b",
+          "result": "passed",
+          "ts": "2026-12-18T05:22:20Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "74fdff7e",
+          "result": "passed",
+          "ts": "2026-12-18T05:22:21Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "c50976dd",
+          "result": "passed",
+          "ts": "2026-12-18T05:22:21Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "1498fc45",
+          "result": "passed",
+          "ts": "2026-12-18T05:22:22Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "66046f9e",
+          "result": "passed",
+          "ts": "2026-12-18T05:22:22Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "6bf47303",
+          "result": "passed",
+          "ts": "2026-12-18T10:32:28Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "1e4acafd",
+          "result": "passed",
+          "ts": "2026-12-18T10:32:28Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "322fc6ab",
+          "result": "passed",
+          "ts": "2026-12-18T10:32:29Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "3e58b66b",
+          "result": "passed",
+          "ts": "2026-12-18T10:32:29Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "2800c678",
+          "result": "passed",
+          "ts": "2026-12-18T10:32:30Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "7aee10cf",
+          "result": "passed",
+          "ts": "2026-12-18T10:32:30Z"
+        }
+      ],
+      "outcome": "pending",
+      "learnings_captured": null
+    }
+  ],
+  "bolt_dag": {
+    "units": [
+      {
+        "name": "u1-foundation",
+        "depends_on": [],
+        "kind": "service"
+      },
+      {
+        "name": "u2-public-jobs",
+        "depends_on": [
+          "u1-foundation"
+        ],
+        "kind": "service"
+      },
+      {
+        "name": "u3-apply",
+        "depends_on": [
+          "u2-public-jobs"
+        ],
+        "kind": "service"
+      },
+      {
+        "name": "u4-pipeline-screen",
+        "depends_on": [
+          "u3-apply"
+        ],
+        "kind": "service"
+      },
+      {
+        "name": "u5-interviews",
+        "depends_on": [
+          "u4-pipeline-screen"
+        ],
+        "kind": "service"
+      },
+      {
+        "name": "u6-offers",
+        "depends_on": [
+          "u5-interviews"
+        ],
+        "kind": "service"
+      }
+    ],
+    "batches": [
+      [
+        "u1-foundation"
+      ],
+      [
+        "u2-public-jobs"
+      ],
+      [
+        "u3-apply"
+      ],
+      [
+        "u4-pipeline-screen"
+      ],
+      [
+        "u5-interviews"
+      ],
+      [
+        "u6-offers"
+      ]
+    ]
+  }
+}

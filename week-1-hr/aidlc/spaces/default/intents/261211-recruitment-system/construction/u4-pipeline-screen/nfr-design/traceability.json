@@ -1,0 +1,116 @@
+{
+  "stage": "nfr-design",
+  "unit": "u4-pipeline-screen",
+  "upstream_ids": [
+    "NFR9.5",
+    "NFR1.9",
+    "NFR1.10",
+    "NFR5.20",
+    "NFR5.21",
+    "NFR5.22",
+    "NFR5.23",
+    "NFR6.7",
+    "NFR7.10",
+    "NFR7.11",
+    "NFR7.12",
+    "NFR8.5",
+    "NFR8.6",
+    "NFR12.11",
+    "NFR12.12",
+    "NFR12.13",
+    "NFR12.6",
+    "NFR2.4"
+  ],
+  "coverage": [
+    {
+      "id": "NFR9.5",
+      "status": "OK",
+      "target": "performance-design: select_related, one grouped count query, in-memory allowed_moves, query-count test"
+    },
+    {
+      "id": "NFR1.9",
+      "status": "OK",
+      "target": "security-design: MoveSerializer one Invalid before locks; reason-required Invalid inside move"
+    },
+    {
+      "id": "NFR1.10",
+      "status": "OK",
+      "target": "security-design: MoveRefused(Conflict) with current_step and allowed_moves via to_problem"
+    },
+    {
+      "id": "NFR5.20",
+      "status": "OK",
+      "target": "security-design: IsRecruiter on all views, RoleBeforeCsrf on moves, staff_page_required page"
+    },
+    {
+      "id": "NFR5.21",
+      "status": "OK",
+      "target": "security-design: CsrfChecked after role on POST moves; X-CSRFToken from api.js"
+    },
+    {
+      "id": "NFR5.22",
+      "status": "OK",
+      "target": "security-design: FileResponse attachment from generated cv_file, nosniff, no-store, 404 when missing"
+    },
+    {
+      "id": "NFR5.23",
+      "status": "OK",
+      "target": "security-design: template autoescape, Alpine x-text only"
+    },
+    {
+      "id": "NFR6.7",
+      "status": "OK",
+      "target": "observability-design: ids, steps and result only in move and download logs"
+    },
+    {
+      "id": "NFR7.10",
+      "status": "OK",
+      "target": "scalability-design: locked() then lock_job then get_for_update, version checked under locks; barrier concurrency test"
+    },
+    {
+      "id": "NFR7.11",
+      "status": "OK",
+      "target": "scalability-design: version check first after locks"
+    },
+    {
+      "id": "NFR7.12",
+      "status": "OK",
+      "target": "scalability-design: locked() maps lock failure to TryAgain 409; real 5 s lock-wait test"
+    },
+    {
+      "id": "NFR8.5",
+      "status": "OK",
+      "target": "scalability-design: core.pagination max 100, shared page-past-the-end helper"
+    },
+    {
+      "id": "NFR8.6",
+      "status": "OK",
+      "target": "scalability-design: paginate history ordered created_at, id"
+    },
+    {
+      "id": "NFR12.11",
+      "status": "OK",
+      "target": "reliability-design: all writes and side effects in one locked() transaction; failing side-effect test"
+    },
+    {
+      "id": "NFR12.12",
+      "status": "OK",
+      "target": "reliability-design: append-only save, delete and queryset; GET-only history view"
+    },
+    {
+      "id": "NFR12.13",
+      "status": "OK",
+      "target": "reliability-design: seed_pipeline returns when any PipelineEvent exists"
+    },
+    {
+      "id": "NFR12.6",
+      "status": "N/A",
+      "target": "U2 requirement cited only as the pattern for NFR12.13"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "reliability-design: now passed in and stored UTC; Dhaka shown via core.time and api.js formatter"
+    }
+  ]
+}

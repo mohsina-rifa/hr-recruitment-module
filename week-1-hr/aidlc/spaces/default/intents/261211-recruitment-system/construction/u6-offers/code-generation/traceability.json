@@ -1,0 +1,1743 @@
+{
+  "stage": "code-generation",
+  "unit": "u6-offers",
+  "upstream_ids": [
+    "AC6.1.1",
+    "AC6.1.2",
+    "AC6.1.3",
+    "AC6.1.4",
+    "AC6.1.5",
+    "AC6.1.6",
+    "AC6.1.7",
+    "AC6.1.8",
+    "AC6.1.9",
+    "AC6.1.10",
+    "AC6.2.1",
+    "AC6.2.2",
+    "AC6.2.3",
+    "AC6.2.4",
+    "AC6.2.5",
+    "AC6.3.1",
+    "AC6.3.2",
+    "AC6.3.3",
+    "AC6.3.4",
+    "AC6.3.5",
+    "AC6.3.6",
+    "AC6.4.1",
+    "AC6.4.2",
+    "AC6.4.3",
+    "AC6.4.4",
+    "AC6.4.5",
+    "AC6.4.6",
+    "AC6.5.1",
+    "AC6.5.2",
+    "AC6.5.3",
+    "AC6.5.4",
+    "AC6.5.5",
+    "AC6.6.1",
+    "AC6.6.2",
+    "AC6.6.3",
+    "AC6.6.4",
+    "AC6.6.5",
+    "AC6.6.6",
+    "AC6.6.7",
+    "AC6.7.1",
+    "AC6.7.2",
+    "AC6.7.3",
+    "AC6.7.4",
+    "AC6.7.5",
+    "AC6.7.6",
+    "AC6.8.1",
+    "AC6.8.2",
+    "AC6.8.3",
+    "AC6.8.4",
+    "AC6.8.5",
+    "AC6.8.6",
+    "AC6.8.7",
+    "AC6.8.8",
+    "AC6.9.1",
+    "AC6.9.2",
+    "AC6.9.3",
+    "AC6.9.4",
+    "AC6.9.5",
+    "AC6.9.6",
+    "AC6.10.1",
+    "AC6.10.2",
+    "AC6.10.3",
+    "AC6.10.4",
+    "AC6.10.5",
+    "AC6.10.6",
+    "AC6.10.7",
+    "AC6.10.8",
+    "AC1.1.2",
+    "AC2.3.5",
+    "AC2.5.3",
+    "AC4.6.6",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR1.5",
+    "BR2.1",
+    "BR3.1",
+    "BR3.2",
+    "BR3.3",
+    "BR4.1",
+    "BR4.2",
+    "BR5.1",
+    "BR5.2",
+    "BR5.3",
+    "BR5.4",
+    "BR6.1",
+    "BR7.1",
+    "BR7.2",
+    "BR8.1",
+    "BR8.2",
+    "BR9.1",
+    "BR9.2",
+    "BR9.3",
+    "BR9.4",
+    "BR9.5",
+    "NFR9.8",
+    "NFR9.9",
+    "NFR5.29",
+    "NFR5.30",
+    "NFR5.31",
+    "NFR5.32",
+    "NFR1.13",
+    "NFR1.14",
+    "NFR7.15",
+    "NFR7.16",
+    "NFR7.17",
+    "NFR7.18",
+    "NFR8.8",
+    "NFR12.18",
+    "NFR12.19",
+    "NFR12.20",
+    "NFR12.21",
+    "NFR12.22",
+    "NFR2.6",
+    "NFR4.6",
+    "NFR14.6",
+    "NFR11.10",
+    "NFR11.11",
+    "NFR10.6",
+    "NFR13.7",
+    "NFR3.2",
+    "NFR6.13",
+    "NFR6.14",
+    "AC1.1.1",
+    "AC1.1.3",
+    "AC1.1.4",
+    "AC1.1.5",
+    "AC1.1.6",
+    "AC1.1.7",
+    "AC1.1.8",
+    "AC1.4.1",
+    "AC1.4.2",
+    "AC1.4.3",
+    "AC1.4.4",
+    "AC1.4.5",
+    "AC1.4.6",
+    "AC1.4.7",
+    "AC1.4.8",
+    "AC1.4.9",
+    "AC1.4.10",
+    "AC1.4.11",
+    "AC1.4.12",
+    "AC1.4.13",
+    "AC1.4.14",
+    "AC1.4.15",
+    "AC1.4.16",
+    "AC1.5.1",
+    "AC1.5.2",
+    "AC1.5.3",
+    "AC1.5.4",
+    "AC1.5.5",
+    "AC2.3.1",
+    "AC2.3.2",
+    "AC2.3.3",
+    "AC2.3.4",
+    "AC2.3.6",
+    "AC2.3.7",
+    "AC2.3.8",
+    "AC2.5.1",
+    "AC2.5.2",
+    "AC2.5.4",
+    "AC2.5.5",
+    "AC2.5.6",
+    "AC4.1.1",
+    "AC4.1.2",
+    "AC4.1.3",
+    "AC4.1.4",
+    "AC4.1.5",
+    "AC4.1.6",
+    "AC4.1.7",
+    "AC4.1.8",
+    "AC4.1.9",
+    "AC4.1.10",
+    "AC4.1.11",
+    "AC4.1.12",
+    "AC4.1.13",
+    "AC4.3.6",
+    "AC4.3.1",
+    "AC4.3.2",
+    "AC4.3.3",
+    "AC4.3.4",
+    "AC4.3.5",
+    "AC4.4.2",
+    "AC4.4.1",
+    "AC4.4.3",
+    "AC4.4.4",
+    "AC4.4.5",
+    "AC4.4.6",
+    "AC4.4.7",
+    "AC4.6.1",
+    "AC4.6.2",
+    "AC4.6.3",
+    "AC4.6.4",
+    "AC4.6.5"
+  ],
+  "coverage": [
+    {
+      "id": "AC6.1.1",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_1_create.py",
+      "tests": [
+        "test_ac6_1_1_an_offer_for_a_permanent_job_is_a_draft_with_the_salary_and_the_jobs_type",
+        "test_ac6_1_1_a_salary_at_either_end_of_the_jobs_range_is_accepted",
+        "test_ac6_1_1_the_expiry_date_is_optional_and_kept_when_given"
+      ],
+      "also": [
+        "e2e/tests/offers.spec.ts: AC6.1.1, AC6.3.2, AC6.4.1 and AC6.9.1 a recruiter creates, sends and records Accepted, then hires"
+      ],
+      "note": "Q5 A: the salary is recruiter-entered inside the job's current range; the type is the job's current type."
+    },
+    {
+      "id": "AC6.1.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_1_create.py",
+      "tests": [
+        "test_ac6_1_2_an_offer_for_a_contract_job_has_no_permanent_only_clause"
+      ]
+    },
+    {
+      "id": "AC6.1.3",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_1_create.py",
+      "tests": [
+        "test_ac6_1_3_an_offer_for_a_permanent_job_has_no_contract_only_clause"
+      ]
+    },
+    {
+      "id": "AC6.1.4",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_1_create.py",
+      "tests": [
+        "test_ac6_1_4_creating_an_offer_for_an_applicant_not_at_offer_answers_409"
+      ]
+    },
+    {
+      "id": "AC6.1.5",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_1_create.py",
+      "tests": [
+        "test_ac6_1_5_editing_a_catalogue_clause_later_leaves_the_offers_letter_unchanged"
+      ]
+    },
+    {
+      "id": "AC6.1.6",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_1_create.py",
+      "tests": [
+        "test_ac6_1_6_an_interviewer_who_tries_to_create_an_offer_gets_403"
+      ]
+    },
+    {
+      "id": "AC6.1.7",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_1_create.py",
+      "tests": [
+        "test_ac6_1_7_an_applicant_with_no_offers_gets_an_empty_list"
+      ],
+      "also": [
+        "e2e/tests/offers.spec.ts: AC6.1.7, AC6.1.9 and AC6.1.10 the offers panel works with the keyboard and shows its states"
+      ]
+    },
+    {
+      "id": "AC6.1.8",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_1_create.py",
+      "tests": [
+        "test_ac6_1_8_a_permanent_letter_has_every_common_and_permanent_clause_in_catalogue_order"
+      ]
+    },
+    {
+      "id": "AC6.1.9",
+      "status": "OK",
+      "target": "e2e/tests/offers.spec.ts",
+      "tests": [
+        "AC6.1.7, AC6.1.9 and AC6.1.10 the offers panel works with the keyboard and shows its states"
+      ],
+      "also": [
+        "web/tests/offers-panel.test.js: says no offers yet and offers Create at the Offer step"
+      ]
+    },
+    {
+      "id": "AC6.1.10",
+      "status": "OK",
+      "target": "e2e/tests/offers.spec.ts",
+      "tests": [
+        "AC6.1.7, AC6.1.9 and AC6.1.10 the offers panel works with the keyboard and shows its states"
+      ],
+      "also": [
+        "web/tests/offers-panel.test.js: shows a plain error, never a blank dialog, when the list cannot be loaded"
+      ]
+    },
+    {
+      "id": "AC6.2.1",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_2_warning.py",
+      "tests": [
+        "test_ac6_2_1_a_changed_salary_range_is_warned_about_with_both_ranges",
+        "test_ac6_2_1_a_change_of_only_the_maximum_is_a_salary_difference"
+      ],
+      "also": [
+        "e2e/tests/offers.spec.ts: AC6.2.1, AC6.2.4 and AC6.2.5 a changed salary range is warned about in words, again before sending"
+      ]
+    },
+    {
+      "id": "AC6.2.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_2_warning.py",
+      "tests": [
+        "test_ac6_2_2_a_changed_type_is_warned_about_and_the_letter_uses_contract_clauses",
+        "test_ac6_2_2_both_differences_are_named_salary_first"
+      ]
+    },
+    {
+      "id": "AC6.2.3",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_2_warning.py",
+      "tests": [
+        "test_ac6_2_3_no_difference_means_no_warning"
+      ]
+    },
+    {
+      "id": "AC6.2.4",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_2_warning.py",
+      "tests": [
+        "test_ac6_2_4_the_warning_is_shown_again_on_the_offer_read_before_sending"
+      ],
+      "also": [
+        "e2e/tests/offers.spec.ts: AC6.2.1, AC6.2.4 and AC6.2.5 a changed salary range is warned about in words, again before sending",
+        "web/tests/offers-panel.test.js: shows the snapshot warning again before sending (AC6.2.4)"
+      ]
+    },
+    {
+      "id": "AC6.2.5",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_2_warning.py",
+      "tests": [
+        "test_ac6_2_5_each_warning_names_the_field_and_both_values_so_it_can_be_put_in_words"
+      ],
+      "also": [
+        "e2e/tests/offers.spec.ts: AC6.2.1, AC6.2.4 and AC6.2.5 a changed salary range is warned about in words, again before sending",
+        "web/tests/offers-panel.test.js: names a salary and a type difference in words, with both values"
+      ]
+    },
+    {
+      "id": "AC6.3.1",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_3_send.py",
+      "tests": [
+        "test_ac6_3_1_sending_an_offer_that_expired_yesterday_answers_422_naming_expires_on"
+      ]
+    },
+    {
+      "id": "AC6.3.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_3_send.py",
+      "tests": [
+        "test_ac6_3_2_an_offer_expiring_today_is_sent"
+      ],
+      "also": [
+        "e2e/tests/offers.spec.ts: AC6.1.1, AC6.3.2, AC6.4.1 and AC6.9.1 a recruiter creates, sends and records Accepted, then hires"
+      ]
+    },
+    {
+      "id": "AC6.3.3",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_3_send.py",
+      "tests": [
+        "test_ac6_3_3_sending_a_sent_offer_again_answers_409"
+      ]
+    },
+    {
+      "id": "AC6.3.4",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_3_send.py",
+      "tests": [
+        "test_ac6_3_4_a_drafts_expiry_date_can_be_changed",
+        "test_ac6_3_4_a_drafts_expiry_date_can_be_cleared_until_it_is_sent",
+        "test_ac6_3_4_a_past_expiry_date_may_be_saved_on_a_draft_but_not_sent"
+      ]
+    },
+    {
+      "id": "AC6.3.5",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_3_send.py",
+      "tests": [
+        "test_ac6_3_5_changing_the_expiry_date_of_an_offer_that_is_not_a_draft_answers_409"
+      ]
+    },
+    {
+      "id": "AC6.3.6",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_3_send.py",
+      "tests": [
+        "test_ac6_3_6_the_audit_trail_shows_who_sent_the_offer_and_when"
+      ]
+    },
+    {
+      "id": "AC6.4.1",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_4_response.py",
+      "tests": [
+        "test_ac6_4_1_accepted_recorded_on_a_sent_offer_before_its_cutoff_makes_it_accepted"
+      ],
+      "also": [
+        "e2e/tests/offers.spec.ts: AC6.1.1, AC6.3.2, AC6.4.1 and AC6.9.1 a recruiter creates, sends and records Accepted, then hires"
+      ]
+    },
+    {
+      "id": "AC6.4.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_4_response.py",
+      "tests": [
+        "test_ac6_4_2_declined_makes_the_offer_declined_and_frees_its_opening"
+      ]
+    },
+    {
+      "id": "AC6.4.3",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_4_response.py",
+      "tests": [
+        "test_ac6_4_3_a_response_on_a_draft_answers_409"
+      ]
+    },
+    {
+      "id": "AC6.4.4",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_4_response.py",
+      "tests": [
+        "test_ac6_4_4_a_second_response_answers_409"
+      ]
+    },
+    {
+      "id": "AC6.4.5",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_4_response.py",
+      "tests": [
+        "test_ac6_4_5_an_unknown_response_value_answers_422_naming_response",
+        "test_ac6_4_5_a_missing_response_answers_422_naming_response"
+      ]
+    },
+    {
+      "id": "AC6.4.6",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_4_response.py",
+      "tests": [
+        "test_ac6_4_6_the_audit_trail_shows_who_recorded_the_response_and_when"
+      ]
+    },
+    {
+      "id": "AC6.5.1",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_5_expiry.py",
+      "tests": [
+        "test_ac6_5_1_accepted_at_23_59_59_dhaka_on_the_expiry_date_is_accepted"
+      ]
+    },
+    {
+      "id": "AC6.5.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_5_expiry.py",
+      "tests": [
+        "test_ac6_5_2_accepted_at_00_00_dhaka_on_the_day_after_expiry_answers_409_and_shows_expired"
+      ],
+      "note": "A transaction=True test: after the 409 the row reads expired from the table (NFR12.20)."
+    },
+    {
+      "id": "AC6.5.3",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_5_expiry.py",
+      "tests": [
+        "test_ac6_5_3_the_offer_reads_as_sent_until_23_59_59_dhaka",
+        "test_ac6_5_3_past_its_cutoff_the_offer_reads_as_expired_in_every_list_with_no_write",
+        "test_ac6_5_3_the_offer_holds_its_opening_until_23_59_59_and_none_from_00_00_dhaka"
+      ]
+    },
+    {
+      "id": "AC6.5.4",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_5_expiry.py",
+      "tests": [
+        "test_ac6_5_4_an_expired_offer_holds_no_opening_so_another_applicants_offer_is_sent",
+        "test_ac6_5_4_before_the_cutoff_the_same_send_finds_no_opening"
+      ]
+    },
+    {
+      "id": "AC6.5.5",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_5_expiry.py",
+      "tests": [
+        "test_ac6_5_5_an_accepted_offer_past_its_expiry_date_is_still_accepted_and_holds_its_opening"
+      ]
+    },
+    {
+      "id": "AC6.6.1",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_6_openings.py",
+      "tests": [
+        "test_ac6_6_1_a_third_offer_on_2_openings_with_1_hired_and_1_sent_answers_409_and_stays_draft"
+      ]
+    },
+    {
+      "id": "AC6.6.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_6_openings.py",
+      "tests": [
+        "test_ac6_6_2_once_that_sent_offer_is_declined_the_other_offer_is_sent"
+      ]
+    },
+    {
+      "id": "AC6.6.3",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_concurrency.py",
+      "tests": [
+        "test_ac6_6_3_two_sends_for_the_last_opening_at_the_same_moment_send_exactly_one"
+      ],
+      "note": "A real two-thread test against the database (transaction=True)."
+    },
+    {
+      "id": "AC6.6.4",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_6_openings.py",
+      "tests": [
+        "test_ac6_6_4_draft_offers_hold_no_opening"
+      ]
+    },
+    {
+      "id": "AC6.6.5",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_6_openings.py",
+      "tests": [
+        "test_ac6_6_5_lowering_openings_below_hired_plus_reserved_answers_422_naming_openings"
+      ]
+    },
+    {
+      "id": "AC6.6.6",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_6_openings.py",
+      "tests": [
+        "test_ac6_6_6_raising_openings_to_3_is_saved_and_one_more_offer_can_be_sent"
+      ]
+    },
+    {
+      "id": "AC6.6.7",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_concurrency.py",
+      "tests": [
+        "test_ac6_6_7_a_send_and_an_openings_decrease_at_the_same_moment_never_overfill_the_job"
+      ],
+      "note": "A real two-thread test against the database (transaction=True)."
+    },
+    {
+      "id": "AC6.7.1",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_7_one_open.py",
+      "tests": [
+        "test_ac6_7_1_to_ac6_7_3_an_open_offer_blocks_a_second_one_with_409[ac6_7_1_draft]"
+      ]
+    },
+    {
+      "id": "AC6.7.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_7_one_open.py",
+      "tests": [
+        "test_ac6_7_1_to_ac6_7_3_an_open_offer_blocks_a_second_one_with_409[ac6_7_2_sent]"
+      ]
+    },
+    {
+      "id": "AC6.7.3",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_7_one_open.py",
+      "tests": [
+        "test_ac6_7_1_to_ac6_7_3_an_open_offer_blocks_a_second_one_with_409[ac6_7_3_accepted]"
+      ]
+    },
+    {
+      "id": "AC6.7.4",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_7_one_open.py",
+      "tests": [
+        "test_ac6_7_4_an_applicant_whose_only_offer_is_final_gets_a_new_offer"
+      ]
+    },
+    {
+      "id": "AC6.7.5",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_concurrency.py",
+      "tests": [
+        "test_ac6_7_5_two_creates_for_one_applicant_at_the_same_moment_leave_exactly_one_draft"
+      ],
+      "note": "A real two-thread test against the database (transaction=True)."
+    },
+    {
+      "id": "AC6.7.6",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_7_one_open.py",
+      "tests": [
+        "test_ac6_7_6_more_offers_than_one_page_are_paged_at_most_100_per_page",
+        "test_ac6_7_6_a_page_size_outside_1_to_100_answers_422_naming_page_size"
+      ],
+      "also": [
+        "web/tests/offers-page.test.js: pages with the filters kept, at most to the last page"
+      ]
+    },
+    {
+      "id": "AC6.8.1",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_8_letter.py",
+      "tests": [
+        "test_ac6_8_1_the_letter_shows_the_bangla_name_and_every_clause"
+      ],
+      "also": [
+        "e2e/tests/offers.spec.ts: AC6.8.1, AC6.8.2 and AC6.8.3 the printed letter shows only the letter, with Bangla intact"
+      ]
+    },
+    {
+      "id": "AC6.8.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_8_letter.py",
+      "tests": [
+        "test_ac6_8_2_the_print_rules_hide_the_header_and_everything_marked_no_print",
+        "test_ac6_8_2_the_letters_navigation_is_marked_no_print"
+      ],
+      "also": [
+        "e2e/tests/offers.spec.ts: AC6.8.1, AC6.8.2 and AC6.8.3 the printed letter shows only the letter, with Bangla intact"
+      ]
+    },
+    {
+      "id": "AC6.8.3",
+      "status": "OK",
+      "target": "e2e/tests/offers.spec.ts",
+      "tests": [
+        "AC6.8.1, AC6.8.2 and AC6.8.3 the printed letter shows only the letter, with Bangla intact"
+      ],
+      "also": [
+        "app/offers/tests/test_us6_8_letter.py: test_nfr4_6_the_letter_shows_nfc_normalised_bangla_text_and_links_the_bangla_font"
+      ]
+    },
+    {
+      "id": "AC6.8.4",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_8_letter.py",
+      "tests": [
+        "test_ac6_8_4_the_letter_shows_the_salary_in_bdt_the_type_and_the_expiry_date_in_dhaka",
+        "test_ac6_8_4_a_draft_without_an_expiry_date_says_none_is_set"
+      ]
+    },
+    {
+      "id": "AC6.8.5",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_8_letter.py",
+      "tests": [
+        "test_ac6_8_5_a_signed_in_interviewer_who_opens_the_letter_gets_403"
+      ]
+    },
+    {
+      "id": "AC6.8.6",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_8_letter.py",
+      "tests": [
+        "test_ac6_8_6_a_signed_out_visitor_who_opens_the_letter_is_sent_to_sign_in"
+      ]
+    },
+    {
+      "id": "AC6.8.7",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_8_letter.py",
+      "tests": [
+        "test_ac6_8_7_an_offer_id_that_does_not_exist_shows_the_404_page"
+      ]
+    },
+    {
+      "id": "AC6.8.8",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_8_letter.py",
+      "tests": [
+        "test_ac6_8_8_the_whole_letter_is_in_the_page_as_it_arrives_with_no_loading_step"
+      ]
+    },
+    {
+      "id": "AC6.9.1",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_9_hire.py",
+      "tests": [
+        "test_ac6_9_1_an_applicant_at_offer_with_an_accepted_offer_is_moved_to_hired"
+      ],
+      "also": [
+        "e2e/tests/offers.spec.ts: AC6.1.1, AC6.3.2, AC6.4.1 and AC6.9.1 a recruiter creates, sends and records Accepted, then hires"
+      ]
+    },
+    {
+      "id": "AC6.9.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_9_hire.py",
+      "tests": [
+        "test_ac6_9_2_an_applicant_at_offer_without_an_accepted_offer_cannot_be_hired",
+        "test_ac6_9_2_another_applicants_accepted_offer_does_not_count"
+      ]
+    },
+    {
+      "id": "AC6.9.3",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_9_hire.py",
+      "tests": [
+        "test_ac6_9_3_hiring_the_applicant_with_the_accepted_offer_counts_them_once"
+      ]
+    },
+    {
+      "id": "AC6.9.4",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_9_hire.py",
+      "tests": [
+        "test_ac6_9_4_hiring_the_second_of_2_openings_closes_the_job_to_new_applications"
+      ]
+    },
+    {
+      "id": "AC6.9.5",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_9_hire.py",
+      "tests": [
+        "test_ac6_9_5_a_hired_applicant_cannot_be_moved_anywhere"
+      ]
+    },
+    {
+      "id": "AC6.9.6",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_9_hire.py",
+      "tests": [
+        "test_ac6_9_6_reopening_a_job_closed_because_it_is_full_answers_422_naming_openings"
+      ]
+    },
+    {
+      "id": "AC6.10.1",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_10_withdraw.py",
+      "tests": [
+        "test_ac6_10_1_rejecting_an_applicant_withdraws_their_sent_offer"
+      ],
+      "also": [
+        "e2e/tests/offers.spec.ts: AC6.10.1 rejecting the applicant withdraws the sent offer, shown on the Offers page"
+      ]
+    },
+    {
+      "id": "AC6.10.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_10_withdraw.py",
+      "tests": [
+        "test_ac6_10_2_after_that_rejection_the_reserved_count_is_0"
+      ]
+    },
+    {
+      "id": "AC6.10.3",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_10_withdraw.py",
+      "tests": [
+        "test_ac6_10_3_recording_a_withdrawal_withdraws_an_accepted_offer_and_frees_its_opening"
+      ]
+    },
+    {
+      "id": "AC6.10.4",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_10_withdraw.py",
+      "tests": [
+        "test_ac6_10_4_moving_back_to_interview_withdraws_a_draft_and_audits_both_events"
+      ]
+    },
+    {
+      "id": "AC6.10.5",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_10_withdraw.py",
+      "tests": [
+        "test_ac6_10_5_undoing_the_rejection_leaves_the_offer_withdrawn"
+      ]
+    },
+    {
+      "id": "AC6.10.6",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_10_withdraw.py",
+      "tests": [
+        "test_ac6_10_6_when_the_move_or_the_withdrawal_fails_neither_is_saved"
+      ],
+      "also": [
+        "app/offers/tests/test_service.py: test_ac6_10_6_a_rolled_back_move_writes_no_offer_withdraw_ok_log_line"
+      ]
+    },
+    {
+      "id": "AC6.10.7",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_10_withdraw.py",
+      "tests": [
+        "test_ac6_10_7_withdrawing_a_sent_offer_directly_withdraws_it_and_frees_its_opening"
+      ]
+    },
+    {
+      "id": "AC6.10.8",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_10_withdraw.py",
+      "tests": [
+        "test_ac6_10_8_after_the_rejection_another_applicants_draft_on_that_job_is_sent"
+      ]
+    },
+    {
+      "id": "AC1.1.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_seed.py",
+      "tests": [
+        "test_ac1_1_2_the_first_seed_adds_the_catalogue_and_sends_one_offer_through_the_services"
+      ],
+      "note": "Carried from U1 and closed here: the seed adds the catalogue and one Sent offer through the services."
+    },
+    {
+      "id": "AC2.3.5",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_6_openings.py",
+      "tests": [
+        "test_ac2_3_5_a_job_full_through_real_hires_shows_a_full_notice_and_no_apply_button",
+        "test_ac2_3_5_a_new_application_to_the_full_job_answers_409"
+      ],
+      "note": "Carried from U2 and closed here with real hires."
+    },
+    {
+      "id": "AC2.5.3",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_6_openings.py",
+      "tests": [
+        "test_ac2_5_3_reopening_a_job_with_1_opening_and_1_real_hire_answers_422_naming_openings"
+      ],
+      "note": "Carried from U2 and closed here with a real hire."
+    },
+    {
+      "id": "AC4.6.6",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_9_hire.py",
+      "tests": [
+        "test_ac4_6_6_offer_to_hired_with_an_accepted_offer_succeeds"
+      ],
+      "note": "Carried from U4 and closed here with the real has_accepted_offer."
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_1_create.py",
+      "tests": [
+        "test_nfr5_29_every_offer_endpoint_answers_401_when_signed_out",
+        "test_nfr5_29_every_offer_endpoint_answers_403_for_an_interviewer",
+        "test_nfr5_30_the_role_is_checked_before_the_csrf_token"
+      ],
+      "also": [
+        "app/offers/tests/test_us6_8_letter.py: test_ac6_8_5_a_signed_in_interviewer_who_opens_the_letter_gets_403"
+      ]
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_1_create.py",
+      "tests": [
+        "test_ac6_1_4_creating_an_offer_for_an_applicant_not_at_offer_answers_409",
+        "test_nfr5_29_an_unknown_application_answers_404_on_create_and_list"
+      ]
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_1_create.py",
+      "tests": [
+        "test_br1_3_a_salary_outside_the_jobs_current_range_answers_422_naming_salary",
+        "test_br1_3_the_range_is_the_jobs_current_one_not_the_snapshot",
+        "test_br1_3_a_missing_or_non_whole_or_negative_salary_answers_422_naming_salary"
+      ],
+      "also": [
+        "app/offers/tests/unit/test_rules.py: test_br1_3_salary_in_range_includes_both_ends"
+      ]
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "app/offers/tests/unit/test_rules.py",
+      "tests": [
+        "test_br1_4_a_permanent_letter_has_the_common_then_the_permanent_clauses_in_order",
+        "test_br1_4_a_contract_letter_has_the_common_then_the_contract_clauses_in_order",
+        "test_br1_4_clauses_at_the_same_position_keep_their_id_order"
+      ]
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_1_create.py",
+      "tests": [
+        "test_ac6_1_5_editing_a_catalogue_clause_later_leaves_the_offers_letter_unchanged"
+      ]
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "app/offers/tests/unit/test_rules.py",
+      "tests": [
+        "test_br2_1_no_difference_means_no_warning",
+        "test_br2_1_a_changed_salary_range_names_both_ranges",
+        "test_br2_1_a_changed_type_names_both_types"
+      ]
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_3_send.py",
+      "tests": [
+        "test_br3_1_a_patch_with_any_field_but_expires_on_answers_422_naming_it",
+        "test_br3_1_a_patch_without_a_valid_expiry_date_answers_422_naming_expires_on"
+      ],
+      "also": [
+        "app/offers/tests/unit/test_rules.py: test_br3_1_only_a_drafts_expiry_date_can_change"
+      ]
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "app/offers/tests/unit/test_rules.py",
+      "tests": [
+        "test_br3_2_a_draft_expiring_today_in_dhaka_can_be_sent",
+        "test_br3_2_a_missing_or_past_expiry_date_is_refused_naming_expires_on",
+        "test_br3_2_an_expiry_date_of_today_is_past_from_00_00_dhaka_the_next_day"
+      ],
+      "also": [
+        "app/offers/tests/test_us6_3_send.py: test_br3_2_sending_an_offer_without_an_expiry_date_answers_422_naming_expires_on"
+      ]
+    },
+    {
+      "id": "BR3.3",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_6_openings.py",
+      "tests": [
+        "test_ac6_6_1_a_third_offer_on_2_openings_with_1_hired_and_1_sent_answers_409_and_stays_draft"
+      ],
+      "also": [
+        "app/offers/tests/unit/test_rules.py: test_br3_3_sending_needs_one_opening_left_after_hired_and_reserved"
+      ]
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "app/offers/tests/unit/test_rules.py",
+      "tests": [
+        "test_br4_1_a_sent_offer_takes_either_response",
+        "test_br4_1_an_expired_offer_says_it_has_expired",
+        "test_br4_1_an_offer_that_is_not_sent_takes_no_response"
+      ],
+      "also": [
+        "app/offers/tests/test_us6_4_response.py: test_br4_1_a_final_offer_takes_no_response"
+      ]
+    },
+    {
+      "id": "BR4.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_4_response.py",
+      "tests": [
+        "test_ac6_4_2_declined_makes_the_offer_declined_and_frees_its_opening"
+      ],
+      "also": [
+        "app/offers/tests/test_us6_5_expiry.py: test_ac6_5_5_an_accepted_offer_past_its_expiry_date_is_still_accepted_and_holds_its_opening"
+      ]
+    },
+    {
+      "id": "BR5.1",
+      "status": "OK",
+      "target": "app/offers/tests/unit/test_rules.py",
+      "tests": [
+        "test_br5_1_a_sent_offer_is_not_expired_at_23_59_59_dhaka_on_its_expiry_date",
+        "test_br5_1_a_sent_offer_is_expired_at_00_00_00_dhaka_on_the_next_day",
+        "test_br5_1_only_a_sent_offer_expires"
+      ]
+    },
+    {
+      "id": "BR5.2",
+      "status": "OK",
+      "target": "app/offers/tests/unit/test_rules.py",
+      "tests": [
+        "test_br5_2_a_sent_offer_holds_an_opening_until_its_cutoff",
+        "test_br5_2_an_accepted_offer_holds_an_opening_until_the_applicant_is_hired",
+        "test_br5_2_a_hired_applicants_accepted_offer_is_not_counted_again"
+      ],
+      "also": [
+        "app/applications/tests/test_pipeline_service.py: test_nfr12_22_the_offer_checks_and_both_counts_reflect_real_offers",
+        "app/offers/tests/test_us6_9_hire.py: test_ac6_9_3_hiring_the_applicant_with_the_accepted_offer_counts_them_once"
+      ]
+    },
+    {
+      "id": "BR5.3",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_6_openings.py",
+      "tests": [
+        "test_ac6_6_5_lowering_openings_below_hired_plus_reserved_answers_422_naming_openings"
+      ]
+    },
+    {
+      "id": "BR5.4",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_7_one_open.py",
+      "tests": [
+        "test_br5_4_a_sent_offer_past_its_cutoff_does_not_block_a_new_offer"
+      ],
+      "also": [
+        "app/offers/tests/test_us6_5_expiry.py: test_ac6_5_2_accepted_at_00_00_dhaka_on_the_day_after_expiry_answers_409_and_shows_expired"
+      ]
+    },
+    {
+      "id": "BR6.1",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_7_one_open.py",
+      "tests": [
+        "test_ac6_7_1_to_ac6_7_3_an_open_offer_blocks_a_second_one_with_409"
+      ],
+      "also": [
+        "app/offers/tests/test_us6_concurrency.py: test_ac6_7_5_two_creates_for_one_applicant_at_the_same_moment_leave_exactly_one_draft"
+      ]
+    },
+    {
+      "id": "BR7.1",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_9_hire.py",
+      "tests": [
+        "test_ac6_9_2_an_applicant_at_offer_without_an_accepted_offer_cannot_be_hired",
+        "test_ac4_6_6_offer_to_hired_with_an_accepted_offer_succeeds"
+      ]
+    },
+    {
+      "id": "BR7.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_9_hire.py",
+      "tests": [
+        "test_ac6_9_4_hiring_the_second_of_2_openings_closes_the_job_to_new_applications",
+        "test_ac6_9_6_reopening_a_job_closed_because_it_is_full_answers_422_naming_openings"
+      ]
+    },
+    {
+      "id": "BR8.1",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_10_withdraw.py",
+      "tests": [
+        "test_br8_1_a_move_finds_a_sent_offer_past_its_cutoff_expired_not_withdrawn",
+        "test_br8_1_a_move_with_no_open_offer_withdraws_nothing"
+      ],
+      "also": [
+        "app/offers/tests/test_service.py: test_br8_1_the_pipeline_withdrawal_is_audited_by_pipeline"
+      ]
+    },
+    {
+      "id": "BR8.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_10_withdraw.py",
+      "tests": [
+        "test_br8_2_a_draft_or_accepted_offer_can_be_withdrawn_directly",
+        "test_br8_2_a_final_offer_cannot_be_withdrawn",
+        "test_br8_2_a_blank_reason_answers_422_naming_reason"
+      ],
+      "also": [
+        "app/offers/tests/unit/test_rules.py: test_br8_2_a_draft_sent_or_accepted_offer_can_be_withdrawn"
+      ]
+    },
+    {
+      "id": "BR9.1",
+      "status": "OK",
+      "target": "app/offers/tests/test_service.py",
+      "tests": [
+        "test_nfr6_14_each_offer_action_is_audited_with_its_own_details",
+        "test_nfr12_18_a_failing_audit_on_create_leaves_no_offer_and_no_clauses"
+      ]
+    },
+    {
+      "id": "BR9.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_7_one_open.py",
+      "tests": [
+        "test_ac6_7_6_a_page_size_outside_1_to_100_answers_422_naming_page_size"
+      ]
+    },
+    {
+      "id": "BR9.3",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_8_letter.py",
+      "tests": [
+        "test_ac6_8_8_the_whole_letter_is_in_the_page_as_it_arrives_with_no_loading_step",
+        "test_ac6_8_7_an_offer_id_that_does_not_exist_shows_the_404_page"
+      ]
+    },
+    {
+      "id": "BR9.4",
+      "status": "OK",
+      "target": "app/offers/tests/test_seed.py",
+      "tests": [
+        "test_br9_4_a_second_seed_adds_changes_and_deletes_nothing",
+        "test_br9_4_a_database_with_an_offer_gets_no_seed_offer",
+        "test_br9_4_an_existing_catalogue_is_left_as_it_is"
+      ]
+    },
+    {
+      "id": "BR9.5",
+      "status": "OK",
+      "target": "web/tests/offers-panel.test.js",
+      "tests": [
+        "shows Loading offers while the list is fetched, then the applicant's offers",
+        "says no offers yet and offers Create at the Offer step",
+        "shows a plain error, never a blank dialog, when the list cannot be loaded"
+      ],
+      "also": [
+        "web/tests/offers-page.test.js: shows Loading offers, then the empty state when nothing matches",
+        "web/tests/offers-page.test.js: shows a plain error, or names the bad filter on 422"
+      ]
+    },
+    {
+      "id": "NFR9.8",
+      "status": "OK",
+      "target": "app/offers/tests/test_service.py",
+      "tests": [
+        "test_nfr9_8_the_job_offers_list_uses_as_many_queries_for_20_rows_as_for_1",
+        "test_nfr9_8_an_applicants_offers_list_uses_as_many_queries_for_20_rows_as_for_1"
+      ]
+    },
+    {
+      "id": "NFR9.9",
+      "status": "OK",
+      "target": "app/offers/tests/test_service.py",
+      "tests": [
+        "test_nfr9_9_the_reserved_count_is_one_query_whatever_the_number_of_offers"
+      ]
+    },
+    {
+      "id": "NFR5.29",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_1_create.py",
+      "tests": [
+        "test_nfr5_29_every_offer_endpoint_answers_401_when_signed_out",
+        "test_nfr5_29_every_offer_endpoint_answers_403_for_an_interviewer",
+        "test_nfr5_29_the_offer_pages_send_a_signed_out_visitor_to_sign_in_and_refuse_an_interviewer"
+      ]
+    },
+    {
+      "id": "NFR5.30",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_1_create.py",
+      "tests": [
+        "test_nfr5_30_a_write_without_a_csrf_token_answers_403_csrf_failed_and_changes_nothing",
+        "test_nfr5_30_the_role_is_checked_before_the_csrf_token"
+      ],
+      "also": [
+        "app/offers/tests/test_us6_3_send.py: test_nfr5_30_sending_without_a_csrf_token_answers_403_csrf_failed"
+      ]
+    },
+    {
+      "id": "NFR5.31",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_8_letter.py",
+      "tests": [
+        "test_nfr5_31_markup_in_a_clause_is_shown_as_text",
+        "test_nfr5_31_markup_in_a_name_is_shown_as_text_on_the_offers_page"
+      ],
+      "also": [
+        "app/offers/tests/test_us6_10_withdraw.py: test_nfr5_31_markup_in_a_reason_is_kept_as_plain_text",
+        "app/offers/tests/test_service.py: test_nfr5_31_the_offer_screens_never_insert_html"
+      ]
+    },
+    {
+      "id": "NFR5.32",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_1_create.py",
+      "tests": [
+        "test_nfr5_32_the_clause_catalogue_is_listed_by_group_and_position",
+        "test_nfr5_32_the_clause_catalogue_cannot_be_changed_over_the_api",
+        "test_nfr5_32_a_single_clause_has_no_address_to_change_it"
+      ]
+    },
+    {
+      "id": "NFR1.13",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_1_create.py",
+      "tests": [
+        "test_nfr1_13_an_expiry_date_that_is_not_an_iso_date_answers_422_naming_expires_on"
+      ],
+      "also": [
+        "app/offers/tests/test_us6_7_one_open.py: test_nfr1_13_a_bad_job_or_status_filter_answers_422_naming_it"
+      ]
+    },
+    {
+      "id": "NFR1.14",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_6_openings.py",
+      "tests": [
+        "test_ac6_6_1_a_third_offer_on_2_openings_with_1_hired_and_1_sent_answers_409_and_stays_draft"
+      ],
+      "also": [
+        "app/offers/tests/test_us6_7_one_open.py: test_ac6_7_1_to_ac6_7_3_an_open_offer_blocks_a_second_one_with_409",
+        "app/offers/tests/test_us6_5_expiry.py: test_ac6_5_2_accepted_at_00_00_dhaka_on_the_day_after_expiry_answers_409_and_shows_expired"
+      ]
+    },
+    {
+      "id": "NFR7.15",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_concurrency.py",
+      "tests": [
+        "test_nfr7_15_a_send_waiting_over_5_seconds_for_the_job_answers_409_try_again"
+      ]
+    },
+    {
+      "id": "NFR7.16",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_concurrency.py",
+      "tests": [
+        "test_ac6_6_3_two_sends_for_the_last_opening_at_the_same_moment_send_exactly_one"
+      ]
+    },
+    {
+      "id": "NFR7.17",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_concurrency.py",
+      "tests": [
+        "test_ac6_6_7_a_send_and_an_openings_decrease_at_the_same_moment_never_overfill_the_job"
+      ]
+    },
+    {
+      "id": "NFR7.18",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_concurrency.py",
+      "tests": [
+        "test_nfr7_18_the_one_open_offer_index_refuses_a_second_open_offer_inserted_directly",
+        "test_nfr7_18_a_create_that_misses_the_open_offer_check_is_stopped_by_the_index"
+      ],
+      "also": [
+        "app/offers/tests/test_service.py: test_nfr7_18_both_offer_constraints_are_in_the_migration",
+        "app/offers/tests/test_service.py: test_nfr7_18_the_database_holds_both_offer_constraints"
+      ]
+    },
+    {
+      "id": "NFR8.8",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_7_one_open.py",
+      "tests": [
+        "test_ac6_7_6_a_page_size_outside_1_to_100_answers_422_naming_page_size"
+      ]
+    },
+    {
+      "id": "NFR12.18",
+      "status": "OK",
+      "target": "app/offers/tests/test_service.py",
+      "tests": [
+        "test_nfr12_18_a_failing_audit_on_create_leaves_no_offer_and_no_clauses",
+        "test_nfr12_18_a_failing_audit_on_send_leaves_the_offer_a_draft",
+        "test_nfr12_18_a_failing_audit_on_an_expiry_change_or_withdrawal_changes_nothing",
+        "test_nfr12_18_a_failing_audit_on_a_response_leaves_the_offer_sent"
+      ]
+    },
+    {
+      "id": "NFR12.19",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_10_withdraw.py",
+      "tests": [
+        "test_ac6_10_6_when_the_move_or_the_withdrawal_fails_neither_is_saved"
+      ],
+      "also": [
+        "app/offers/tests/test_service.py: test_ac6_10_6_a_rolled_back_move_writes_no_offer_withdraw_ok_log_line"
+      ]
+    },
+    {
+      "id": "NFR12.20",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_5_expiry.py",
+      "tests": [
+        "test_ac6_5_2_accepted_at_00_00_dhaka_on_the_day_after_expiry_answers_409_and_shows_expired"
+      ]
+    },
+    {
+      "id": "NFR12.21",
+      "status": "OK",
+      "target": "app/offers/tests/test_seed.py",
+      "tests": [
+        "test_ac1_1_2_the_first_seed_adds_the_catalogue_and_sends_one_offer_through_the_services",
+        "test_br9_4_a_second_seed_adds_changes_and_deletes_nothing"
+      ]
+    },
+    {
+      "id": "NFR12.22",
+      "status": "OK",
+      "target": "app/applications/tests/test_pipeline_service.py",
+      "tests": [
+        "test_nfr12_22_the_offer_checks_and_both_counts_reflect_real_offers"
+      ]
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "app/offers/tests/unit/test_rules.py",
+      "tests": [
+        "test_br5_1_a_sent_offer_is_not_expired_at_23_59_59_dhaka_on_its_expiry_date",
+        "test_br5_1_a_sent_offer_is_expired_at_00_00_00_dhaka_on_the_next_day",
+        "test_br3_2_an_expiry_date_of_today_is_past_from_00_00_dhaka_the_next_day"
+      ]
+    },
+    {
+      "id": "NFR4.6",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_8_letter.py",
+      "tests": [
+        "test_nfr4_6_the_letter_shows_nfc_normalised_bangla_text_and_links_the_bangla_font"
+      ]
+    },
+    {
+      "id": "NFR14.6",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_10_withdraw.py",
+      "tests": [
+        "test_br8_2_a_reason_of_500_characters_is_accepted_and_501_is_refused"
+      ],
+      "also": [
+        "app/offers/tests/test_us6_1_create.py: test_br1_3_a_salary_outside_the_jobs_current_range_answers_422_naming_salary"
+      ]
+    },
+    {
+      "id": "NFR11.10",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_8_letter.py",
+      "tests": [
+        "test_nfr11_10_the_offers_page_lists_the_jobs_offers_with_letter_links_in_the_html",
+        "test_nfr11_10_the_offers_page_shows_its_empty_state_and_a_bad_filter_in_words"
+      ]
+    },
+    {
+      "id": "NFR11.11",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_8_letter.py",
+      "tests": [
+        "test_ac6_8_4_the_letter_shows_the_salary_in_bdt_the_type_and_the_expiry_date_in_dhaka",
+        "test_ac6_8_8_the_whole_letter_is_in_the_page_as_it_arrives_with_no_loading_step"
+      ],
+      "also": [
+        "e2e/tests/offers.spec.ts: AC6.8.1, AC6.8.2 and AC6.8.3 the printed letter shows only the letter, with Bangla intact"
+      ]
+    },
+    {
+      "id": "NFR10.6",
+      "status": "OK",
+      "target": "app/core/tests/test_us1_1_start.py",
+      "tests": [
+        "test_ac1_1_5_openapi_matches_committed_file"
+      ],
+      "note": "openapi.yaml regenerated with make openapi (--validate --fail-on-warn); it lists GET /api/v1/offers?job=&status=, which the contract's u6 path list now names."
+    },
+    {
+      "id": "NFR13.7",
+      "status": "OK",
+      "target": "Makefile",
+      "tests": [
+        "make lint",
+        "make audit",
+        "make test"
+      ],
+      "note": "Ruff (C90 max 15), djLint, ESLint, jscpd at 0 clones, pip-audit and npm audit; all exit 0."
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "app/offers/tests/test_us6_3_send.py",
+      "tests": [
+        "test_nfr3_2_an_offer_expiring_on_a_friday_is_sent_and_expires_at_00_00_dhaka_on_saturday"
+      ]
+    },
+    {
+      "id": "NFR6.13",
+      "status": "OK",
+      "target": "app/offers/tests/test_service.py",
+      "tests": [
+        "test_nfr6_13_log_lines_carry_ids_and_results_but_no_names_salaries_or_reasons",
+        "test_nfr6_13_the_pipeline_withdrawal_is_logged_with_ids_only_once_the_move_commits"
+      ]
+    },
+    {
+      "id": "NFR6.14",
+      "status": "OK",
+      "target": "app/offers/tests/test_service.py",
+      "tests": [
+        "test_nfr6_14_each_offer_action_is_audited_with_its_own_details",
+        "test_nfr6_14_a_lapsed_offer_is_audited_expired_with_no_details"
+      ]
+    },
+    {
+      "id": "AC1.1.1",
+      "status": "N/A",
+      "target": "u2-public-jobs"
+    },
+    {
+      "id": "AC1.1.3",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.1.4",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.1.5",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.1.6",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.1.7",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.1.8",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.1",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.2",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.3",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.4",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.5",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.6",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.7",
+      "status": "N/A",
+      "target": "u2-public-jobs"
+    },
+    {
+      "id": "AC1.4.8",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.9",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.10",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.11",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.12",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.13",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.14",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.15",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.4.16",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.5.1",
+      "status": "N/A",
+      "target": "u2-public-jobs"
+    },
+    {
+      "id": "AC1.5.2",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.5.3",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.5.4",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC1.5.5",
+      "status": "N/A",
+      "target": "u1-foundation"
+    },
+    {
+      "id": "AC2.3.1",
+      "status": "N/A",
+      "target": "u2-public-jobs"
+    },
+    {
+      "id": "AC2.3.2",
+      "status": "N/A",
+      "target": "u2-public-jobs"
+    },
+    {
+      "id": "AC2.3.3",
+      "status": "N/A",
+      "target": "u2-public-jobs"
+    },
+    {
+      "id": "AC2.3.4",
+      "status": "N/A",
+      "target": "u2-public-jobs"
+    },
+    {
+      "id": "AC2.3.6",
+      "status": "N/A",
+      "target": "u2-public-jobs"
+    },
+    {
+      "id": "AC2.3.7",
+      "status": "N/A",
+      "target": "u2-public-jobs"
+    },
+    {
+      "id": "AC2.3.8",
+      "status": "N/A",
+      "target": "u2-public-jobs"
+    },
+    {
+      "id": "AC2.5.1",
+      "status": "N/A",
+      "target": "u2-public-jobs"
+    },
+    {
+      "id": "AC2.5.2",
+      "status": "N/A",
+      "target": "u2-public-jobs"
+    },
+    {
+      "id": "AC2.5.4",
+      "status": "N/A",
+      "target": "u2-public-jobs"
+    },
+    {
+      "id": "AC2.5.5",
+      "status": "N/A",
+      "target": "u2-public-jobs"
+    },
+    {
+      "id": "AC2.5.6",
+      "status": "N/A",
+      "target": "u2-public-jobs"
+    },
+    {
+      "id": "AC4.1.1",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.1.2",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.1.3",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.1.4",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.1.5",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.1.6",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.1.7",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.1.8",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.1.9",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.1.10",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.1.11",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.1.12",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.1.13",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.3.6",
+      "status": "N/A",
+      "target": "u5-interviews"
+    },
+    {
+      "id": "AC4.3.1",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.3.2",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.3.3",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.3.4",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.3.5",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.4.2",
+      "status": "N/A",
+      "target": "u5-interviews"
+    },
+    {
+      "id": "AC4.4.1",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.4.3",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.4.4",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.4.5",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.4.6",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.4.7",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.6.1",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.6.2",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.6.3",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.6.4",
+      "status": "N/A",
+      "target": "u4-pipeline-screen"
+    },
+    {
+      "id": "AC4.6.5",
+      "status": "N/A",
+      "target": "u5-interviews"
+    }
+  ]
+}
