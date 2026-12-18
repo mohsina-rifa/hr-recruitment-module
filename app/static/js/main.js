@@ -6,6 +6,7 @@ import { applyForm } from "./apply-form.js";
 import { interviewsPanel } from "./interviews-panel.js";
 import { jobsPanel } from "./jobs-panel.js";
 import { myInterviews } from "./my-interviews.js";
+import { letterPage, offersPage } from "./offers-page.js";
 import { loginForm, signOut } from "./session.js";
 
 // Data the server rendered into a JSON script element (Django's json_script).
@@ -40,6 +41,10 @@ document.addEventListener("alpine:init", () => {
   window.Alpine.data("myInterviews", () =>
     myInterviews(api, readJson("my-interviews-data", {}), pageLink),
   );
+  window.Alpine.data("offersPage", () =>
+    offersPage(api, readJson("offers-data", {}), pageLink),
+  );
+  window.Alpine.data("letterPage", () => letterPage(() => window.print()));
   window.Alpine.data("applyForm", () =>
     applyForm(api, readJson("apply-state", {}), (form) => new FormData(form)),
   );

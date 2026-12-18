@@ -1,0 +1,28 @@
+{% extends "partials/staff_table.html" %}
+{# The offer list of the Offers page; each applicant's name opens that offer's printable letter. #}
+{% block head %}
+  <th scope="col">Applicant</th>
+  <th scope="col">Job</th>
+  <th scope="col">Salary</th>
+  <th scope="col">Status</th>
+  <th scope="col">Expiry date</th>
+{% endblock %}
+{% block plain_cells %}
+  <td data-label="Applicant">
+    <a href="{% url 'offer-letter' row.id %}">{{ row.applicant_name }}</a>
+  </td>
+  <td data-label="Job">{{ row.application.job.title }}</td>
+  <td data-label="Salary">{{ row.salary_text }}</td>
+  <td data-label="Status">{{ row.status_label }}</td>
+  <td data-label="Expiry date">{{ row.expiry_text }}</td>
+{% endblock %}
+{% block cells %}
+  <td data-label="Applicant">
+    <a x-bind:href="row.letter_url" x-text="row.application.name"></a>
+  </td>
+  <td data-label="Job" x-text="row.application.job.title"></td>
+  <td data-label="Salary" x-text="row.salary_text"></td>
+  <td data-label="Status" x-text="row.status_label"></td>
+  <td data-label="Expiry date" x-text="row.expiry_text"></td>
+  <td></td>
+{% endblock %}

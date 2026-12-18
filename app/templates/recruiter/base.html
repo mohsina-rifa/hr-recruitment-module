@@ -3,6 +3,7 @@
   {% url 'recruiter' as jobs_url %}
   {% url 'recruiter-applicants' as applicants_url %}
   {% url 'recruiter-interviews' as interviews_url %}
+  {% url 'recruiter-offers' as offers_url %}
   <nav class="site-nav" aria-label="Recruiter screen">
     <a href="{{ jobs_url }}"
        {% if request.path == jobs_url %}aria-current="page"{% endif %}>Jobs</a>
@@ -10,6 +11,8 @@
        {% if request.path == applicants_url %}aria-current="page"{% endif %}>Applicants</a>
     <a href="{{ interviews_url }}"
        {% if request.path == interviews_url %}aria-current="page"{% endif %}>Interviews</a>
+    <a href="{{ offers_url }}"
+       {% if request.path == offers_url %}aria-current="page"{% endif %}>Offers</a>
   </nav>
   {% include "partials/sign_out.html" %}
 {% endblock %}

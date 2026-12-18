@@ -8,7 +8,6 @@ import pytest
 
 from core.errors import Conflict, Invalid
 from jobs.rules import check_deadline_edit, check_openings, check_publish
-from offers.selectors import reserved_count
 
 TODAY = date(2026, 6, 14)
 YESTERDAY = date(2026, 6, 13)
@@ -86,8 +85,3 @@ def test_jobs_reads_hired_and_reserved_counts_from_their_owning_areas():
 
     hired.assert_called_once_with(7)
     reserved.assert_called_once_with(7, MORNING)
-
-
-def test_the_reserved_count_is_zero_until_u6_replaces_it():
-    # u4 made hired_count real; its integration test is in test_pipeline_service.py.
-    assert reserved_count(7, MORNING) == 0

@@ -2,10 +2,12 @@
 // dialog and the history panel. The server rendered the first page; this script
 // takes over from the same data and talks to the API through api.js. Names and
 // reasons reach the page through x-text only, never as HTML. Rows at Interview also offer
-// the Schedule dialog (u5-interviews, BR6.4).
+// the Schedule dialog (u5-interviews, BR6.4); rows from Offer on offer the Offers dialog
+// (offers-panel.js, u6-offers).
 import { fieldMessages } from "./api.js";
 import { dialogControls } from "./dialogs.js";
 import { dhakaDayTime, emptySlot, loadInterviewers, slotText, submitSlot } from "./interview-slot.js";
+import { canHaveOffers, offersPanel } from "./offers-panel.js";
 import { buildQuery, compose, fetchPage, listView, pageNavigation } from "./staff-list.js";
 
 export const STEP_LABELS = Object.freeze({
@@ -63,6 +65,7 @@ export function toRow(row) {
     applied_text: dhakaDay(row.created_at),
     has_moves: row.allowed_moves.length > 0,
     can_schedule: row.step === "interview",
+    can_offer: canHaveOffers(row),
     options: row.allowed_moves.map((move) => ({ ...move, label: moveLabel(move) })),
   };
 }
@@ -122,7 +125,7 @@ function emptyHistory() {
 export function applicantsPanel(api, initial, link) {
   const paging = initial.paging ?? {};
   const source = { api, link, path: "/api/v1/applications", names: FILTER_NAMES, error: LOAD_ERROR };
-  return compose(listView, pageNavigation, dialogControls, {
+  return compose(listView, pageNavigation, dialogControls, offersPanel(api), {
     filters: readFilters(link.read()),
     rows: (initial.rows ?? []).map(toRow),
     counts: initial.counts ?? {},

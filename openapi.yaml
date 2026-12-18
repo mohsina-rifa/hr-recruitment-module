@@ -273,6 +273,125 @@ paths:
                 $ref: '#/components/schemas/MoveConflict'
           description: Refused move or stale version (with current_step and allowed_moves),
             or try_again
+  /api/v1/applications/{application_id}/offers:
+    get:
+      operationId: application_offers_list
+      description: |-
+        View mixin: a write refused before the service runs (401, 403, csrf_failed) is logged
+        under the service's own event, so every outcome of a write has one line (NFR6.11).
+
+        Each area's subclass says how to log: its own logger and the ids it knows.
+      parameters:
+      - in: path
+        name: application_id
+        schema:
+          type: integer
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: Page number, from 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+        description: Offers per page, 1 to 100 (default 20)
+      tags:
+      - applications
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferPage'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
+    post:
+      operationId: application_offers_create
+      description: |-
+        View mixin: a write refused before the service runs (401, 403, csrf_failed) is logged
+        under the service's own event, so every outcome of a write has one line (NFR6.11).
+
+        Each area's subclass says how to log: its own logger and the ids it knows.
+      parameters:
+      - in: path
+        name: application_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - applications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfferCreateRequest'
+        required: true
+      security:
+      - session: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Offer'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict with the current state
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
   /api/v1/auth/login:
     post:
       operationId: auth_login
@@ -354,6 +473,34 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Not signed in
+  /api/v1/clauses:
+    get:
+      operationId: clauses_list
+      description: 'The catalogue is seeded only: it is read here and changed nowhere
+        (NFR5.32).'
+      tags:
+      - clauses
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClauseList'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
   /api/v1/health:
     get:
       operationId: health
@@ -377,9 +524,8 @@ paths:
   /api/v1/interviews:
     get:
       operationId: interviews_list
-      description: |-
-        View mixin: a write refused before the service runs (401, 403, csrf_failed) is logged
-        under the service's own event, so every outcome of a write has one line (NFR6.11).
+      description: A refused interview write is logged under the interview service's
+        event (NFR6.11).
       parameters:
       - in: query
         name: interviewer
@@ -436,9 +582,8 @@ paths:
           description: Invalid input; `fields` names each field
     post:
       operationId: interviews_schedule
-      description: |-
-        View mixin: a write refused before the service runs (401, 403, csrf_failed) is logged
-        under the service's own event, so every outcome of a write has one line (NFR6.11).
+      description: A refused interview write is logged under the interview service's
+        event (NFR6.11).
       tags:
       - interviews
       requestBody:
@@ -489,9 +634,8 @@ paths:
   /api/v1/interviews/{interview_id}:
     patch:
       operationId: interviews_reschedule
-      description: |-
-        View mixin: a write refused before the service runs (401, 403, csrf_failed) is logged
-        under the service's own event, so every outcome of a write has one line (NFR6.11).
+      description: A refused interview write is logged under the interview service's
+        event (NFR6.11).
       parameters:
       - in: path
         name: interview_id
@@ -547,9 +691,8 @@ paths:
   /api/v1/interviews/{interview_id}/cancel:
     post:
       operationId: interviews_cancel
-      description: |-
-        View mixin: a write refused before the service runs (401, 403, csrf_failed) is logged
-        under the service's own event, so every outcome of a write has one line (NFR6.11).
+      description: A refused interview write is logged under the interview service's
+        event (NFR6.11).
       parameters:
       - in: path
         name: interview_id
@@ -1016,9 +1159,8 @@ paths:
   /api/v1/my/interviews/{interview_id}/complete:
     post:
       operationId: my_interviews_complete
-      description: |-
-        View mixin: a write refused before the service runs (401, 403, csrf_failed) is logged
-        under the service's own event, so every outcome of a write has one line (NFR6.11).
+      description: A refused interview write is logged under the interview service's
+        event (NFR6.11).
       parameters:
       - in: path
         name: interview_id
@@ -1041,6 +1183,345 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Interview'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict with the current state
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
+  /api/v1/offers:
+    get:
+      operationId: offers_list
+      parameters:
+      - in: query
+        name: job
+        schema:
+          type: integer
+        description: Only this job's offers
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: Page number, from 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+        description: Offers per page, 1 to 100 (default 20)
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - accepted
+          - declined
+          - draft
+          - expired
+          - sent
+          - withdrawn
+        description: Only offers shown in this status
+      tags:
+      - offers
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferPage'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
+  /api/v1/offers/{offer_id}:
+    get:
+      operationId: offers_read
+      description: |-
+        View mixin: a write refused before the service runs (401, 403, csrf_failed) is logged
+        under the service's own event, so every outcome of a write has one line (NFR6.11).
+
+        Each area's subclass says how to log: its own logger and the ids it knows.
+      parameters:
+      - in: path
+        name: offer_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - offers
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Offer'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+    patch:
+      operationId: offers_update
+      description: |-
+        View mixin: a write refused before the service runs (401, 403, csrf_failed) is logged
+        under the service's own event, so every outcome of a write has one line (NFR6.11).
+
+        Each area's subclass says how to log: its own logger and the ids it knows.
+      parameters:
+      - in: path
+        name: offer_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - offers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedOfferChangeRequest'
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Offer'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict with the current state
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
+  /api/v1/offers/{offer_id}/response:
+    post:
+      operationId: offers_respond
+      description: |-
+        View mixin: a write refused before the service runs (401, 403, csrf_failed) is logged
+        under the service's own event, so every outcome of a write has one line (NFR6.11).
+
+        Each area's subclass says how to log: its own logger and the ids it knows.
+      parameters:
+      - in: path
+        name: offer_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - offers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfferResponseRequest'
+        required: true
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Offer'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict with the current state
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
+  /api/v1/offers/{offer_id}/send:
+    post:
+      operationId: offers_send
+      description: |-
+        View mixin: a write refused before the service runs (401, 403, csrf_failed) is logged
+        under the service's own event, so every outcome of a write has one line (NFR6.11).
+
+        Each area's subclass says how to log: its own logger and the ids it knows.
+      parameters:
+      - in: path
+        name: offer_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - offers
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Offer'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not signed in
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Wrong role or missing CSRF token
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict with the current state
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Invalid input; `fields` names each field
+  /api/v1/offers/{offer_id}/withdraw:
+    post:
+      operationId: offers_withdraw
+      description: |-
+        View mixin: a write refused before the service runs (401, 403, csrf_failed) is logged
+        under the service's own event, so every outcome of a write has one line (NFR6.11).
+
+        Each area's subclass says how to log: its own logger and the ids it knows.
+      parameters:
+      - in: path
+        name: offer_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - offers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfferWithdrawRequest'
+        required: true
+      security:
+      - session: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Offer'
           description: ''
         '401':
           content:
@@ -1398,6 +1879,40 @@ components:
         reason:
           type: string
           nullable: true
+    Clause:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        group:
+          allOf:
+          - $ref: '#/components/schemas/GroupEnum'
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        body:
+          type: string
+          readOnly: true
+        position:
+          type: integer
+          readOnly: true
+      required:
+      - body
+      - group
+      - id
+      - position
+      - title
+    ClauseList:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Clause'
+      required:
+      - results
     ClosedReasonEnum:
       enum:
       - deadline_passed
@@ -1447,6 +1962,24 @@ components:
       - message
       - request_id
       - status
+    FieldEnum:
+      enum:
+      - salary
+      - employment_type
+      type: string
+      description: |-
+        * `salary` - salary
+        * `employment_type` - employment_type
+    GroupEnum:
+      enum:
+      - common
+      - permanent
+      - contract
+      type: string
+      description: |-
+        * `common` - Common
+        * `permanent` - Permanent
+        * `contract` - Contract
     Health:
       type: object
       properties:
@@ -1860,6 +2393,179 @@ components:
     NullEnum:
       enum:
       - null
+    Offer:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        application:
+          allOf:
+          - $ref: '#/components/schemas/OfferApplicant'
+          readOnly: true
+        salary:
+          type: integer
+          readOnly: true
+        employment_type:
+          allOf:
+          - $ref: '#/components/schemas/EmploymentTypeEnum'
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/OfferStatusEnum'
+          readOnly: true
+        expires_on:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        sent_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        responded_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        withdrawn_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        snapshot_differs:
+          type: boolean
+          readOnly: true
+        warnings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Warning'
+          readOnly: true
+        clauses:
+          type: array
+          items:
+            $ref: '#/components/schemas/OfferClause'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - application
+      - clauses
+      - created_at
+      - employment_type
+      - expires_on
+      - id
+      - responded_at
+      - salary
+      - sent_at
+      - snapshot_differs
+      - status
+      - warnings
+      - withdrawn_at
+    OfferApplicant:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        step:
+          type: string
+        job:
+          $ref: '#/components/schemas/JobRef'
+      required:
+      - id
+      - job
+      - name
+      - step
+    OfferClause:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        body:
+          type: string
+          readOnly: true
+        position:
+          type: integer
+          readOnly: true
+      required:
+      - body
+      - id
+      - position
+      - title
+    OfferCreateRequest:
+      type: object
+      properties:
+        salary:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        expires_on:
+          type: string
+          format: date
+          nullable: true
+      required:
+      - salary
+    OfferPage:
+      type: object
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+          maximum: 100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Offer'
+      required:
+      - count
+      - page
+      - page_size
+      - results
+    OfferResponseRequest:
+      type: object
+      properties:
+        response:
+          $ref: '#/components/schemas/ResponseEnum'
+      required:
+      - response
+    OfferStatusEnum:
+      enum:
+      - draft
+      - sent
+      - accepted
+      - declined
+      - expired
+      - withdrawn
+      type: string
+      description: |-
+        * `draft` - Draft
+        * `sent` - Sent
+        * `accepted` - Accepted
+        * `declined` - Declined
+        * `expired` - Expired
+        * `withdrawn` - Withdrawn
+    OfferWithdrawRequest:
+      type: object
+      description: A direct withdrawal needs a reason of 1 to 500 characters, NFC
+        and trimmed (BR8.2).
+      properties:
+        reason:
+          type: string
+          nullable: true
+      required:
+      - reason
     PatchedJobRequest:
       type: object
       properties:
@@ -1899,6 +2605,14 @@ components:
           type: string
           format: date
           description: Dhaka calendar date; open until 18:00 UTC that day
+    PatchedOfferChangeRequest:
+      type: object
+      description: Only a Draft's expiry date changes, and only it may be sent (BR3.1).
+      properties:
+        expires_on:
+          type: string
+          format: date
+          nullable: true
     PatchedRescheduleRequest:
       type: object
       description: Only what changes is sent; the service merges it over the stored
@@ -2013,6 +2727,14 @@ components:
           nullable: true
       required:
       - deadline
+    ResponseEnum:
+      enum:
+      - accepted
+      - declined
+      type: string
+      description: |-
+        * `accepted` - accepted
+        * `declined` - declined
     RoleEnum:
       enum:
       - recruiter
@@ -2122,6 +2844,19 @@ components:
       - full_name
       - id
       - role
+    Warning:
+      type: object
+      properties:
+        field:
+          $ref: '#/components/schemas/FieldEnum'
+        applied:
+          type: string
+        now:
+          type: string
+      required:
+      - applied
+      - field
+      - now
   securitySchemes:
     session:
       type: apiKey

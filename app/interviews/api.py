@@ -3,13 +3,19 @@ reschedule and cancel; the interviewer list; and the interviewer's own list, det
 complete. No endpoint deletes an interview (405, NFR12.16)."""
 
 from drf_spectacular.utils import OpenApiParameter, extend_schema
-from rest_framework.exceptions import NotAuthenticated, PermissionDenied, ValidationError
+from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core import time as clock
-from core.auth import INTERVIEWER, CsrfChecked, IsInterviewer, IsRecruiter, RoleBeforeCsrf
-from core.errors import CsrfFailed
+from core.auth import (
+    INTERVIEWER,
+    CsrfChecked,
+    IsInterviewer,
+    IsRecruiter,
+    RoleBeforeCsrf,
+)
+from core.auth import RefusalLogged as BaseRefusalLogged
 from core.pagination import paginate_or_first
 from core.schema import error_responses
 from interviews import selectors
@@ -55,27 +61,12 @@ def interview_page(rows, params) -> dict:
     return {**page, "results": InterviewSerializer(page["results"], many=True).data}
 
 
-def _refusal(exc: Exception) -> str:
-    if isinstance(exc, CsrfFailed):
-        return "csrf_failed"
-    return "not_authenticated" if isinstance(exc, NotAuthenticated) else "forbidden"
+class RefusalLogged(BaseRefusalLogged):
+    """A refused interview write is logged under the interview service's event (NFR6.11)."""
 
-
-class RefusalLogged:
-    """View mixin: a write refused before the service runs (401, 403, csrf_failed) is logged
-    under the service's own event, so every outcome of a write has one line (NFR6.11)."""
-
-    log_events: dict[str, str] = {}
-
-    def check_permissions(self, request):
-        try:
-            super().check_permissions(request)
-        except (NotAuthenticated, PermissionDenied) as exc:
-            event = self.log_events.get(request.method)
-            if event is not None:
-                ids = {"interview_id": self.kwargs.get("interview_id"), "actor_id": request.user.id}
-                log_event(event, _refusal(exc), ids)
-            raise
+    def log_refusal(self, event: str, result: str, request) -> None:
+        ids = {"interview_id": self.kwargs.get("interview_id"), "actor_id": request.user.id}
+        log_event(event, result, ids)
 
 
 class InterviewListCreateView(RefusalLogged, RoleBeforeCsrf, APIView):

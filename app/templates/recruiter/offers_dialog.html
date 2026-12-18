@@ -1,0 +1,166 @@
+{# The Offers dialog of the Applicants page (offers-panel.js): one applicant's offers, with the create, send, response and withdraw steps. Only one step's form exists at a time. Every value is shown with x-text only. #}
+<dialog class="dialog"
+        x-ref="offersDialog"
+        aria-labelledby="offers-heading"
+        x-on:cancel="keepOffersWhileSending"
+        x-on:close="offersClosed">
+  <h2 id="offers-heading" x-text="offersTitle">Offers</h2>
+  <div role="status" aria-live="polite">
+    <p x-show="offers.loading">Loading offers…</p>
+    <p class="notice success" x-show="offers.notice" x-text="offers.notice"></p>
+    <p x-show="offersEmpty">No offers yet.</p>
+  </div>
+  <p class="notice error"
+     role="alert"
+     data-testid="offers-error"
+     x-show="offers.error"
+     x-text="offers.error"></p>
+  <ul class="offer-list">
+    <template x-for="item in offers.items" x-bind:key="item.id">
+      <li class="offer-item" data-testid="offer-item">
+        <p>
+          <strong x-text="item.status_label"></strong>
+          <span x-text="item.summary_text"></span>
+        </p>
+        <p class="field-help" x-text="item.expiry_text"></p>
+        <template x-for="text in item.warning_texts" x-bind:key="text">
+          <p class="offer-warning" x-text="text"></p>
+        </template>
+        <div class="row-actions">
+          <a class="button" x-bind:href="item.letter_url">Letter</a>
+          <template x-if="item.can_send">
+            <button type="button"
+                    class="button primary"
+                    x-bind:data-id="item.id"
+                    x-on:click="startSend">Send</button>
+          </template>
+          <template x-if="item.can_respond">
+            <button type="button"
+                    class="button primary"
+                    x-bind:data-id="item.id"
+                    x-on:click="startRespond">Record response</button>
+          </template>
+          <template x-if="item.can_withdraw">
+            <button type="button"
+                    class="button"
+                    x-bind:data-id="item.id"
+                    x-on:click="startWithdraw">Withdraw</button>
+          </template>
+        </div>
+      </li>
+    </template>
+  </ul>
+  <p class="field-error"
+     role="alert"
+     data-testid="offer-message"
+     x-text="offers.message"></p>
+  <template x-if="offerStep.create">
+    <form novalidate x-on:submit.prevent="sendCreate">
+      <h3>New offer</h3>
+      <div class="field">
+        <label for="offer-salary">Salary (BDT)</label>
+        <input id="offer-salary"
+               name="salary"
+               type="number"
+               inputmode="numeric"
+               min="0"
+               step="1"
+               required
+               data-autofocus
+               x-model="offers.salary"
+               aria-describedby="offer-salary-help offer-salary-error">
+        <p class="field-help" id="offer-salary-help">A whole number inside the job's current salary range.</p>
+        <p class="field-error"
+           id="offer-salary-error"
+           x-text="offers.fieldErrors.salary"></p>
+      </div>
+      {% include "recruiter/offer_step_actions.html" with submit_text="Create draft offer" %}
+    </form>
+  </template>
+  <template x-if="offerStep.send">
+    <form novalidate x-on:submit.prevent="sendOffer">
+      <h3>Send the offer</h3>
+      <div class="notice error"
+           data-testid="send-warnings"
+           x-show="sendWarnings.length">
+        <template x-for="text in sendWarnings" x-bind:key="text">
+          <p x-text="text"></p>
+        </template>
+      </div>
+      <div class="field">
+        <label for="offer-expires-on">Expiry date (Dhaka)</label>
+        <input id="offer-expires-on"
+               name="expires_on"
+               type="date"
+               required
+               data-autofocus
+               x-model="offers.expiresOn"
+               aria-describedby="offer-expires-on-help offer-expires-on-error">
+        <p class="field-help" id="offer-expires-on-help">
+          The candidate can accept until the end of this day, Dhaka time.
+        </p>
+        <p class="field-error"
+           id="offer-expires-on-error"
+           x-text="offers.fieldErrors.expires_on"></p>
+      </div>
+      {% include "recruiter/offer_step_actions.html" with submit_text="Send offer" %}
+    </form>
+  </template>
+  <template x-if="offerStep.respond">
+    <form novalidate x-on:submit.prevent="sendResponse">
+      <fieldset class="choices" aria-describedby="offer-response-error">
+        <legend>The candidate's response</legend>
+        <label class="choice">
+          <input type="radio"
+                 name="response"
+                 value="accepted"
+                 data-autofocus
+                 x-model="offers.response">
+          Accepted
+        </label>
+        <label class="choice">
+          <input type="radio"
+                 name="response"
+                 value="declined"
+                 x-model="offers.response">
+          Declined
+        </label>
+      </fieldset>
+      <p class="field-error"
+         id="offer-response-error"
+         x-text="offers.fieldErrors.response"></p>
+      {% include "recruiter/offer_step_actions.html" with submit_text="Save response" %}
+    </form>
+  </template>
+  <template x-if="offerStep.withdraw">
+    <form novalidate x-on:submit.prevent="sendWithdraw">
+      <div class="field">
+        <label for="offer-reason">Reason for withdrawing</label>
+        <textarea id="offer-reason"
+                  name="reason"
+                  rows="3"
+                  maxlength="500"
+                  required
+                  data-autofocus
+                  x-model="offers.reason"
+                  aria-describedby="offer-reason-error"></textarea>
+        <p class="field-error"
+           id="offer-reason-error"
+           x-text="offers.fieldErrors.reason"></p>
+      </div>
+      {% include "recruiter/offer_step_actions.html" with submit_text="Withdraw offer" %}
+    </form>
+  </template>
+  <div class="form-actions">
+    <button type="button"
+            class="button"
+            x-ref="createOfferButton"
+            x-show="canCreateOffer"
+            x-on:click="startCreate">Create offer</button>
+    <button type="button"
+            class="button"
+            x-ref="closeOffersButton"
+            x-bind:disabled="offers.sending"
+            x-on:click="closeOffers">Close</button>
+  </div>
+</dialog>

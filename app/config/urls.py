@@ -32,6 +32,16 @@ from jobs.api import (
     PublicJobListView,
 )
 from jobs.views import job_detail_page, job_list_page, recruiter_jobs_page
+from offers.api import (
+    ApplicationOfferListView,
+    ClauseListView,
+    OfferDetailView,
+    OfferListView,
+    OfferResponseView,
+    OfferSendView,
+    OfferWithdrawView,
+)
+from offers.views import offer_letter_page, recruiter_offers_page
 
 api_patterns = [
     path("api/v1/health", HealthView.as_view(), name="health"),
@@ -96,6 +106,25 @@ api_patterns = [
         name="my-interview-complete",
     ),
     path("api/v1/users", InterviewerListView.as_view(), name="users"),
+    path(
+        "api/v1/applications/<int:application_id>/offers",
+        ApplicationOfferListView.as_view(),
+        name="application-offers",
+    ),
+    path("api/v1/offers", OfferListView.as_view(), name="offers"),
+    path("api/v1/offers/<int:offer_id>", OfferDetailView.as_view(), name="offer-detail"),
+    path("api/v1/offers/<int:offer_id>/send", OfferSendView.as_view(), name="offer-send"),
+    path(
+        "api/v1/offers/<int:offer_id>/response",
+        OfferResponseView.as_view(),
+        name="offer-response",
+    ),
+    path(
+        "api/v1/offers/<int:offer_id>/withdraw",
+        OfferWithdrawView.as_view(),
+        name="offer-withdraw",
+    ),
+    path("api/v1/clauses", ClauseListView.as_view(), name="clauses"),
 ]
 
 page_patterns = [
@@ -107,6 +136,8 @@ page_patterns = [
     path("recruiter/applicants", recruiter_applicants_page, name="recruiter-applicants"),
     path("recruiter/interviews", recruiter_interviews_page, name="recruiter-interviews"),
     path("my/interviews", my_interviews_page, name="my-interviews"),
+    path("recruiter/offers", recruiter_offers_page, name="recruiter-offers"),
+    path("offers/<int:offer_id>/letter", offer_letter_page, name="offer-letter"),
 ]
 
 urlpatterns = api_patterns + page_patterns

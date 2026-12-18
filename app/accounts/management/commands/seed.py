@@ -8,7 +8,7 @@ from django.db import transaction
 
 class Command(BaseCommand):
     help = (
-        "Load the invented sample users, jobs, applications and interviews "
+        "Load the invented sample users, jobs, applications, interviews and offers "
         "(only when SEED_ON_START=true)."
     )
 
@@ -26,6 +26,7 @@ class Command(BaseCommand):
         from core import time as clock
         from interviews.seed import seed_interviews
         from jobs.seed import seed_jobs
+        from offers.seed import seed_offers
 
         now = clock.now_utc()
         with transaction.atomic():
@@ -38,7 +39,14 @@ class Command(BaseCommand):
             moves = seed_pipeline(recruiter, now)
             # After the moves, so an applicant is at the Interview step.
             interviews = seed_interviews(recruiter, now)
+            # After the interviews, so that applicant has a Completed one and may reach Offer.
+            offer_moves, offers = seed_offers(recruiter, now)
         self.stdout.write(
             f"Seed done: {users} users, {jobs} jobs, {applications} applications, "
-            f"{moves} pipeline moves and {interviews} interviews added."
+            f"{moves + offer_moves} pipeline moves, {interviews} interviews and "
+            f"{_count(offers, 'offer')} added."
         )
+
+
+def _count(number: int, noun: str) -> str:
+    return f"{number} {noun}{'' if number == 1 else 's'}"

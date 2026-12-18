@@ -509,3 +509,35 @@ describe("the Schedule dialog (AC5.1.1, AC5.1.2, AC5.2.2)", () => {
     expect(panel.scheduleRow).toBe(null);
   });
 });
+
+describe("the Offers dialog (u6-offers, US6.1, AC6.1.7)", () => {
+  it("is offered for a row from Offer on, never before", () => {
+    for (const step of ["offer", "hired", "rejected", "withdrawn"]) {
+      expect(toRow({ ...ROW, step }).can_offer).toBe(true);
+    }
+    for (const step of ["applied", "screening", "interview"]) {
+      expect(toRow({ ...ROW, step }).can_offer).toBe(false);
+    }
+  });
+
+  it("loads the applicant's offers from the Applicants page", async () => {
+    const atOffer = { ...ROW, step: "offer" };
+    const api = { get: vi.fn().mockResolvedValue(ok({ count: 0, page: 1, page_size: 100, results: [] })) };
+    const initial = { rows: [atOffer], counts: COUNTS, total: 1, paging: { count: 1, page: 1, page_size: 20 } };
+    const panel = applicantsPanel(api, initial, { read: () => "", write: vi.fn() });
+
+    await panel.openOffers(clickOn(ROW.id));
+
+    expect(api.get).toHaveBeenCalledWith("/api/v1/applications/7/offers?page_size=100");
+    expect(panel.offersTitle).toBe("Offers for নুসরাত জাহান");
+    expect(panel.canCreateOffer).toBe(true);
+  });
+
+  it("does not open for a row before Offer", async () => {
+    const { panel, api } = makePanel();
+
+    await panel.openOffers(clickOn(ROW.id));
+
+    expect(api.get).not.toHaveBeenCalled();
+  });
+});

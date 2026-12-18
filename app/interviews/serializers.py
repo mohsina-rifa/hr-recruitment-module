@@ -12,8 +12,7 @@ from rest_framework import serializers
 
 from applications.serializers import MAX_ID, ActorSerializer, JobRefSerializer
 from core.auth import INTERVIEWER
-from core.pagination import page_errors
-from core.serializers import ApiModelSerializer
+from core.serializers import ApiModelSerializer, parse_filters
 from interviews import rules
 from interviews.models import NOTE_MAX, REASON_MAX, Interview
 
@@ -116,17 +115,8 @@ class InterviewQuerySerializer(serializers.Serializer):
 
 
 def parse_interview_query(params) -> dict:
-    """The recruiter list's filters and paging, checked together so one 422 names each bad
-    field (BR6.1). An empty form field means "not given"."""
-    given = {}
-    for name in ("status", "interviewer"):
-        if str(params.get(name) or "").strip():
-            given[name] = params.get(name)
-    query = InterviewQuerySerializer(data=given)
-    problems = {**({} if query.is_valid() else query.errors), **page_errors(params)}
-    if problems:
-        raise serializers.ValidationError(problems)
-    return dict(query.validated_data)
+    """The recruiter list's filters and paging (BR6.1)."""
+    return parse_filters(InterviewQuerySerializer, ("status", "interviewer"), params)
 
 
 class UsersQuerySerializer(serializers.Serializer):

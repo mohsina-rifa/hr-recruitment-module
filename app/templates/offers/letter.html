@@ -1,0 +1,49 @@
+{% extends "recruiter/base.html" %}
+{% block title %}Offer letter{% endblock %}
+{% block panel %}
+  {# The whole letter is in the page as it arrives, built from the offer's own frozen clauses; the print rules in app.css hide the site header and everything marked no-print. Every value is autoescaped. #}
+  <nav class="letter-actions no-print" aria-label="Letter actions">
+    <a class="button"
+       href="{% url 'recruiter-offers' %}?job={{ offer.application.job.id }}">Back to offers</a>
+    <span x-data="letterPage">
+      <button type="button" class="button primary" x-on:click="print">Print letter</button>
+    </span>
+  </nav>
+  <article class="panel letter" data-testid="offer-letter">
+    <h1>Offer letter</h1>
+    <p class="letter-status no-print">Status: {{ offer.status_label }}</p>
+    <p>
+      Dear <strong>{{ offer.applicant_name }}</strong>,
+    </p>
+    <p>We are pleased to offer you the position of {{ job_title }} on the terms below.</p>
+    <dl class="job-facts letter-terms">
+      <div>
+        <dt>Salary</dt>
+        <dd>
+          {{ offer.salary_text }}
+        </dd>
+      </div>
+      <div>
+        <dt>Employment type</dt>
+        <dd>
+          {{ type_label }}
+        </dd>
+      </div>
+      <div>
+        <dt>Accept by</dt>
+        <dd>
+          {{ offer.expiry_text }}
+        </dd>
+      </div>
+    </dl>
+    <h2>Terms</h2>
+    <ol class="letter-clauses">
+      {% for clause in clauses %}
+        <li>
+          <h3>{{ clause.title }}</h3>
+          <p>{{ clause.body }}</p>
+        </li>
+      {% endfor %}
+    </ol>
+  </article>
+{% endblock %}

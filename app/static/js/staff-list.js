@@ -25,6 +25,22 @@ export function buildQuery(filters, names) {
   return query ? `?${query}` : "";
 }
 
+export function readQuery(search, names) {
+  const params = new URLSearchParams(search);
+  return Object.fromEntries(names.map((name) => [name, params.get(name) ?? ""]));
+}
+
+export function toPaging(data) {
+  return { count: data.count ?? 0, page: data.page ?? 1, page_size: data.page_size ?? 20 };
+}
+
+// The link to the page `offset` away from the current one, or "" when there is none.
+export function pageLink(filters, paging, names, offset) {
+  const page = paging.page + offset;
+  const last = Math.max(1, Math.ceil(paging.count / paging.page_size));
+  return page >= 1 && page <= last ? buildQuery({ ...filters, page }, names) : "";
+}
+
 // Needs `rows`, `loading` and `loadError` on the panel.
 export const listView = {
   // The server's own rows and links are for browsers without the script.

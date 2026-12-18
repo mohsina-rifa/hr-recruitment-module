@@ -8,6 +8,9 @@ from core.time import DHAKA
 
 _OMITTED = object()
 SECOND_INTERVIEWER_EMAIL = "rakib.test@acme.example"
+# Thursday 18 June 2026, 12:00 in Dhaka, when the seed tests run the seed: the next working
+# day is Sunday 21 June and the previous one is Wednesday 17 June.
+THURSDAY_NOON = datetime(2026, 6, 18, 6, 0, tzinfo=UTC)
 
 
 def dhaka(year, month, day, hour=0, minute=0) -> datetime:

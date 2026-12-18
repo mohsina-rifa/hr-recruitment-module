@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expect, type Browser, type Page, type TestInfo } from "@playwright/test";
+import { expect, type Browser, type BrowserContext, type Page, type TestInfo } from "@playwright/test";
 
 // Invented seed sign-in (see README); the password comes from .env.
 export const SEED_RECRUITER = "tanvir@acme.example";
@@ -12,16 +12,38 @@ const REAL_PDF = readFileSync(
 );
 export const CV_NAME = "invented-applicant-cv.pdf";
 
+// One API call as the signed-in page's user, with its CSRF token; the answer must be a success.
+export async function send(page: Page, method: string, url: string, data?: object) {
+  const token = (await page.context().cookies()).find((cookie) => cookie.name === "csrftoken");
+  const response = await page.request.fetch(url, {
+    method,
+    headers: { "X-CSRFToken": token?.value ?? "" },
+    data,
+  });
+  expect(response.ok(), await response.text()).toBeTruthy();
+  return response.json();
+}
+
+async function seedJobId(visitor: BrowserContext): Promise<number> {
+  const jobs = await visitor.request.get(`/api/v1/public/jobs?q=${encodeURIComponent(OPEN_SEED_JOB)}`);
+  return (await jobs.json()).results[0].id;
+}
+
 // Desktop and phone share one database, so each test applies as a new invented person
-// through the public apply API, then works with that one applicant.
-export async function newApplicant(browser: Browser, testInfo: TestInfo, label: string) {
+// through the public apply API, then works with that one applicant. Without a job id the
+// person applies to an open seed job.
+export async function newApplicant(
+  browser: Browser,
+  testInfo: TestInfo,
+  label: string,
+  toJob?: number,
+) {
   const name = `${label} ${testInfo.project.name} ${Date.now()}`;
   const visitor = await browser.newContext();
   const page = await visitor.newPage();
   await page.goto("/login");
   const token = (await visitor.cookies()).find((cookie) => cookie.name === "csrftoken")?.value;
-  const jobs = await visitor.request.get(`/api/v1/public/jobs?q=${encodeURIComponent(OPEN_SEED_JOB)}`);
-  const jobId = (await jobs.json()).results[0].id;
+  const jobId = toJob ?? (await seedJobId(visitor));
   const response = await visitor.request.post(`/api/v1/public/jobs/${jobId}/applications`, {
     headers: { "X-CSRFToken": token ?? "" },
     multipart: {
@@ -79,6 +101,33 @@ export async function createDraftJob(page: Page, title: string, openings: string
   await page.getByRole("button", { name: "Create job" }).click();
   await fillJobForm(page, title, openings);
   await page.getByRole("button", { name: "Save job" }).click();
+}
+
+// Holds one list's requests until `release()` (so the loading state can be seen), then answers
+// its GETs with a server error once `fail()` is called (so the error state can be seen).
+export async function holdThenFail(page: Page, path: string) {
+  let release: () => void = () => {};
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let failing = false;
+  await page.route(
+    (url) => url.pathname === path,
+    async (route) => {
+      if (failing && route.request().method() === "GET") {
+        await route.fulfill({ status: 500, contentType: "application/json", body: "{}" });
+        return;
+      }
+      await held;
+      await route.continue();
+    },
+  );
+  return {
+    release: () => release(),
+    fail: () => {
+      failing = true;
+    },
+  };
 }
 
 // The id the recruiter panel shows for a job, read from its Edit button.

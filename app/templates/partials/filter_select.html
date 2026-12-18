@@ -1,0 +1,11 @@
+{# One filter of a staff list's GET form, kept in the link: a labelled select whose first option means "not given". Params: name, label, all_label, choices ((value, text) pairs) and selected (the value from the link). #}
+<div class="field">
+  <label for="filter-{{ name }}">{{ label }}</label>
+  <select id="filter-{{ name }}" name="{{ name }}" x-model="filters.{{ name }}">
+    <option value="">{{ all_label }}</option>
+    {% for value, text in choices %}
+      <option value="{{ value }}"
+              {% if selected == value|stringformat:"s" %}selected{% endif %}>{{ text }}</option>
+    {% endfor %}
+  </select>
+</div>

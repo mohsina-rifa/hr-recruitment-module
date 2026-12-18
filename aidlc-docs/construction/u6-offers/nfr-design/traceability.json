@@ -1,0 +1,122 @@
+{
+  "stage": "nfr-design",
+  "unit": "u6-offers",
+  "upstream_ids": [
+    "NFR9.8",
+    "NFR9.9",
+    "NFR5.29",
+    "NFR5.30",
+    "NFR5.31",
+    "NFR5.32",
+    "NFR1.13",
+    "NFR1.14",
+    "NFR7.15",
+    "NFR7.16",
+    "NFR7.17",
+    "NFR7.18",
+    "NFR8.8",
+    "NFR12.18",
+    "NFR12.19",
+    "NFR12.20",
+    "NFR12.21",
+    "NFR12.22",
+    "NFR2.6"
+  ],
+  "coverage": [
+    {
+      "id": "NFR9.8",
+      "status": "OK",
+      "target": "performance-design: NFR9.8 row; logical-components"
+    },
+    {
+      "id": "NFR9.9",
+      "status": "OK",
+      "target": "performance-design: NFR9.9 row; logical-components"
+    },
+    {
+      "id": "NFR5.29",
+      "status": "OK",
+      "target": "security-design: NFR5.29 row; logical-components"
+    },
+    {
+      "id": "NFR5.30",
+      "status": "OK",
+      "target": "security-design: NFR5.30 row; logical-components"
+    },
+    {
+      "id": "NFR5.31",
+      "status": "OK",
+      "target": "security-design: NFR5.31 row; logical-components"
+    },
+    {
+      "id": "NFR5.32",
+      "status": "OK",
+      "target": "security-design: NFR5.32 row; logical-components"
+    },
+    {
+      "id": "NFR1.13",
+      "status": "OK",
+      "target": "security-design: NFR1.13 row; logical-components"
+    },
+    {
+      "id": "NFR1.14",
+      "status": "OK",
+      "target": "security-design: NFR1.14 row; logical-components"
+    },
+    {
+      "id": "NFR7.15",
+      "status": "OK",
+      "target": "scalability-design: NFR7.15 row; logical-components"
+    },
+    {
+      "id": "NFR7.16",
+      "status": "OK",
+      "target": "scalability-design: NFR7.16 row; logical-components"
+    },
+    {
+      "id": "NFR7.17",
+      "status": "OK",
+      "target": "scalability-design: NFR7.17 row; logical-components"
+    },
+    {
+      "id": "NFR7.18",
+      "status": "OK",
+      "target": "scalability-design: NFR7.18 row; logical-components"
+    },
+    {
+      "id": "NFR8.8",
+      "status": "OK",
+      "target": "scalability-design: NFR8.8 row; logical-components"
+    },
+    {
+      "id": "NFR12.18",
+      "status": "OK",
+      "target": "reliability-design: NFR12.18 row; logical-components"
+    },
+    {
+      "id": "NFR12.19",
+      "status": "OK",
+      "target": "reliability-design: NFR12.19 row; logical-components"
+    },
+    {
+      "id": "NFR12.20",
+      "status": "OK",
+      "target": "reliability-design: NFR12.20 row; logical-components"
+    },
+    {
+      "id": "NFR12.21",
+      "status": "OK",
+      "target": "reliability-design: NFR12.21 row; logical-components"
+    },
+    {
+      "id": "NFR12.22",
+      "status": "OK",
+      "target": "reliability-design: NFR12.22 row; logical-components"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "reliability-design: NFR2.6 row; logical-components"
+    }
+  ]
+}

@@ -383,6 +383,77 @@ textarea {
   margin-bottom: 0.5rem;
 }
 
+.offer-list {
+  list-style: none;
+  margin: 0 0 var(--gap);
+  padding: 0;
+}
+
+.offer-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.offer-item p {
+  margin: 0.25rem 0;
+}
+
+.offer-warning {
+  border-left: 4px solid var(--error);
+  padding-left: 0.5rem;
+}
+
+.letter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: var(--gap);
+}
+
+.letter {
+  overflow-wrap: anywhere;
+}
+
+.letter-clauses {
+  padding-left: 1.25rem;
+}
+
+.letter-clauses h3 {
+  margin: var(--gap) 0 0.25rem;
+  font-size: 1rem;
+}
+
+/* Paper: only the letter, black on white, with its Bangla font and no site chrome (BR9.3). */
+@media print {
+  .site-header,
+  .skip-link,
+  .no-print {
+    display: none;
+  }
+
+  body,
+  .page,
+  .panel {
+    background: #fff;
+    color: #000;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .letter {
+    font-family: var(--font);
+    font-size: 11pt;
+  }
+
+  .letter-clauses li {
+    break-inside: avoid;
+  }
+}
+
 /* Phones: each table row becomes a stacked card with its column name beside each value. */
 @media (max-width: 640px) {
   .jobs-table thead {

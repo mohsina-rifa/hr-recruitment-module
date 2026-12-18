@@ -73,6 +73,34 @@ class RoleBeforeCsrf:
     permission_classes = [IsRecruiter, CsrfChecked]
 
 
+def refusal_result(exc: Exception) -> str:
+    if isinstance(exc, CsrfFailed):
+        return "csrf_failed"
+    return "not_authenticated" if isinstance(exc, exceptions.NotAuthenticated) else "forbidden"
+
+
+class RefusalLogged:
+    """View mixin: a write refused before the service runs (401, 403, csrf_failed) is logged
+    under the service's own event, so every outcome of a write has one line (NFR6.11).
+
+    Each area's subclass says how to log: its own logger and the ids it knows.
+    """
+
+    log_events: dict[str, str] = {}
+
+    def log_refusal(self, event: str, result: str, request) -> None:
+        raise NotImplementedError
+
+    def check_permissions(self, request):
+        try:
+            super().check_permissions(request)
+        except (exceptions.NotAuthenticated, exceptions.PermissionDenied) as exc:
+            event = self.log_events.get(request.method)
+            if event is not None:
+                self.log_refusal(event, refusal_result(exc), request)
+            raise
+
+
 def staff_page_required(role: str):
     """Page guard: signed-out visitors go to /login, the other role gets 403."""
 

@@ -1,11 +1,14 @@
 """Fixtures for the interview tests: staff clients that must send a CSRF token, a second
 interviewer, an applicant at Interview made with U4's helper, and a settable clock."""
 
+from unittest import mock
+
 import pytest
+from django.core.management import call_command
 
 from applications.tests.support import make_application, staff_csrf_client
 from core.tests.support import FROZEN_NOW
-from interviews.tests.support import SECOND_INTERVIEWER_EMAIL
+from interviews.tests.support import SECOND_INTERVIEWER_EMAIL, THURSDAY_NOON
 from jobs.tests.factories import make_published_job
 
 
@@ -58,3 +61,20 @@ def clock(monkeypatch, frozen_now):
         return instant
 
     return set_now
+
+
+@pytest.fixture
+def seed(settings, cv_dir, monkeypatch):
+    """Run the seed command at THURSDAY_NOON: seed() answers the message it wrote."""
+    from core import time as app_time
+
+    settings.SEED_ON_START = True
+    settings.SEED_USER_PASSWORD = "Invented-Seed-Pass-1"
+    monkeypatch.setattr(app_time, "now_utc", lambda: THURSDAY_NOON)
+
+    def run() -> str:
+        out = mock.MagicMock()
+        call_command("seed", stdout=out)
+        return "".join(call.args[0] for call in out.write.call_args_list)
+
+    return run

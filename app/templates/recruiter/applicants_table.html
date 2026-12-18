@@ -1,5 +1,5 @@
 {% extends "partials/staff_table.html" %}
-{# The applicant list of the Applicants page, with its History, Move and Schedule interview buttons. #}
+{# The applicant list of the Applicants page, with its History, Move, Schedule interview and Offers buttons. #}
 {% block head %}
   <th scope="col">Name</th>
   <th scope="col">Job</th>
@@ -33,6 +33,12 @@
               class="button"
               x-bind:data-id="row.id"
               x-on:click="openSchedule">Schedule interview</button>
+    </template>
+    <template x-if="row.can_offer">
+      <button type="button"
+              class="button"
+              x-bind:data-id="row.id"
+              x-on:click="openOffers">Offers</button>
     </template>
   </td>
 {% endblock %}

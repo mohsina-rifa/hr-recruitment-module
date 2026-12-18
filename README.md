@@ -30,7 +30,7 @@ Each applicant follows Applied → Screening → Interview → Offer → Hired. 
 
 A refused move explains the current step and what is allowed, and the dialog stays open. If two recruiters move the same applicant at once, one move is saved and the other is asked to look again. A closed job never stops its applicants from being moved.
 
-Interview → Offer is allowed once the applicant has a Completed interview. Until offers are added, Offer → Hired is always refused with a message: Hired needs an accepted offer.
+Interview → Offer is allowed once the applicant has a Completed interview. Offer → Hired is allowed only once the applicant's offer is Accepted (see Offers below).
 
 The **History** button shows every move of an applicant, oldest first, with the recruiter, the time in Dhaka and the reason. The history can never be changed or deleted. The history panel also has **Download CV**, which only a signed-in recruiter can use; the CV downloads under the name it was uploaded with.
 
@@ -47,6 +47,28 @@ Booking rules:
 - Moving an applicant away from Interview cancels their Scheduled interviews; Completed interviews stay.
 
 Interviewers sign in to **My interviews** (`/my/interviews`), which lists only their own interviews. Once an interview has ended, its **Complete** button asks for a note of at most 1,000 characters (required) and marks it Completed. Interviewers cannot move applicants or see other interviewers' interviews.
+
+## Offers
+
+Only recruiters work with offers. An applicant from the Offer step on has an **Offers** button on the Applicants panel. Its dialog lists that applicant's offers, newest first, and always says what is happening: loading, no offers yet, or an error in plain words.
+
+- **Create offer** (only at the Offer step, and only when the applicant has no open offer) asks for the salary in BDT, which must lie inside the job's current salary range. The offer takes the job's current employment type, and its letter copies the common clauses and that type's clauses from the clause catalogue, in catalogue order. A later change to the catalogue never changes an existing letter.
+- If the job's salary range or employment type has changed since the applicant applied, the offer shows a warning in words naming both values, and the warning is shown again before the offer is sent.
+- A new offer is a **Draft**. Only a Draft's expiry date can change; the salary and type never change. The expiry date is optional until the offer is sent.
+- **Send** needs an expiry date of today or later in Dhaka. The candidate can accept until the end of that day: the offer becomes **Expired** at 00:00 Dhaka time the next day, without any background job.
+- **Record response** saves the candidate's answer on a Sent offer: **Accepted** or **Declined**. After the expiry date a response is refused and the offer shows as Expired.
+- **Withdraw** works on a Draft, Sent or Accepted offer and needs a reason of at most 500 characters. Declined, Expired and Withdrawn are final.
+- Each applicant has at most one open offer (Draft, Sent or Accepted) at a time; a second one is refused.
+
+Every offer change is kept in the audit trail with the recruiter and the time.
+
+**Opening limit.** A job never has more offers out than openings. A Sent offer before its expiry and an Accepted offer whose applicant is not yet Hired each hold one opening; Draft, Declined, Expired and Withdrawn offers hold none, and a Hired applicant is counted once. Sending an offer when no opening is left is refused with "No opening left on this job.", and a job's openings cannot be lowered below its hired applicants plus the openings its offers hold.
+
+**Hiring.** Offer → Hired needs an Accepted offer. When the hired applicants fill every opening, the job closes itself: its page shows that it is full, new applications are refused, and reopening it is refused until its openings are raised.
+
+**Automatic withdrawal.** Moving an applicant to Rejected or Withdrawn, or from Offer back to Interview, withdraws their open offer in the same step, so its opening is free again. If either change fails, neither is saved. Undoing a rejection does not bring the offer back.
+
+**Offers page and letters.** The **Offers** page (`/recruiter/offers`) lists offers newest first, filtered by job and status, with the filters and page number in the address; it also works with JavaScript turned off. Each applicant's name opens the printable offer letter (`/offers/<id>/letter`), which shows the applicant's name, the salary in BDT, the employment type, the expiry date in Dhaka time and the clauses in order, in Bangla and English. **Print letter** prints only the letter, without the site's header and buttons.
 
 ## Where CVs are kept
 
@@ -66,7 +88,7 @@ All seed users are invented. Their password is the value of `SEED_USER_PASSWORD`
 | `farhana@acme.example` | Interviewer |
 | `rakib@acme.example` | Interviewer |
 
-The seed also adds three open published jobs, one of them written in Bangla, one job the recruiter closed by hand and one whose deadline has passed, and four invented applications with small CV files on the open jobs, moved to Screening, Interview, Rejected and Withdrawn. The applicant at Interview gets two interviews: one Scheduled with Farhana on the next working day, 10:00 to 11:00, and one Completed with Rakib on the working day before. Jobs are seeded only when the database holds no job yet, applications only when it holds no application yet, moves only when no move has been made yet, and interviews only when no interview exists yet, so a database seeded by an older version keeps its data; to start again from the seed data, run `docker compose down -v` and then `docker compose up` (this deletes everything in the database and every stored CV).
+The seed also adds three open published jobs, one of them written in Bangla, one job the recruiter closed by hand and one whose deadline has passed, and four invented applications with small CV files on the open jobs, moved to Screening, Interview, Rejected and Withdrawn. The applicant at Interview gets two interviews: one Scheduled with Farhana on the next working day, 10:00 to 11:00, and one Completed with Rakib on the working day before. The seed then adds the clause catalogue (common, permanent and contract clauses, some in Bangla), moves that applicant to Offer, which cancels their Scheduled interview, and creates and sends one offer that expires in 14 days. Jobs are seeded only when the database holds no job yet, applications only when it holds no application yet, moves only when no move has been made yet, interviews only when no interview exists yet, clauses only when the catalogue is empty, and the offer only when no offer exists yet, so a database seeded by an older version keeps its data; to start again from the seed data, run `docker compose down -v` and then `docker compose up` (this deletes everything in the database and every stored CV).
 
 ## Run the tests
 

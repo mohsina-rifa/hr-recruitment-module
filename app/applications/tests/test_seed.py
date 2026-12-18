@@ -101,11 +101,12 @@ def test_br6_1_the_first_seed_moves_applicants_through_the_pipeline_service(db, 
     steps, _ = _steps_and_history()
     assert steps == {
         "nusrat.seed@example.com": "screening",
-        "arif.seed@example.com": "interview",
+        # Since u6 the offer seed moves Arif on from Interview to Offer (AC1.1.2).
+        "arif.seed@example.com": "offer",
         "sadia.seed@example.com": "rejected",
         "rafiq.seed@example.com": "withdrawn",
     }
-    assert move.call_count == PipelineEvent.objects.count() == 5
+    assert move.call_count == PipelineEvent.objects.count() == 6
     assert set(PipelineEvent.objects.values_list("actor", flat=True)) == {seed_recruiter().id}
     reasons = PipelineEvent.objects.filter(to_step__in=["rejected", "withdrawn"])
     assert all(event.reason for event in reasons)

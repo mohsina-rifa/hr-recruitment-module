@@ -1,8 +1,10 @@
 import { expect, test, type Browser, type Page, type TestInfo } from "@playwright/test";
 import {
   SEED_INTERVIEWER,
+  holdThenFail,
   newApplicant,
   seedPassword,
+  send,
   signIn,
   signInAsRecruiter,
 } from "./helpers";
@@ -23,17 +25,6 @@ function workingDay(testInfo: TestInfo, days: number): string {
     day.setUTCDate(day.getUTCDate() + 1);
   }
   return day.toISOString().slice(0, 10);
-}
-
-async function send(page: Page, method: string, url: string, data?: object) {
-  const token = (await page.context().cookies()).find((cookie) => cookie.name === "csrftoken");
-  const response = await page.request.fetch(url, {
-    method,
-    headers: { "X-CSRFToken": token?.value ?? "" },
-    data,
-  });
-  expect(response.ok(), await response.text()).toBeTruthy();
-  return response.json();
 }
 
 // A new applicant moved to Interview through the API by the signed-in recruiter.
@@ -222,30 +213,15 @@ test("AC5.4.12, AC5.4.13 and AC5.5.12 the lists show their loading and error sta
 }) => {
   await signInAsRecruiter(page);
   await page.goto("/recruiter/interviews");
-  let release: () => void = () => {};
-  const held = new Promise<void>((resolve) => {
-    release = resolve;
-  });
-  let failing = false;
-  await page.route(
-    (url) => url.pathname === "/api/v1/interviews",
-    async (route) => {
-      if (failing) {
-        await route.fulfill({ status: 500, contentType: "application/json", body: "{}" });
-        return;
-      }
-      await held;
-      await route.continue();
-    },
-  );
+  const list = await holdThenFail(page, "/api/v1/interviews");
 
   await page.getByLabel("Status").selectOption("scheduled");
   await page.getByRole("button", { name: "Show interviews" }).click();
   await expect(page.getByText("Loading interviews…")).toBeVisible();
-  release();
+  list.release();
   await expect(page.getByText("Loading interviews…")).toBeHidden();
 
-  failing = true;
+  list.fail();
   await page.getByRole("button", { name: "Show interviews" }).click();
   await expect(page.getByText("The interviews could not be loaded. Please try again.")).toBeVisible();
 

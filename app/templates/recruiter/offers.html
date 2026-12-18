@@ -1,0 +1,26 @@
+{% extends "recruiter/base.html" %}
+{% block title %}Offers{% endblock %}
+{% block panel %}
+  {# With JavaScript off the server rows, the GET form and the pager links do the work; offers-page.js takes over when it runs. Every value is shown with autoescaping or x-text only. #}
+  <section class="panel" x-data="offersPage" aria-labelledby="offers-heading">
+    <div class="panel-header">
+      <h1 id="offers-heading">Offers</h1>
+    </div>
+    <form method="get"
+          action="{% url 'recruiter-offers' %}"
+          class="filter-form"
+          aria-label="Filter offers"
+          x-on:submit.prevent="applyFilters">
+      {% include "partials/filter_select.html" with name="job" label="Job" all_label="All jobs" choices=job_choices selected=values.job %}
+      {% include "partials/filter_select.html" with name="status" label="Status" all_label="All statuses" choices=status_choices selected=values.status %}
+      <div class="form-actions">
+        <button type="submit" class="button primary">Show offers</button>
+        <a class="button" href="{% url 'recruiter-offers' %}">Clear filters</a>
+      </div>
+    </form>
+    {% include "partials/list_status.html" with error=filter_error loading_text="Loading offers…" empty_testid="offers-empty" empty_text="No offers match these filters." with_notice=False %}
+    {% include "recruiter/offers_table.html" with caption="Offers, newest first" row_testid="offer-row" %}
+    {% include "partials/pager.html" with pages_label="Offer pages" noun="offer" %}
+    {{ panel_data|json_script:"offers-data" }}
+  </section>
+{% endblock %}

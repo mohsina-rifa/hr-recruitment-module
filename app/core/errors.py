@@ -34,6 +34,7 @@ CONSTRAINT_CONFLICTS = {
 CHECK_FIELDS = {
     "job_openings_at_least_one": "openings",
     "job_salary_order": "salary_min",
+    "offer_salary_not_negative": "salary",
 }
 
 

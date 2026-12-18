@@ -145,13 +145,24 @@ def test_br1_8_the_pipeline_asks_the_gate_and_moves_once_it_answers_true(
     assert moved.step == to_step
 
 
-# The interview checks are real since u5 and are tested in app/interviews/tests.
-def test_br5_1_the_temporary_offer_checks_answer_false_until_u6():
+# The interview checks are real since u5 and the offer checks since u6; their scenarios are in
+# app/interviews/tests and app/offers/tests. A hired applicant's Accepted offer counts once.
+def test_nfr12_22_the_offer_checks_and_both_counts_reflect_real_offers(recruiter, open_job):
+    from jobs.services import committed_openings
     from offers import selectors as offer_selectors
     from offers import services as offer_services
+    from offers.tests.support import make_offer
 
-    assert offer_selectors.has_accepted_offer(1) is False
-    assert offer_services.withdraw_open_offer(1, None, FROZEN_NOW) is False
+    hired = make_application(open_job, "hired")
+    make_offer(hired, recruiter, "accepted")
+    waiting = make_application(open_job, "offer")
+    make_offer(waiting, recruiter, "sent")
+
+    assert committed_openings(open_job.id, FROZEN_NOW) == (1, 1)
+    assert offer_selectors.has_accepted_offer(hired.id) is True
+    assert offer_selectors.has_accepted_offer(waiting.id) is False
+    assert offer_services.withdraw_open_offer(waiting.id, recruiter, FROZEN_NOW) is True
+    assert committed_openings(open_job.id, FROZEN_NOW) == (1, 0)
 
 
 def test_nfr6_8_move_log_lines_carry_ids_steps_and_result_but_no_personal_data(

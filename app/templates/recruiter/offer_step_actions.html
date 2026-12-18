@@ -1,0 +1,11 @@
+{# The buttons of one Offers dialog step: submit (busy while the change is on its way) and Cancel back to the list. Param: submit_text. #}
+<div class="form-actions">
+  <button type="submit"
+          class="button primary"
+          x-bind:disabled="offers.sending"
+          x-bind:aria-busy="offers.sending ? 'true' : 'false'">{{ submit_text }}</button>
+  <button type="button"
+          class="button"
+          x-bind:disabled="offers.sending"
+          x-on:click="backToOffers">Cancel</button>
+</div>

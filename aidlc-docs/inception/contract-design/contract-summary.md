@@ -54,7 +54,7 @@ x-units:
   u3-apply: ["/public/jobs/{id}/applications"]
   u4-pipeline-screen: [/applications, "/applications/{id}", "/applications/{id}/cv", "/applications/{id}/moves", "/applications/{id}/history"]
   u5-interviews: [/interviews, "/interviews/{id}", "/interviews/{id}/cancel", /my/interviews, "/my/interviews/{id}", "/my/interviews/{id}/complete", /users]
-  u6-offers: ["/applications/{id}/offers", "/offers/{id}", "/offers/{id}/send", "/offers/{id}/response", "/offers/{id}/withdraw", "/offers/{id}/letter", /clauses]
+  u6-offers: ["/applications/{id}/offers", "/offers?job=&status=", "/offers/{id}", "/offers/{id}/send", "/offers/{id}/response", "/offers/{id}/withdraw", "/offers/{id}/letter", /clauses]
 x-rules:
   status_codes: "200 read/update, 201 created, 204 sign-out, 401 not signed in, 403 wrong role or missing CSRF, 404 not found or outside scope, 409 conflict, 422 invalid input; never 400, never a stack trace"
   times: "instants ISO 8601 UTC; deadline and expires_on are YYYY-MM-DD Dhaka dates"
