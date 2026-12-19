@@ -20,5 +20,19 @@ def lock_lead(lead_id: int) -> None:
     Lead.objects.select_for_update().only("id").get(pk=lead_id)
 
 
-def lock_planned(owner_id: int, scheduled_date) -> None:
-    raise NotImplementedError("lock_planned is implemented in U3 (FollowUps).")
+def lock_planned(owner_ids) -> list:
+    """Lock the PLANNED follow-up rows of the given owners, in ascending id order.
+
+    Runs inside the caller's transaction, after lock_lead (SRS 3.9 order). Locking every
+    owner in one query, sorted by id, keeps two concurrent moves from deadlocking.
+    Returns the locked rows.
+    """
+    from followups.models import FollowUp, FollowUpStatus
+
+    if not transaction.get_connection().in_atomic_block:
+        raise RuntimeError("lock_planned must run inside a transaction.")
+    return list(
+        FollowUp.objects.select_for_update()
+        .filter(owner_id__in=list(owner_ids), status=FollowUpStatus.PLANNED)
+        .order_by("id")
+    )

@@ -1,0 +1,28 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-planning-lifecycle",
+  "version": 1,
+  "writes": [
+    { "path": "followups/" },
+    { "path": "domain_shared/time_core.py" },
+    { "path": "domain_shared/locks.py" },
+    { "path": "leads/services.py" },
+    { "path": "leads/pages.py" },
+    { "path": "crm/urls.py" },
+    { "path": "crm/settings.py" },
+    { "path": "templates/followups/section.html" },
+    { "path": "templates/leads/detail.html" },
+    { "path": "static/js/crm-screen.js" },
+    { "path": "tests/unit/test_followups_rules.py" },
+    { "path": "tests/unit/test_domain_shared.py" },
+    { "path": "tests/db/" },
+    { "path": "tests/api/test_followups_api.py" },
+    { "path": "tests/screen/followups.test.mjs" },
+    { "path": "tests/screen/login.test.mjs" },
+    { "path": "e2e/followups.spec.mjs" },
+    { "path": "pyproject.toml" },
+    { "path": "Makefile" },
+    { "path": "docs/api/openapi.yaml" },
+    { "path": "README.md" }
+  ]
+}

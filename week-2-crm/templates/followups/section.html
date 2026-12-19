@@ -1,0 +1,173 @@
+<section aria-labelledby="follow-ups-heading" data-testid="follow-up-section">
+  <h2 id="follow-ups-heading">Follow-ups</h2>
+  {% if follow_ups %}
+    <ul class="follow-up-list" data-testid="follow-up-list">
+      {% for item in follow_ups %}
+        <li data-testid="follow-up-row" data-status="{{ item.row.status }}">
+          <p>
+            <strong>{{ item.row.get_kind_display }}</strong>, {{ item.when }} (Dhaka time),
+            <span data-testid="follow-up-status">{{ item.row.get_status_display }}</span>
+          </p>
+          <p>Owner: <span data-testid="follow-up-owner">{{ item.owner_name }}</span></p>
+          <p>{{ item.row.note }}</p>
+          {% if item.row.outcome %}<p>Outcome: {{ item.row.outcome }}</p>{% endif %}
+          {% if item.row.reason %}<p>Reason: {{ item.row.reason }}</p>{% endif %}
+          {% if is_owner and item.row.status == "PLANNED" %}
+            <div x-data="followUpActions">
+              <form data-follow-up-id="{{ item.row.pk }}"
+                    data-action="done"
+                    x-on:submit.prevent="submit"
+                    novalidate>
+                {% csrf_token %}
+                <div class="field">
+                  <label for="outcome-{{ item.row.pk }}">Outcome</label>
+                  <textarea id="outcome-{{ item.row.pk }}"
+                            name="outcome"
+                            maxlength="1000"
+                            data-testid="follow-up-outcome"
+                            x-model="outcome"></textarea>
+                  <p class="field-error"
+                     x-show="fieldErrors.outcome"
+                     x-text="fieldErrors.outcome"></p>
+                </div>
+                <button type="submit"
+                        data-testid="follow-up-done"
+                        x-bind:disabled="busy">Mark Done</button>
+              </form>
+              <form data-follow-up-id="{{ item.row.pk }}"
+                    data-action="cancel"
+                    x-on:submit.prevent="submit"
+                    novalidate>
+                {% csrf_token %}
+                <div class="field">
+                  <label for="reason-{{ item.row.pk }}">Reason for cancelling</label>
+                  <textarea id="reason-{{ item.row.pk }}"
+                            name="reason"
+                            maxlength="1000"
+                            data-testid="follow-up-reason"
+                            x-model="reason"></textarea>
+                  <p class="field-error"
+                     x-show="fieldErrors.reason"
+                     x-text="fieldErrors.reason"></p>
+                </div>
+                <button type="submit"
+                        data-testid="follow-up-cancel"
+                        x-bind:disabled="busy">Cancel follow-up</button>
+              </form>
+              <form data-follow-up-id="{{ item.row.pk }}"
+                    data-action="reschedule"
+                    x-on:submit.prevent="submit"
+                    novalidate>
+                {% csrf_token %}
+                <div class="field">
+                  <label for="resched-date-{{ item.row.pk }}">New date (Dhaka)</label>
+                  <input id="resched-date-{{ item.row.pk }}"
+                         type="date"
+                         name="scheduled_date"
+                         data-testid="follow-up-reschedule-date"
+                         x-model="scheduled_date"
+                         aria-describedby="resched-date-error-{{ item.row.pk }}">
+                  <p id="resched-date-error-{{ item.row.pk }}"
+                     class="field-error"
+                     x-show="fieldErrors.scheduled_date"
+                     x-text="fieldErrors.scheduled_date"></p>
+                </div>
+                <div class="field">
+                  <label for="resched-time-{{ item.row.pk }}">New start time (Dhaka)</label>
+                  <input id="resched-time-{{ item.row.pk }}"
+                         type="time"
+                         name="start_time"
+                         data-testid="follow-up-reschedule-time"
+                         x-model="start_time"
+                         aria-describedby="resched-time-error-{{ item.row.pk }}">
+                  <p id="resched-time-error-{{ item.row.pk }}"
+                     class="field-error"
+                     x-show="timeError"
+                     x-text="timeError"></p>
+                </div>
+                <button type="submit"
+                        data-testid="follow-up-reschedule"
+                        x-bind:disabled="busy">Reschedule</button>
+              </form>
+              <p class="form-error" role="alert" x-show="error" x-text="error"></p>
+            </div>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p data-testid="follow-up-empty">No follow-ups yet.</p>
+  {% endif %}
+  {% if is_owner %}
+    <div x-data="followUpPlan">
+      <form data-testid="follow-up-plan-form"
+            x-on:submit.prevent="submit"
+            novalidate>
+        {% csrf_token %}
+        <h3>Plan a follow-up</h3>
+        <div class="field">
+          <label for="fu-kind">Kind</label>
+          <select id="fu-kind"
+                  name="kind"
+                  data-testid="follow-up-kind"
+                  x-model="kind"
+                  aria-describedby="fu-kind-error">
+            <option value="CALL">Call</option>
+            <option value="MEETING">Meeting</option>
+          </select>
+          <p id="fu-kind-error"
+             class="field-error"
+             x-show="fieldErrors.kind"
+             x-text="fieldErrors.kind"></p>
+        </div>
+        <div class="field">
+          <label for="fu-date">Date (Dhaka)</label>
+          <input id="fu-date"
+                 type="date"
+                 name="scheduled_date"
+                 data-testid="follow-up-date"
+                 x-model="scheduled_date"
+                 aria-describedby="fu-date-error">
+          <p id="fu-date-error"
+             class="field-error"
+             x-show="fieldErrors.scheduled_date"
+             x-text="fieldErrors.scheduled_date"></p>
+        </div>
+        <div class="field">
+          <label for="fu-time">Start time (Dhaka)</label>
+          <input id="fu-time"
+                 type="time"
+                 name="start_time"
+                 data-testid="follow-up-time"
+                 x-model="start_time"
+                 aria-describedby="fu-time-error">
+          <p id="fu-time-error"
+             class="field-error"
+             x-show="timeError"
+             x-text="timeError"></p>
+        </div>
+        <div class="field">
+          <label for="fu-note">Note</label>
+          <textarea id="fu-note"
+                    name="note"
+                    maxlength="1000"
+                    data-testid="follow-up-note"
+                    x-model="note"
+                    aria-describedby="fu-note-error"></textarea>
+          <p id="fu-note-error"
+             class="field-error"
+             x-show="fieldErrors.note"
+             x-text="fieldErrors.note"></p>
+        </div>
+        <p class="form-error"
+           role="alert"
+           x-show="error"
+           x-text="error"
+           data-testid="follow-up-error"></p>
+        <button type="submit"
+                data-testid="follow-up-plan-submit"
+                x-bind:disabled="busy">Plan follow-up</button>
+      </form>
+    </div>
+  {% endif %}
+</section>

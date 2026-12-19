@@ -12,6 +12,7 @@ from accounts.services import current_user
 from crm.api_errors import ApiError
 from crm.paging import PAGE_SIZE, paginate
 from domain_shared.time_core import normalize_minute
+from followups.pages import follow_up_rows
 from leads import queries
 
 
@@ -64,5 +65,7 @@ def lead_detail_page(request, lead_id):
         "lead": lead,
         "created_text": dhaka_text(lead.created_at),
         "salespeople": queries.salespeople() if user.role == Role.MANAGER else [],
+        "follow_ups": follow_up_rows(lead),
+        "is_owner": user.role == Role.SALESPERSON and lead.owner_id == user.pk,
     }
     return render(request, "leads/detail.html", context)

@@ -180,6 +180,8 @@ describe("registration with Alpine", () => {
       "loginForm",
       "logoutControl",
       "leadCreateForm",
+      "followUpPlan",
+      "followUpActions",
       "reassignControl",
     ]);
   });

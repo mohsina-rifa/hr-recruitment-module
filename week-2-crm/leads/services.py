@@ -9,6 +9,7 @@ from django.db import transaction
 from accounts.models import AppUser
 from crm.api_errors import NotFound, ValidationFailed
 from domain_shared.locks import lock_lead
+from followups.services import move_planned
 from history.models import EventType
 from history.services import write_event
 from leads import rules
@@ -57,6 +58,8 @@ def reassign_lead(manager: AppUser, lead_id: int, assignee) -> Lead:
             raise ValidationFailed(fields={"assignee": message})
 
         previous_owner_id = lead.owner_id
+        # Planned follow-ups move in this transaction, or the whole change is refused (BR3.12).
+        move_planned(lead.pk, previous_owner_id, new_owner.pk)
         lead.owner = new_owner
         lead.save(update_fields=["owner"])
         write_event(

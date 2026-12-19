@@ -6,7 +6,7 @@ VENV ?= .venv
 PYTHON := $(VENV)/bin/python
 COMPOSE ?= docker compose
 
-.PHONY: install test test-u1 test-u2 test-api test-screen test-e2e lint audit db-up
+.PHONY: install test test-u1 test-u2 test-u3 test-api test-screen test-e2e lint audit db-up
 
 $(VENV)/bin/python:
 	$(PYTHON_BIN) -m venv $(VENV)
@@ -36,8 +36,15 @@ test-u2: db-up
 		tests/api/test_lead_model.py tests/api/test_leads_api.py tests/api/test_lead_seed.py
 	npx vitest run tests/screen/leads.test.mjs
 
+# U3 files only: the follow-up rules, database, API tests and the follow-up screen test.
+# The coverage floors are measured by `make test`, not here.
+test-u3: db-up
+	set -a; . ./.env; set +a; $(PYTHON) -m pytest tests/unit/test_followups_rules.py \
+		tests/db/test_followups_schema.py tests/api/test_followups_api.py
+	npx vitest run tests/screen/followups.test.mjs
+
 test-api: db-up
-	set -a; . ./.env; set +a; $(PYTHON) -m pytest tests/unit tests/api \
+	set -a; . ./.env; set +a; $(PYTHON) -m pytest tests/unit tests/api tests/db \
 		--cov --cov-report=term --cov-report=xml:reports/api-coverage.xml \
 		--cov-report=html:reports/api-html --cov-fail-under=80
 

@@ -56,6 +56,175 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: CSRF token missing or wrong for a signed-in request.
+  /api/follow-ups/{follow_up_id}/cancel:
+    post:
+      operationId: follow_up_cancel
+      parameters:
+      - in: path
+        name: follow_up_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - follow-ups
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FollowUpCancel'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FollowUp'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not signed in.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not a salesperson.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: No such follow-up, or not the owner.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The follow-up is already Done or Cancelled.
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Empty or too long reason; the error names reason.
+  /api/follow-ups/{follow_up_id}/done:
+    post:
+      operationId: follow_up_done
+      parameters:
+      - in: path
+        name: follow_up_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - follow-ups
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FollowUpDone'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FollowUp'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not signed in.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not a salesperson.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: No such follow-up, or not the owner.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The follow-up is already Done or Cancelled.
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Empty or too long outcome; the error names outcome.
+  /api/follow-ups/{follow_up_id}/reschedule:
+    post:
+      operationId: follow_up_reschedule
+      parameters:
+      - in: path
+        name: follow_up_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - follow-ups
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FollowUpReschedule'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FollowUp'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not signed in.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not a salesperson.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: No such follow-up, or not the owner.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Locked, or a clash with another Planned follow-up.
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: A bad date or time, or a time at or before the current Dhaka
+            minute.
   /api/leads:
     get:
       operationId: leads_list
@@ -157,6 +326,104 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: No such lead, or not owned by this salesperson.
+  /api/leads/{lead_id}/follow-ups:
+    get:
+      operationId: lead_follow_ups_list
+      parameters:
+      - in: path
+        name: lead_id
+        schema:
+          type: integer
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: Starts at 1.
+      tags:
+      - leads
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FollowUpPage'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not signed in.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: No such lead, or not visible to this user.
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad page value; the error names page.
+    post:
+      operationId: lead_follow_ups_plan
+      parameters:
+      - in: path
+        name: lead_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - leads
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FollowUpIn'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FollowUp'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not signed in.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not a salesperson; nothing is planned.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: No such lead, or the lead belongs to another salesperson.
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: A Planned follow-up of this owner has the same date and minute.
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: A bad field, or a time at or before the current Dhaka minute.
   /api/leads/{lead_id}/reassign:
     post:
       operationId: leads_reassign_create
@@ -258,6 +525,135 @@ components:
           $ref: '#/components/schemas/ErrorDetail'
       required:
       - error
+    FollowUp:
+      type: object
+      properties:
+        id:
+          type: integer
+        lead_id:
+          type: integer
+        owner_id:
+          type: integer
+        owner_name:
+          type: string
+          readOnly: true
+        kind:
+          type: string
+        status:
+          type: string
+        scheduled_at:
+          type: string
+          format: date-time
+        scheduled_at_dhaka:
+          type: string
+          readOnly: true
+        note:
+          type: string
+        outcome:
+          type: string
+          nullable: true
+          readOnly: true
+        reason:
+          type: string
+          nullable: true
+          readOnly: true
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - completed_at
+      - id
+      - kind
+      - lead_id
+      - note
+      - outcome
+      - owner_id
+      - owner_name
+      - reason
+      - scheduled_at
+      - scheduled_at_dhaka
+      - status
+    FollowUpCancel:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 1000
+          minLength: 1
+      required:
+      - reason
+    FollowUpDone:
+      type: object
+      properties:
+        outcome:
+          type: string
+          maxLength: 1000
+          minLength: 1
+      required:
+      - outcome
+    FollowUpIn:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        scheduled_date:
+          type: string
+          format: date
+          description: Dhaka calendar date, YYYY-MM-DD.
+        start_time:
+          type: string
+          format: time
+          description: Dhaka time, HH:MM or HH:MM:SS.
+        note:
+          type: string
+          maxLength: 1000
+          minLength: 1
+      required:
+      - kind
+      - note
+      - scheduled_date
+      - start_time
+    FollowUpPage:
+      type: object
+      properties:
+        count:
+          type: integer
+          minimum: 0
+        page:
+          type: integer
+          minimum: 1
+        page_size:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/FollowUp'
+      required:
+      - count
+      - page
+      - page_size
+      - results
+    FollowUpReschedule:
+      type: object
+      properties:
+        scheduled_date:
+          type: string
+          format: date
+        start_time:
+          type: string
+          format: time
+      required:
+      - scheduled_date
+      - start_time
+    KindEnum:
+      enum:
+      - CALL
+      - MEETING
+      type: string
+      description: |-
+        * `CALL` - Call
+        * `MEETING` - Meeting
     Lead:
       type: object
       properties:

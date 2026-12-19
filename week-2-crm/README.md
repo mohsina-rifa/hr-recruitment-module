@@ -1,6 +1,6 @@
 # CRM Sales Follow-ups
 
-A follow-up tool for Acme Tees. Salespeople record and track planned calls for their own leads. A manager sees every lead, assigns and reassigns leads, and reviews team numbers. This repository holds the delivered units so far: U1 (foundation and access: the Django API and database, sign-in with roles, seed data, and the login screen) and U2 (leads and assignment: create, list, view and reassign leads, with a history entry for each change).
+A follow-up tool for Acme Tees. Salespeople record and track planned calls for their own leads. A manager sees every lead, assigns and reassigns leads, and reviews team numbers. This repository holds the delivered units so far: U1 (foundation and access: the Django API and database, sign-in with roles, seed data, and the login screen), U2 (leads and assignment: create, list, view and reassign leads, with a history entry for each change) and U3 (follow-up planning and lifecycle: plan, mark Done, cancel and reschedule a salesperson's follow-ups).
 
 Times are stored in UTC and shown in Dhaka time (UTC+6).
 
@@ -39,7 +39,18 @@ After signing in, use the nav at the top:
 - **Create lead** (`/leads/new/`, managers only): enter a lead name (up to 200 characters, Bangla or English) and choose one salesperson as the owner. A bad field is named beside the field. A salesperson is not offered this screen, and the server refuses a salesperson who calls it directly.
 - **Lead detail** (click a lead): shows the name, the owner's name and the created time in Dhaka time (UTC+6). A manager also sees **Reassign lead**: choose a different salesperson and press Reassign. Choosing the current owner or a manager is refused.
 
-Every screen works with the keyboard and at 375 px wide. Creating and reassigning a lead each write a history entry (CREATED, REASSIGNED); in this unit reassigning moves the lead only.
+Every screen works with the keyboard and at 375 px wide. Creating and reassigning a lead each write a history entry (CREATED, REASSIGNED). Reassigning also moves the lead's Planned follow-ups to the new owner; if one of them lands on the same date and minute as a Planned follow-up of the new owner, the whole reassignment is refused and the response lists every clash.
+
+### Follow-up screens (U3)
+
+On a lead you own, the lead detail page lists its follow-ups in Dhaka time, oldest first:
+
+- **Plan a follow-up**: choose Call or Meeting, a Dhaka date and start time, and a note (up to 1000 characters). A time in the past, or a time that clashes with another Planned follow-up of yours at the same minute, is refused with a message beside the field.
+- **Mark Done** needs an outcome; **Cancel follow-up** needs a reason; **Reschedule** takes a new Dhaka date and time. Done and Cancelled follow-ups are locked: no control is shown for them and the server refuses any change.
+
+A manager sees the follow-ups of every lead but no plan, Done, cancel or reschedule control. Each planning, rescheduling, Done and cancel action writes a history entry.
+
+The follow-up endpoints are under `/api/leads/<id>/follow-ups` and `/api/follow-ups/<id>/{done,cancel,reschedule}`.
 
 The API schema is committed at `docs/api/openapi.yaml`. To regenerate it after an API change:
 

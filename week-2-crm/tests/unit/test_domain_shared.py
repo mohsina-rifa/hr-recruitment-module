@@ -49,6 +49,8 @@ def test_lock_lead_refuses_to_run_outside_a_transaction():
         lock_lead(1)
 
 
-def test_lock_planned_has_no_body_yet():
-    with pytest.raises(NotImplementedError):
-        lock_planned(1, "2026-12-19")
+def test_lock_planned_refuses_to_run_outside_a_transaction():
+    # The U1 stub raised NotImplementedError; U3 builds the lock, which still refuses to run
+    # without a transaction (it needs the transaction to hold the row locks).
+    with pytest.raises(RuntimeError):
+        lock_planned([1])

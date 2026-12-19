@@ -3,11 +3,20 @@ from drf_spectacular.views import SpectacularAPIView
 
 from accounts.urls import api_urlpatterns as account_api_urlpatterns
 from accounts.urls import page_urlpatterns as account_page_urlpatterns
+from followups.urls import api_urlpatterns as followup_api_urlpatterns
 from leads.urls import api_urlpatterns as lead_api_urlpatterns
 from leads.urls import page_urlpatterns as lead_page_urlpatterns
 
 urlpatterns = [
-    path("api/", include(([*account_api_urlpatterns, *lead_api_urlpatterns], "api"))),
+    path(
+        "api/",
+        include(
+            (
+                [*account_api_urlpatterns, *lead_api_urlpatterns, *followup_api_urlpatterns],
+                "api",
+            )
+        ),
+    ),
     path("api/schema/", SpectacularAPIView.as_view(), name="api-schema"),
     *account_page_urlpatterns,
     *lead_page_urlpatterns,
