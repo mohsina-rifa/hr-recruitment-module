@@ -122,3 +122,21 @@ Example: the window for 16 December 2026 (a Wednesday) runs from Sunday 13 Decem
 
 - **OQ1** Stack and tools (formatter, linter, audit): chosen at the Architect stage (C4).
 - **OQ2** If the detailed spec on another machine holds rules that differ from the paper, they are reviewed once it can be read (C5).
+
+## Compatibility sub-IDs for NFR traceability (added 2026-12-19, person approved option 3, message 8892929d)
+
+Each approved non-functional requirement NFR1 to NFR11 has one engine-compatible sub-ID. The sub-ID is a label only: the requirement ID, wording, scope and coverage are unchanged. Every unit uses the same mapping in its NFR documents and traceability records.
+
+| Sub-ID | Approved requirement | Name |
+|---|---|---|
+| NFR1.1 | NFR1 | Concurrency |
+| NFR2.1 | NFR2 | Access control |
+| NFR3.1 | NFR3 | Input and errors |
+| NFR4.1 | NFR4 | Time storage |
+| NFR5.1 | NFR5 | Local run |
+| NFR6.1 | NFR6 | Coverage |
+| NFR7.1 | NFR7 | Lists |
+| NFR8.1 | NFR8 | Names and text |
+| NFR9.1 | NFR9 | Screen |
+| NFR10.1 | NFR10 | Logs |
+| NFR11.1 | NFR11 | Secrets |

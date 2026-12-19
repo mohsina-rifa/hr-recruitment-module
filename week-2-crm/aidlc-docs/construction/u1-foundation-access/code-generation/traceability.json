@@ -1,0 +1,506 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-foundation-access",
+  "upstream_ids": [
+    "AC1.1.1",
+    "AC1.1.2",
+    "AC1.1.3",
+    "AC1.1.4",
+    "AC1.1.5",
+    "AC1.2.1",
+    "AC1.2.2",
+    "AC1.2.3",
+    "AC1.2.4",
+    "AC1.2.5",
+    "AC1.3.1",
+    "AC1.3.2",
+    "AC1.3.3",
+    "AC1.3.4",
+    "AC1.3.5",
+    "AC1.4.1",
+    "AC1.4.2",
+    "AC1.4.3",
+    "AC1.4.4",
+    "AC1.4.5",
+    "AC1.5.1",
+    "AC1.5.2",
+    "AC1.5.3",
+    "AC1.5.4",
+    "AC1.5.5",
+    "AC1.6.1",
+    "AC1.6.2",
+    "AC1.6.3",
+    "AC1.6.4",
+    "AC1.6.5",
+    "BR1.1",
+    "BR1.10",
+    "BR1.11",
+    "BR1.12",
+    "BR1.13",
+    "BR1.14",
+    "BR1.15",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR1.5",
+    "BR1.6",
+    "BR1.7",
+    "BR1.8",
+    "BR1.9",
+    "NFR10.1",
+    "NFR11.1",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR5.1",
+    "NFR7.1",
+    "NFR9.1"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.1.1",
+      "status": "N/A",
+      "target": "Deployment: Compose file, no domain rule"
+    },
+    {
+      "id": "AC1.1.2",
+      "status": "N/A",
+      "target": "Build tooling: Makefile targets, no domain rule"
+    },
+    {
+      "id": "AC1.1.3",
+      "status": "OK",
+      "target": "tests/api/test_seed_and_schema.py",
+      "tests": [
+        "tests/api/test_seed_and_schema.py::test_seed_data_is_present_on_first_start"
+      ]
+    },
+    {
+      "id": "AC1.1.4",
+      "status": "OK",
+      "target": "tests/api/test_seed_and_schema.py",
+      "tests": [
+        "tests/api/test_seed_and_schema.py::test_schema_is_created_or_updated_by_migrations_only"
+      ]
+    },
+    {
+      "id": "AC1.1.5",
+      "status": "N/A",
+      "target": "Deployment: local only, no domain rule"
+    },
+    {
+      "id": "AC1.2.1",
+      "status": "OK",
+      "target": "tests/api/test_login_api.py",
+      "tests": [
+        "tests/api/test_login_api.py::test_signed_in_with_exactly_one_role"
+      ]
+    },
+    {
+      "id": "AC1.2.2",
+      "status": "OK",
+      "target": "tests/api/test_login_api.py",
+      "tests": [
+        "tests/api/test_login_api.py::test_wrong_password_returns_401_and_stays_signed_out"
+      ]
+    },
+    {
+      "id": "AC1.2.3",
+      "status": "OK",
+      "target": "tests/api/test_login_api.py",
+      "tests": [
+        "tests/api/test_login_api.py::test_no_credentials_on_a_protected_route_returns_401",
+        "tests/api/test_permission_probe.py::test_protected_probe_without_session_returns_401"
+      ]
+    },
+    {
+      "id": "AC1.2.4",
+      "status": "OK",
+      "target": "tests/api/test_login_api.py",
+      "tests": [
+        "tests/api/test_login_api.py::test_password_stored_as_hash"
+      ]
+    },
+    {
+      "id": "AC1.2.5",
+      "status": "OK",
+      "target": "tests/api/test_login_api.py",
+      "tests": [
+        "tests/api/test_login_api.py::test_logs_hold_no_password_or_token"
+      ]
+    },
+    {
+      "id": "AC1.3.1",
+      "status": "OK",
+      "target": "tests/api/test_permission_probe.py",
+      "tests": [
+        "tests/api/test_permission_probe.py::test_another_salesperson_record_returns_404"
+      ]
+    },
+    {
+      "id": "AC1.3.2",
+      "status": "OK",
+      "target": "tests/api/test_permission_probe.py",
+      "tests": [
+        "tests/api/test_permission_probe.py::test_manager_returns_any_record"
+      ]
+    },
+    {
+      "id": "AC1.3.3",
+      "status": "OK",
+      "target": "tests/api/test_permission_probe.py",
+      "tests": [
+        "tests/api/test_permission_probe.py::test_salesperson_calling_manager_only_action_returns_403"
+      ]
+    },
+    {
+      "id": "AC1.3.4",
+      "status": "OK",
+      "target": "tests/api/test_permission_probe.py",
+      "tests": [
+        "tests/api/test_permission_probe.py::test_manager_calling_salesperson_only_action_returns_403"
+      ]
+    },
+    {
+      "id": "AC1.3.5",
+      "status": "OK",
+      "target": "tests/unit/test_login_rule.py",
+      "tests": [
+        "tests/unit/test_login_rule.py::test_ownership_checked_on_server_not_screen"
+      ]
+    },
+    {
+      "id": "AC1.4.1",
+      "status": "OK",
+      "target": "tests/api/test_login_api.py",
+      "tests": [
+        "tests/api/test_login_api.py::test_missing_or_invalid_field_returns_422_naming_each_field"
+      ]
+    },
+    {
+      "id": "AC1.4.2",
+      "status": "OK",
+      "target": "tests/api/test_permission_probe.py",
+      "tests": [
+        "tests/api/test_permission_probe.py::test_conflicting_request_returns_409_with_message"
+      ]
+    },
+    {
+      "id": "AC1.4.3",
+      "status": "OK",
+      "target": "tests/api/test_login_api.py",
+      "tests": [
+        "tests/api/test_login_api.py::test_every_input_checked_on_server"
+      ]
+    },
+    {
+      "id": "AC1.4.4",
+      "status": "OK",
+      "target": "tests/api/test_permission_probe.py",
+      "tests": [
+        "tests/api/test_permission_probe.py::test_unexpected_error_returns_no_stack_trace"
+      ]
+    },
+    {
+      "id": "AC1.4.5",
+      "status": "OK",
+      "target": "tests/api/test_login_api.py",
+      "tests": [
+        "tests/api/test_login_api.py::test_one_good_input_per_endpoint_login",
+        "tests/api/test_login_api.py::test_one_bad_input_per_endpoint_login",
+        "tests/api/test_login_api.py::test_one_good_input_per_endpoint_logout",
+        "tests/api/test_login_api.py::test_one_bad_input_per_endpoint_logout"
+      ]
+    },
+    {
+      "id": "AC1.5.1",
+      "status": "OK",
+      "target": "e2e/login.spec.mjs",
+      "tests": [
+        "e2e/login.spec.mjs::keyboard-only login reaches the main layout"
+      ]
+    },
+    {
+      "id": "AC1.5.2",
+      "status": "OK",
+      "target": "e2e/login.spec.mjs",
+      "tests": [
+        "e2e/login.spec.mjs::main page fits 375 px wide with no horizontal cut-off"
+      ]
+    },
+    {
+      "id": "AC1.5.3",
+      "status": "OK",
+      "target": "tests/screen/login.test.mjs",
+      "tests": [
+        "tests/screen/login.test.mjs::login form has plain labels for each input"
+      ]
+    },
+    {
+      "id": "AC1.5.4",
+      "status": "OK",
+      "target": "tests/api/test_pages.py",
+      "tests": [
+        "tests/api/test_pages.py::test_bangla_name_shown_unchanged"
+      ]
+    },
+    {
+      "id": "AC1.5.5",
+      "status": "OK",
+      "target": "tests/api/test_login_api.py",
+      "tests": [
+        "tests/api/test_login_api.py::test_bangla_and_english_text_matches_as_written"
+      ]
+    },
+    {
+      "id": "AC1.6.1",
+      "status": "OK",
+      "target": "Makefile",
+      "tests": [
+        "Makefile (make test writes reports/api-coverage.xml and the API HTML report; vitest --coverage writes the web report)"
+      ]
+    },
+    {
+      "id": "AC1.6.2",
+      "status": "OK",
+      "target": "pyproject.toml",
+      "tests": [
+        "pyproject.toml (make test: pytest --cov-fail-under=80)"
+      ]
+    },
+    {
+      "id": "AC1.6.3",
+      "status": "OK",
+      "target": "vitest.config.mjs",
+      "tests": [
+        "vitest.config.mjs::coverage thresholds lines 65"
+      ]
+    },
+    {
+      "id": "AC1.6.4",
+      "status": "OK",
+      "target": "tests/unit/test_project_files.py",
+      "tests": [
+        "tests/unit/test_project_files.py::test_env_example_has_fake_values",
+        "tests/unit/test_project_files.py::test_dockerignore_excludes_git_and_env"
+      ]
+    },
+    {
+      "id": "AC1.6.5",
+      "status": "OK",
+      "target": "tests/api/test_login_api.py",
+      "tests": [
+        "tests/api/test_login_api.py::test_logs_hold_no_personal_data"
+      ]
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "tests/api/test_login_api.py",
+      "tests": [
+        "tests/api/test_login_api.py::test_signed_in_with_exactly_one_role",
+        "tests/api/test_login_api.py::test_wrong_password_returns_401_and_stays_signed_out",
+        "tests/api/test_login_api.py::test_unknown_email_gets_the_same_401_message_as_a_wrong_password",
+        "tests/unit/test_login_rule.py::test_correct_email_and_password_start_a_session"
+      ]
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "tests/api/test_login_api.py",
+      "tests": [
+        "tests/api/test_login_api.py::test_password_stored_as_hash",
+        "tests/unit/test_login_rule.py::test_same_password_gets_different_salted_hashes"
+      ]
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "tests/unit/test_login_rule.py",
+      "tests": [
+        "tests/unit/test_login_rule.py::test_no_session_is_refused_with_401",
+        "tests/api/test_login_api.py::test_no_credentials_on_a_protected_route_returns_401"
+      ]
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "tests/unit/test_login_rule.py",
+      "tests": [
+        "tests/unit/test_login_rule.py::test_check_order_is_401_then_403_then_404"
+      ]
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "tests/unit/test_login_rule.py",
+      "tests": [
+        "tests/unit/test_login_rule.py::test_wrong_role_is_refused_with_403",
+        "tests/unit/test_login_rule.py::test_another_salesperson_record_returns_404",
+        "tests/unit/test_login_rule.py::test_manager_returns_any_record",
+        "tests/api/test_permission_probe.py::test_salesperson_calling_manager_only_action_returns_403"
+      ]
+    },
+    {
+      "id": "BR1.6",
+      "status": "OK",
+      "target": "tests/api/test_login_api.py",
+      "tests": [
+        "tests/api/test_login_api.py::test_missing_or_invalid_field_returns_422_naming_each_field",
+        "tests/api/test_login_api.py::test_every_input_checked_on_server"
+      ]
+    },
+    {
+      "id": "BR1.7",
+      "status": "OK",
+      "target": "tests/api/test_permission_probe.py",
+      "tests": [
+        "tests/api/test_permission_probe.py::test_conflicting_request_returns_409_with_message",
+        "tests/api/test_permission_probe.py::test_unexpected_error_returns_no_stack_trace"
+      ]
+    },
+    {
+      "id": "BR1.8",
+      "status": "OK",
+      "target": "tests/api/test_login_api.py",
+      "tests": [
+        "tests/api/test_login_api.py::test_logs_hold_no_password_or_token",
+        "tests/api/test_login_api.py::test_logs_hold_no_personal_data"
+      ]
+    },
+    {
+      "id": "BR1.9",
+      "status": "OK",
+      "target": "tests/unit/test_domain_shared.py",
+      "tests": [
+        "tests/unit/test_domain_shared.py::test_dhaka_time_is_utc_plus_six",
+        "tests/unit/test_domain_shared.py::test_dhaka_day_starts_at_midnight_dhaka"
+      ]
+    },
+    {
+      "id": "BR1.10",
+      "status": "OK",
+      "target": "tests/unit/test_domain_shared.py",
+      "tests": [
+        "tests/unit/test_domain_shared.py::test_minute_normalization_uses_dhaka_time",
+        "tests/unit/test_domain_shared.py::test_seconds_are_removed_for_comparison"
+      ]
+    },
+    {
+      "id": "BR1.11",
+      "status": "OK",
+      "target": "tests/unit/test_project_files.py",
+      "tests": [
+        "tests/unit/test_project_files.py::test_env_example_has_fake_values"
+      ]
+    },
+    {
+      "id": "BR1.12",
+      "status": "OK",
+      "target": "tests/api/test_seed_and_schema.py",
+      "tests": [
+        "tests/api/test_seed_and_schema.py::test_seed_data_is_present_on_first_start",
+        "tests/api/test_seed_and_schema.py::test_schema_is_created_or_updated_by_migrations_only"
+      ]
+    },
+    {
+      "id": "BR1.13",
+      "status": "OK",
+      "target": "tests/screen/login.test.mjs",
+      "tests": [
+        "tests/screen/login.test.mjs::login form has plain labels for each input",
+        "e2e/login.spec.mjs::main page fits 375 px wide with no horizontal cut-off"
+      ]
+    },
+    {
+      "id": "BR1.14",
+      "status": "OK",
+      "target": "tests/api/test_pages.py",
+      "tests": [
+        "tests/api/test_pages.py::test_bangla_name_shown_unchanged",
+        "tests/api/test_login_api.py::test_bangla_and_english_text_matches_as_written"
+      ]
+    },
+    {
+      "id": "BR1.15",
+      "status": "OK",
+      "target": "pyproject.toml",
+      "tests": [
+        "pyproject.toml (make test coverage floor 80% (API))",
+        "vitest.config.mjs::web coverage floor 65%"
+      ]
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "tests/api/test_permission_probe.py",
+      "tests": [
+        "tests/api/test_permission_probe.py::test_protected_probe_without_session_returns_401",
+        "tests/unit/test_login_rule.py::test_no_session_on_a_role_check_is_401_not_403"
+      ]
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "tests/api/test_login_api.py",
+      "tests": [
+        "tests/api/test_login_api.py::test_missing_or_invalid_field_returns_422_naming_each_field",
+        "tests/api/test_permission_probe.py::test_unexpected_error_returns_no_stack_trace"
+      ]
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "compose.yaml",
+      "tests": [
+        "compose.yaml (docker compose up healthy check (no test); make test uses the Compose database)"
+      ]
+    },
+    {
+      "id": "NFR7.1",
+      "status": "N/A",
+      "target": "Not in U1: paging is covered in U2 and U4"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "e2e/login.spec.mjs",
+      "tests": [
+        "e2e/login.spec.mjs::main page fits 375 px wide with no horizontal cut-off"
+      ]
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "tests/api/test_login_api.py",
+      "tests": [
+        "tests/api/test_login_api.py::test_logs_hold_no_personal_data",
+        "tests/api/test_login_api.py::test_logs_hold_no_password_or_token"
+      ]
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "tests/unit/test_project_files.py",
+      "tests": [
+        "tests/unit/test_project_files.py::test_env_example_has_fake_values"
+      ]
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR1.9",
+      "status": "OK",
+      "target": "tests/unit/test_domain_shared.py"
+    },
+    {
+      "id": "BR1.10",
+      "status": "OK",
+      "target": "tests/unit/test_domain_shared.py"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "tests/unit/test_login_rule.py"
+    }
+  ]
+}

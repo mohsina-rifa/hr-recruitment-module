@@ -1,0 +1,193 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-foundation-access",
+  "version": 1,
+  "writes": [
+    {
+      "path": ".dockerignore"
+    },
+    {
+      "path": ".env.example"
+    },
+    {
+      "path": ".gitignore"
+    },
+    {
+      "path": ".python-version"
+    },
+    {
+      "path": "Dockerfile"
+    },
+    {
+      "path": "Makefile"
+    },
+    {
+      "path": "accounts/__init__.py"
+    },
+    {
+      "path": "accounts/apps.py"
+    },
+    {
+      "path": "accounts/authentication.py"
+    },
+    {
+      "path": "accounts/management/__init__.py"
+    },
+    {
+      "path": "accounts/management/commands/__init__.py"
+    },
+    {
+      "path": "accounts/management/commands/seed_users.py"
+    },
+    {
+      "path": "accounts/migrations/0001_initial.py"
+    },
+    {
+      "path": "accounts/migrations/__init__.py"
+    },
+    {
+      "path": "accounts/models.py"
+    },
+    {
+      "path": "accounts/permissions.py"
+    },
+    {
+      "path": "accounts/services.py"
+    },
+    {
+      "path": "accounts/urls.py"
+    },
+    {
+      "path": "accounts/views.py"
+    },
+    {
+      "path": "compose.yaml"
+    },
+    {
+      "path": "crm/__init__.py"
+    },
+    {
+      "path": "crm/api_errors.py"
+    },
+    {
+      "path": "crm/logging_filters.py"
+    },
+    {
+      "path": "crm/request_log.py"
+    },
+    {
+      "path": "crm/security_headers.py"
+    },
+    {
+      "path": "crm/settings.py"
+    },
+    {
+      "path": "crm/urls.py"
+    },
+    {
+      "path": "crm/wsgi.py"
+    },
+    {
+      "path": "domain_shared/__init__.py"
+    },
+    {
+      "path": "domain_shared/locks.py"
+    },
+    {
+      "path": "domain_shared/time_core.py"
+    },
+    {
+      "path": "e2e/login.spec.mjs"
+    },
+    {
+      "path": "e2e/playwright.config.mjs"
+    },
+    {
+      "path": "eslint.config.mjs"
+    },
+    {
+      "path": "manage.py"
+    },
+    {
+      "path": "package-lock.json"
+    },
+    {
+      "path": "package.json"
+    },
+    {
+      "path": "pyproject.toml"
+    },
+    {
+      "path": "requirements-dev.txt"
+    },
+    {
+      "path": "requirements-tooling.txt"
+    },
+    {
+      "path": "requirements.lock"
+    },
+    {
+      "path": "requirements.txt"
+    },
+    {
+      "path": "static/css/app.css"
+    },
+    {
+      "path": "static/js/app.js"
+    },
+    {
+      "path": "static/js/crm-screen.js"
+    },
+    {
+      "path": "templates/accounts/login.html"
+    },
+    {
+      "path": "templates/base.html"
+    },
+    {
+      "path": "templates/home.html"
+    },
+    {
+      "path": "tests/__init__.py"
+    },
+    {
+      "path": "tests/api/__init__.py"
+    },
+    {
+      "path": "tests/api/conftest.py"
+    },
+    {
+      "path": "tests/api/test_login_api.py"
+    },
+    {
+      "path": "tests/api/test_pages.py"
+    },
+    {
+      "path": "tests/api/test_permission_probe.py"
+    },
+    {
+      "path": "tests/api/test_seed_and_schema.py"
+    },
+    {
+      "path": "tests/api/urls.py"
+    },
+    {
+      "path": "tests/screen/login.test.mjs"
+    },
+    {
+      "path": "tests/unit/__init__.py"
+    },
+    {
+      "path": "tests/unit/test_domain_shared.py"
+    },
+    {
+      "path": "tests/unit/test_login_rule.py"
+    },
+    {
+      "path": "tests/unit/test_project_files.py"
+    },
+    {
+      "path": "vitest.config.mjs"
+    }
+  ]
+}

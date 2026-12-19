@@ -1,0 +1,19 @@
+# Keep secrets, Git history and local tooling out of the image build context.
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.venv
+node_modules
+reports
+staticfiles
+e2e
+tests
+aidlc
+aidlc-docs
+_bmad
+.bmad-core
+.claude
+__pycache__
+*.pyc

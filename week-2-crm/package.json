@@ -1,0 +1,25 @@
+{
+  "name": "crm-sales-followups-screen",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test:screen": "vitest run --coverage",
+    "test:e2e": "playwright test --config e2e/playwright.config.mjs",
+    "lint": "eslint .",
+    "audit": "npm audit --audit-level=high"
+  },
+  "dependencies": {
+    "@alpinejs/csp": "^3.14.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@playwright/test": "^1.49.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "vitest": "^5.1.2"
+  }
+}

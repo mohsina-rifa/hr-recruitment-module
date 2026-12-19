@@ -1,0 +1,53 @@
+# Root Makefile. Works on a fresh clone with Python 3.14, Node.js 22 LTS, npm and Docker
+# Compose (the database runs in Docker). No hand-made .env is needed: `install` copies it.
+
+PYTHON_BIN ?= python3.14
+VENV ?= .venv
+PYTHON := $(VENV)/bin/python
+COMPOSE ?= docker compose
+
+.PHONY: install test test-u1 test-api test-screen test-e2e lint audit db-up
+
+$(VENV)/bin/python:
+	$(PYTHON_BIN) -m venv $(VENV)
+
+.env:
+	cp .env.example .env
+
+install: $(VENV)/bin/python .env
+	$(PYTHON) -m pip install -r requirements-dev.txt
+	$(PYTHON) -m pip freeze --exclude-editable > requirements.lock
+	npm install
+	npx playwright install chromium
+	mkdir -p static/vendor
+	cp node_modules/@alpinejs/csp/dist/cdn.min.js static/vendor/alpine.js
+
+db-up: .env
+	$(COMPOSE) up -d --wait database
+
+test: test-api test-screen test-e2e
+
+# U1 is the whole first Unit, so the unit-scoped run is the same suite as `test`.
+test-u1: test
+
+test-api: db-up
+	set -a; . ./.env; set +a; $(PYTHON) -m pytest tests/unit tests/api \
+		--cov --cov-report=term --cov-report=xml:reports/api-coverage.xml \
+		--cov-report=html:reports/api-html --cov-fail-under=80
+
+test-screen:
+	npx vitest run --coverage
+
+test-e2e: db-up
+	set -a; . ./.env; set +a; npx playwright test --config e2e/playwright.config.mjs
+
+lint:
+	$(PYTHON) -m ruff check .
+	$(PYTHON) -m ruff format --check .
+	$(PYTHON) -m djlint templates --lint
+	$(PYTHON) -m djlint templates --check
+	npx eslint .
+
+audit:
+	$(PYTHON) -m pip_audit -r requirements.txt
+	npm audit --audit-level=high

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Home - CRM Sales Follow-ups{% endblock %}
+{% block header %}
+  <header class="app-header">
+    <p class="app-name">CRM Sales Follow-ups</p>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="{% url 'home' %}">Home</a></li>
+      </ul>
+    </nav>
+    <div x-data="logoutControl">
+      {% csrf_token %}
+      <button type="button" x-on:click="signOut" x-bind:disabled="busy">Sign out</button>
+      <p class="form-error" role="alert" x-show="error" x-text="error"></p>
+    </div>
+  </header>
+{% endblock %}
+{% block content %}
+  <h1>Welcome, {{ user.full_name }}</h1>
+  <p>Signed in as {{ user.get_role_display }}.</p>
+{% endblock %}

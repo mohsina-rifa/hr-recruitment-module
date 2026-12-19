@@ -28,3 +28,18 @@ aidlc/diagnostics/
 .aidlc/base-source-listing.tsv
 .claude/settings.local.json
 # END AI-DLC:gitignore
+
+# Project: secrets, local environment and generated output (team rule: never commit .env)
+.env
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+reports/
+staticfiles/
+static/vendor/
+test-results/
+playwright-report/
+.pytest_cache/
+.coverage
+htmlcov/

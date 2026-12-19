@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}CRM Sales Follow-ups{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <script type="module" src="{% static 'js/app.js' %}"></script>
+    <script defer src="{% static 'vendor/alpine.js' %}"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    {% block header %}{% endblock %}
+    <main id="main">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

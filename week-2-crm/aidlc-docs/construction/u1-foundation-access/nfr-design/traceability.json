@@ -1,0 +1,75 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-foundation-access",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR4.1",
+    "NFR5.1",
+    "NFR6.1",
+    "NFR7.1",
+    "NFR8.1",
+    "NFR9.1",
+    "NFR10.1",
+    "NFR11.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "N/A",
+      "target": "concurrency belongs to U2 and U3"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "security-design.md"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "security-design.md"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "N/A",
+      "target": "UTC storage is used by U3 and U4; U1 gives the Dhaka core"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "reliability-design.md"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "observability-design.md"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "N/A",
+      "target": "paging is designed in U2 and U4"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "N/A",
+      "target": "text handling is U1 functional; search in U2 and U4"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "performance-design.md"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "observability-design.md"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "security-design.md"
+    }
+  ],
+  "reverse": []
+}
