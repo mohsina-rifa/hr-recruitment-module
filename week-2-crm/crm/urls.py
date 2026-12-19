@@ -1,10 +1,14 @@
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView
 
-from accounts.urls import api_urlpatterns, page_urlpatterns
+from accounts.urls import api_urlpatterns as account_api_urlpatterns
+from accounts.urls import page_urlpatterns as account_page_urlpatterns
+from leads.urls import api_urlpatterns as lead_api_urlpatterns
+from leads.urls import page_urlpatterns as lead_page_urlpatterns
 
 urlpatterns = [
-    path("api/", include((api_urlpatterns, "api"))),
+    path("api/", include(([*account_api_urlpatterns, *lead_api_urlpatterns], "api"))),
     path("api/schema/", SpectacularAPIView.as_view(), name="api-schema"),
-    *page_urlpatterns,
+    *account_page_urlpatterns,
+    *lead_page_urlpatterns,
 ]

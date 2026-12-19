@@ -1,6 +1,6 @@
 # CRM Sales Follow-ups
 
-A follow-up tool for Acme Tees. Salespeople record and track planned calls for their own leads. A manager sees every lead, assigns and reassigns leads, and reviews team numbers. This repository holds the first delivered unit, U1 (foundation and access): the Django API and database, sign-in with roles, seed data, and the login screen.
+A follow-up tool for Acme Tees. Salespeople record and track planned calls for their own leads. A manager sees every lead, assigns and reassigns leads, and reviews team numbers. This repository holds the delivered units so far: U1 (foundation and access: the Django API and database, sign-in with roles, seed data, and the login screen) and U2 (leads and assignment: create, list, view and reassign leads, with a history entry for each change).
 
 Times are stored in UTC and shown in Dhaka time (UTC+6).
 
@@ -29,7 +29,17 @@ Then open http://localhost:8000/login/ and sign in with a seeded account:
 - Manager: `manager@example.test`, password from `SEED_MANAGER_PASSWORD` in `.env`.
 - Salesperson: `salesperson1@example.test`, password from `SEED_SALESPERSON_PASSWORD` in `.env`.
 
-The seed data loads once on first start and adds nothing on later starts.
+The seed data loads once on first start and adds nothing on later starts. It includes six made-up sample leads, spread over the three seeded salespeople, so the lead screens have something to show at once.
+
+### Lead screens (U2)
+
+After signing in, use the nav at the top:
+
+- **Leads** (`/leads/`): a salesperson sees only the leads they own; a manager sees every lead. Each row shows the lead name and the owner's name. The list shows 50 leads per page; use Previous page and Next page.
+- **Create lead** (`/leads/new/`, managers only): enter a lead name (up to 200 characters, Bangla or English) and choose one salesperson as the owner. A bad field is named beside the field. A salesperson is not offered this screen, and the server refuses a salesperson who calls it directly.
+- **Lead detail** (click a lead): shows the name, the owner's name and the created time in Dhaka time (UTC+6). A manager also sees **Reassign lead**: choose a different salesperson and press Reassign. Choosing the current owner or a manager is refused.
+
+Every screen works with the keyboard and at 375 px wide. Creating and reassigning a lead each write a history entry (CREATED, REASSIGNED); in this unit reassigning moves the lead only.
 
 The API schema is committed at `docs/api/openapi.yaml`. To regenerate it after an API change:
 
@@ -46,6 +56,12 @@ make test
 ```
 
 `make test` runs the API and unit tests with pytest (API line coverage must reach 80%), the screen tests with Vitest (web line coverage must reach 65%), and the browser tests with Playwright. Coverage reports are written to `reports/`.
+
+To run only the U2 (leads and assignment) tests, with no coverage floor for the partial run:
+
+```bash
+make test-u2
+```
 
 Other checks:
 

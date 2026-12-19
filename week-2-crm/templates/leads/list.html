@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Leads - CRM Sales Follow-ups{% endblock %}
+{% block header %}
+  {% include "partials/header.html" %}
+{% endblock %}
+{% block content %}
+  <h1>Leads</h1>
+  {% if user.is_manager %}
+    <p>
+      <a class="button-link"
+         href="{% url 'lead-create' %}"
+         data-testid="create-lead-link">Create lead</a>
+    </p>
+  {% endif %}
+  {% if leads %}
+    <ul class="lead-list" data-testid="lead-list">
+      {% for lead in leads %}
+        <li class="lead-item" data-testid="lead-item">
+          <a href="{% url 'lead-detail' lead.pk %}">{{ lead.name }}</a>
+          <span class="muted">Owner: {{ lead.owner.full_name }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p data-testid="no-leads">No leads to show.</p>
+  {% endif %}
+  <nav aria-label="Pages" class="pager">
+    {% if previous_page %}
+      <a href="?page={{ previous_page }}" data-testid="previous-page">Previous page</a>
+    {% endif %}
+    {% if next_page %}
+      <a href="?page={{ next_page }}" data-testid="next-page">Next page</a>
+    {% endif %}
+  </nav>
+{% endblock %}

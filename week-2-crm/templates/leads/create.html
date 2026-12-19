@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Create lead - CRM Sales Follow-ups{% endblock %}
+{% block header %}
+  {% include "partials/header.html" %}
+{% endblock %}
+{% block content %}
+  <section x-data="leadCreateForm" aria-labelledby="create-heading">
+    <h1 id="create-heading">Create lead</h1>
+    <form method="post" x-on:submit.prevent="submit" novalidate>
+      {% csrf_token %}
+      <div class="field">
+        <label for="lead-name">Lead name</label>
+        <input id="lead-name"
+               name="name"
+               type="text"
+               maxlength="200"
+               data-testid="lead-name"
+               x-model="name"
+               aria-describedby="name-error">
+        <p id="name-error"
+           class="field-error"
+           x-show="fieldErrors.name"
+           x-text="fieldErrors.name"></p>
+      </div>
+      <div class="field">
+        <label for="lead-owner">Owner</label>
+        <select id="lead-owner"
+                name="assignee"
+                data-testid="lead-owner"
+                x-model="assignee"
+                aria-describedby="assignee-error">
+          <option value="">Choose a salesperson</option>
+          {% for person in salespeople %}<option value="{{ person.pk }}">{{ person.full_name }}</option>{% endfor %}
+        </select>
+        <p id="assignee-error"
+           class="field-error"
+           x-show="fieldErrors.assignee"
+           x-text="fieldErrors.assignee"></p>
+      </div>
+      <p class="form-error" role="alert" x-show="error" x-text="error"></p>
+      <button type="submit"
+              data-testid="create-lead-submit"
+              x-bind:disabled="busy">Create lead</button>
+    </form>
+  </section>
+{% endblock %}

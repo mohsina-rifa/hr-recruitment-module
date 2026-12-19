@@ -1,0 +1,26 @@
+<header class="app-header">
+  <p class="app-name">CRM Sales Follow-ups</p>
+  <nav aria-label="Main">
+    <ul class="nav-list">
+      <li>
+        <a href="{% url 'home' %}">Home</a>
+      </li>
+      <li>
+        <a href="{% url 'lead-list' %}" data-testid="nav-leads">Leads</a>
+      </li>
+      {% if user.is_manager %}
+        <li>
+          <a href="{% url 'lead-create' %}" data-testid="nav-create-lead">Create lead</a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+  <div x-data="logoutControl">
+    {% csrf_token %}
+    <button type="button"
+            data-testid="sign-out"
+            x-on:click="signOut"
+            x-bind:disabled="busy">Sign out</button>
+    <p class="form-error" role="alert" x-show="error" x-text="error"></p>
+  </div>
+</header>

@@ -25,7 +25,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `${python} manage.py migrate --noinput && ${python} manage.py collectstatic --noinput && ${python} manage.py seed_users && ${python} manage.py runserver 127.0.0.1:${PORT} --noreload`,
+    command: `${python} manage.py migrate --noinput && ${python} manage.py collectstatic --noinput && ${python} manage.py seed_users && ${python} manage.py seed_leads && ${python} manage.py runserver 127.0.0.1:${PORT} --noreload`,
     cwd: projectRoot,
     url: `http://127.0.0.1:${PORT}/login/`,
     reuseExistingServer: false,

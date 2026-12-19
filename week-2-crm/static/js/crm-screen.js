@@ -9,6 +9,7 @@
 
 export const LOGIN_API = "/api/auth/login";
 export const LOGOUT_API = "/api/auth/logout";
+export const LEADS_API = "/api/leads";
 export const MISSING_CREDENTIALS_MESSAGE = "Enter your email and password.";
 export const CHECK_FIELDS_MESSAGE = "Check the fields below and try again.";
 export const GENERIC_ERROR_MESSAGE = "Something went wrong. Please try again.";
@@ -116,7 +117,96 @@ export function createLogoutController({ fetchImpl, csrfToken, onSignedOut }) {
   };
 }
 
-/** Register both controllers with an Alpine instance (CSP build: Alpine.data). */
+/** The owner choice is a select, so "" means nothing chosen and anything else is a user id. */
+function assigneeFrom(value) {
+  return value === "" || value === null ? null : Number(value);
+}
+
+/**
+ * Lead create form (US2.1). A 422 names each bad field and the screen shows each message
+ * beside its field. The server still refuses a salesperson (BR2.1); the form is only not offered.
+ */
+export function createLeadCreateController({ fetchImpl, csrfToken, onCreated }) {
+  return {
+    name: "",
+    assignee: "",
+    error: "",
+    fieldErrors: {},
+    busy: false,
+
+    async submit() {
+      this.error = "";
+      this.fieldErrors = {};
+      this.busy = true;
+      try {
+        const result = await postJson(
+          fetchImpl,
+          LEADS_API,
+          { name: this.name, assignee: assigneeFrom(this.assignee) },
+          csrfToken,
+        );
+        if (result.status === 201) {
+          onCreated(result.body);
+          return;
+        }
+        if (result.status === 422) {
+          this.fieldErrors = (result.body && result.body.error && result.body.error.fields) || {};
+          this.error = CHECK_FIELDS_MESSAGE;
+          return;
+        }
+        this.error = serverMessage(result.body, GENERIC_ERROR_MESSAGE);
+      } catch {
+        this.error = GENERIC_ERROR_MESSAGE;
+      } finally {
+        this.busy = false;
+      }
+    },
+  };
+}
+
+/** Reassign control on the lead detail (US2.3). On success the screen shows the new owner. */
+export function createReassignController({ fetchImpl, csrfToken, leadId, onReassigned }) {
+  return {
+    assignee: "",
+    message: "",
+    error: "",
+    fieldErrors: {},
+    busy: false,
+
+    async submit() {
+      this.error = "";
+      this.message = "";
+      this.fieldErrors = {};
+      this.busy = true;
+      try {
+        const result = await postJson(
+          fetchImpl,
+          `${LEADS_API}/${leadId}/reassign`,
+          { assignee: assigneeFrom(this.assignee) },
+          csrfToken,
+        );
+        if (result.status === 200) {
+          onReassigned(result.body);
+          this.message = `Lead reassigned to ${result.body.owner_name}.`;
+          this.assignee = "";
+          return;
+        }
+        if (result.status === 422) {
+          this.fieldErrors = (result.body && result.body.error && result.body.error.fields) || {};
+          this.error = CHECK_FIELDS_MESSAGE;
+          return;
+        }
+        this.error = serverMessage(result.body, GENERIC_ERROR_MESSAGE);
+      } catch {
+        this.error = GENERIC_ERROR_MESSAGE;
+      } finally {
+        this.busy = false;
+      }
+    },
+  };
+}
+
+/** Register the controllers with an Alpine instance (CSP build: Alpine.data). */
 export function registerCrmComponents(alpine, { fetchImpl, doc, navigate }) {
   alpine.data("loginForm", () =>
     createLoginController({
@@ -130,6 +220,23 @@ export function registerCrmComponents(alpine, { fetchImpl, doc, navigate }) {
       fetchImpl,
       csrfToken: csrfTokenFrom(doc),
       onSignedOut: () => navigate("/login/"),
+    }),
+  );
+  alpine.data("leadCreateForm", () =>
+    createLeadCreateController({
+      fetchImpl,
+      csrfToken: csrfTokenFrom(doc),
+      onCreated: (lead) => navigate(`/leads/${lead.id}/`),
+    }),
+  );
+  alpine.data("reassignControl", () =>
+    createReassignController({
+      fetchImpl,
+      csrfToken: csrfTokenFrom(doc),
+      leadId: doc.querySelector("[data-lead-id]").dataset.leadId,
+      onReassigned: (lead) => {
+        doc.querySelector("[data-owner-name]").textContent = lead.owner_name;
+      },
     }),
   );
 }

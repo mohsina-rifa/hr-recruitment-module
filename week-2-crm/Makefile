@@ -6,7 +6,7 @@ VENV ?= .venv
 PYTHON := $(VENV)/bin/python
 COMPOSE ?= docker compose
 
-.PHONY: install test test-u1 test-api test-screen test-e2e lint audit db-up
+.PHONY: install test test-u1 test-u2 test-api test-screen test-e2e lint audit db-up
 
 $(VENV)/bin/python:
 	$(PYTHON_BIN) -m venv $(VENV)
@@ -29,6 +29,12 @@ test: test-api test-screen test-e2e
 
 # U1 is the whole first Unit, so the unit-scoped run is the same suite as `test`.
 test-u1: test
+
+# U2 files only, so no coverage floor applies to this partial run; `make test` measures the floors.
+test-u2: db-up
+	set -a; . ./.env; set +a; $(PYTHON) -m pytest tests/unit/test_lead_rules.py \
+		tests/api/test_lead_model.py tests/api/test_leads_api.py tests/api/test_lead_seed.py
+	npx vitest run tests/screen/leads.test.mjs
 
 test-api: db-up
 	set -a; . ./.env; set +a; $(PYTHON) -m pytest tests/unit tests/api \

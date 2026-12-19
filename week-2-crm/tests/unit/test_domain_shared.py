@@ -44,8 +44,8 @@ def test_naive_time_is_refused():
         normalize_minute(datetime(2026, 12, 19, 10, 0))
 
 
-def test_lock_lead_has_no_body_yet():
-    with pytest.raises(NotImplementedError):
+def test_lock_lead_refuses_to_run_outside_a_transaction():
+    with pytest.raises(RuntimeError):
         lock_lead(1)
 
 

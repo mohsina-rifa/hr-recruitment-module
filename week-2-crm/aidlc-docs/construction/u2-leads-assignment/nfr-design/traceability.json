@@ -1,0 +1,18 @@
+{
+  "stage": "nfr-design",
+  "unit": "u2-leads-assignment",
+  "upstream_ids": ["NFR7.1", "NFR9.1", "NFR2.1", "NFR3.1", "NFR10.1", "NFR11.1", "NFR1.1", "NFR4.1", "NFR5.1", "NFR8.1"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "reliability-design.md" },
+    { "id": "NFR2.1", "status": "OK", "target": "security-design.md" },
+    { "id": "NFR3.1", "status": "OK", "target": "security-design.md" },
+    { "id": "NFR4.1", "status": "OK", "target": "reliability-design.md" },
+    { "id": "NFR5.1", "status": "OK", "target": "reliability-design.md" },
+    { "id": "NFR7.1", "status": "OK", "target": "performance-design.md" },
+    { "id": "NFR8.1", "status": "OK", "target": "reliability-design.md" },
+    { "id": "NFR9.1", "status": "OK", "target": "performance-design.md" },
+    { "id": "NFR10.1", "status": "OK", "target": "observability-design.md" },
+    { "id": "NFR11.1", "status": "OK", "target": "security-design.md" }
+  ],
+  "reverse": []
+}

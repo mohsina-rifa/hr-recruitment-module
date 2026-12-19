@@ -1,0 +1,32 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-leads-assignment",
+  "version": 1,
+  "writes": [
+    { "path": "leads/" },
+    { "path": "history/" },
+    { "path": "crm/paging.py" },
+    { "path": "crm/settings.py" },
+    { "path": "crm/urls.py" },
+    { "path": "domain_shared/locks.py" },
+    { "path": "static/js/crm-screen.js" },
+    { "path": "static/css/app.css" },
+    { "path": "templates/partials/" },
+    { "path": "templates/leads/" },
+    { "path": "templates/home.html" },
+    { "path": "compose.yaml" },
+    { "path": "Makefile" },
+    { "path": "pyproject.toml" },
+    { "path": "e2e/playwright.config.mjs" },
+    { "path": "e2e/leads.spec.mjs" },
+    { "path": "tests/unit/test_lead_rules.py" },
+    { "path": "tests/unit/test_domain_shared.py" },
+    { "path": "tests/api/test_lead_model.py" },
+    { "path": "tests/api/test_leads_api.py" },
+    { "path": "tests/api/test_lead_seed.py" },
+    { "path": "tests/screen/leads.test.mjs" },
+    { "path": "tests/screen/login.test.mjs" },
+    { "path": "docs/api/openapi.yaml" },
+    { "path": "README.md" }
+  ]
+}

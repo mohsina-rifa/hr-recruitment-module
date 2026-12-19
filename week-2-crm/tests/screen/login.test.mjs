@@ -176,7 +176,12 @@ describe("registration with Alpine", () => {
 
     expect(navigate).toHaveBeenCalledWith("/");
     expect(fetchImpl.mock.calls[0][1].headers["X-CSRFToken"]).toBe("csrf-from-form");
-    expect(Object.keys(registered)).toEqual(["loginForm", "logoutControl"]);
+    expect(Object.keys(registered)).toEqual([
+      "loginForm",
+      "logoutControl",
+      "leadCreateForm",
+      "reassignControl",
+    ]);
   });
 
   it("reads an empty token when the form has no CSRF field", () => {

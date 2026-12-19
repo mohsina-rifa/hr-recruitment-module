@@ -1,0 +1,37 @@
+{
+  "stage": "functional-design",
+  "unit": "u2-leads-assignment",
+  "upstream_ids": [
+    "AC2.1.1", "AC2.1.2", "AC2.1.3", "AC2.1.4", "AC2.1.5",
+    "AC2.2.1", "AC2.2.2", "AC2.2.3", "AC2.2.4", "AC2.2.5",
+    "AC2.3.1", "AC2.3.2", "AC2.3.3", "AC2.3.4", "AC2.3.5",
+    "AC2.4.1", "AC2.4.2", "AC2.4.3", "AC2.4.4", "AC2.4.5"
+  ],
+  "coverage": [
+    { "id": "AC2.1.1", "status": "OK", "target": "BR2.3, BR2.4" },
+    { "id": "AC2.1.2", "status": "OK", "target": "BR2.3" },
+    { "id": "AC2.1.3", "status": "OK", "target": "BR2.3, BR2.5" },
+    { "id": "AC2.1.4", "status": "OK", "target": "BR2.6" },
+    { "id": "AC2.1.5", "status": "OK", "target": "BR2.7" },
+    { "id": "AC2.2.1", "status": "OK", "target": "BR2.1" },
+    { "id": "AC2.2.2", "status": "OK", "target": "BR2.1" },
+    { "id": "AC2.2.3", "status": "OK", "target": "BR2.2" },
+    { "id": "AC2.2.4", "status": "OK", "target": "BR2.1" },
+    { "id": "AC2.2.5", "status": "OK", "target": "BR2.1" },
+    { "id": "AC2.3.1", "status": "OK", "target": "BR2.10" },
+    { "id": "AC2.3.2", "status": "OK", "target": "BR2.9" },
+    { "id": "AC2.3.3", "status": "OK", "target": "BR2.10" },
+    { "id": "AC2.3.4", "status": "OK", "target": "BR2.4" },
+    { "id": "AC2.3.5", "status": "OK", "target": "BR2.11" },
+    { "id": "AC2.4.1", "status": "OK", "target": "BR2.12" },
+    { "id": "AC2.4.2", "status": "OK", "target": "BR2.12" },
+    { "id": "AC2.4.3", "status": "OK", "target": "BR2.13" },
+    { "id": "AC2.4.4", "status": "OK", "target": "BR2.12" },
+    { "id": "AC2.4.5", "status": "OK", "target": "BR2.12" }
+  ],
+  "reverse": [
+    { "id": "BR2.8", "status": "N/A", "target": "FR5.3 role rule: only a manager reassigns (403); no acceptance criterion names it" },
+    { "id": "BR2.4", "status": "N/A", "target": "also serves GET /api/salespeople (contract C2 owner choice, manager only): it lists only users with role SALESPERSON, supporting AC2.1.1" },
+    { "id": "BR2.14", "status": "N/A", "target": "NFR7.1 paging rule for the lead list; no acceptance criterion of Epic 2 names it" }
+  ]
+}

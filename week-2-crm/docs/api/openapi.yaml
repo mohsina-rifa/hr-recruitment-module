@@ -56,6 +56,185 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: CSRF token missing or wrong for a signed-in request.
+  /api/leads:
+    get:
+      operationId: leads_list
+      parameters:
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: Starts at 1.
+      tags:
+      - leads
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeadPage'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not signed in.
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad page value; the error names page.
+    post:
+      operationId: leads_create
+      tags:
+      - leads
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeadIn'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lead'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not signed in.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not a manager; no lead is created.
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Missing or bad field; the error names each one.
+  /api/leads/{lead_id}:
+    get:
+      operationId: leads_detail
+      parameters:
+      - in: path
+        name: lead_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - leads
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lead'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not signed in.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: No such lead, or not owned by this salesperson.
+  /api/leads/{lead_id}/reassign:
+    post:
+      operationId: leads_reassign_create
+      parameters:
+      - in: path
+        name: lead_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - leads
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReassignIn'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lead'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not signed in.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not a manager.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: No such lead.
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The new owner is the current owner, a manager or not valid.
+  /api/salespeople:
+    get:
+      operationId: salespeople_list
+      tags:
+      - salespeople
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Salesperson'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not signed in.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not a manager.
 components:
   schemas:
     ErrorDetail:
@@ -79,6 +258,60 @@ components:
           $ref: '#/components/schemas/ErrorDetail'
       required:
       - error
+    Lead:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        owner_id:
+          type: integer
+        owner_name:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - created_at
+      - id
+      - name
+      - owner_id
+      - owner_name
+    LeadIn:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 200
+          minLength: 1
+        assignee:
+          type: integer
+          description: Salesperson who owns the lead.
+      required:
+      - assignee
+      - name
+    LeadPage:
+      type: object
+      properties:
+        count:
+          type: integer
+          minimum: 0
+        page:
+          type: integer
+          minimum: 1
+        page_size:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Lead'
+      required:
+      - count
+      - page
+      - page_size
+      - results
     LoginRequest:
       type: object
       properties:
@@ -105,6 +338,13 @@ components:
       - full_name
       - id
       - role
+    ReassignIn:
+      type: object
+      properties:
+        assignee:
+          type: integer
+      required:
+      - assignee
     RoleEnum:
       enum:
       - MANAGER
@@ -113,6 +353,16 @@ components:
       description: |-
         * `MANAGER` - Manager
         * `SALESPERSON` - Salesperson
+    Salesperson:
+      type: object
+      properties:
+        id:
+          type: integer
+        full_name:
+          type: string
+      required:
+      - full_name
+      - id
   securitySchemes:
     sessionCookie:
       type: apiKey

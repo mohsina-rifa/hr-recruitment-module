@@ -26,7 +26,7 @@ testpaths = ["tests/unit", "tests/api"]
 addopts = "-ra --strict-markers"
 
 [tool.coverage.run]
-source = ["accounts", "crm", "domain_shared"]
+source = ["accounts", "crm", "domain_shared", "leads", "history"]
 omit = ["*/migrations/*", "*/management/*"]
 
 [tool.coverage.report]

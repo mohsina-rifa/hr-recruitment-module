@@ -114,3 +114,45 @@ button:disabled {
     padding: 0.75rem;
   }
 }
+
+.field select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.lead-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lead-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.button-link {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  color: #ffffff;
+  background: var(--accent);
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.pager {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
