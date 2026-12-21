@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "leads",
     "history",
     "followups",
+    "team",
 ]
 
 MIDDLEWARE = [

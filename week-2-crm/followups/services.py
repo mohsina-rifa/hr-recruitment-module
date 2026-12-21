@@ -73,6 +73,9 @@ def _lock_lead_or_404(lead_id: int) -> None:
 
 def _lock_and_read(follow_up_id: int, actor_id: int) -> FollowUp:
     """Lock the lead, then the owner's PLANNED rows, then re-read the follow-up under the lock."""
+    # The unlocked read of lead_id is safe: the follow_up guard trigger (BR5.12, migration 0002)
+    # refuses any change to lead_id on every row, so the lead that is locked below is the lead
+    # this row belongs to, whatever happens while this request waits for the lock (BR5.13).
     current = FollowUp.objects.filter(pk=follow_up_id).first()
     if current is None:
         raise NotFound()

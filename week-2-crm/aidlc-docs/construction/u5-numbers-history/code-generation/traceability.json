@@ -1,0 +1,424 @@
+{
+  "stage": "code-generation",
+  "unit": "u5-numbers-history",
+  "upstream_ids": [
+    "AC4.3.5",
+    "AC5.1.1",
+    "AC5.1.2",
+    "AC5.1.3",
+    "AC5.1.4",
+    "AC5.1.5",
+    "AC5.2.1",
+    "AC5.2.2",
+    "AC5.2.3",
+    "AC5.2.4",
+    "AC5.2.5",
+    "AC5.3.1",
+    "AC5.3.2",
+    "AC5.3.3",
+    "AC5.3.4",
+    "AC5.3.5",
+    "AC5.4.1",
+    "AC5.4.2",
+    "AC5.4.3",
+    "AC5.4.4",
+    "AC5.4.5",
+    "BR3.10",
+    "BR3.14",
+    "BR3.15",
+    "BR4.2",
+    "BR4.10",
+    "BR5.1",
+    "BR5.2",
+    "BR5.3",
+    "BR5.4",
+    "BR5.5",
+    "BR5.6",
+    "BR5.7",
+    "BR5.8",
+    "BR5.9",
+    "BR5.10",
+    "BR5.11",
+    "BR5.12",
+    "BR5.13",
+    "BR5.14",
+    "NFR1.1",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR4.1",
+    "NFR5.1",
+    "NFR6.1",
+    "NFR7.1",
+    "NFR8.1",
+    "NFR9.1",
+    "NFR10.1",
+    "NFR11.1",
+    "P5.1",
+    "P5.2",
+    "P5.3",
+    "R5.1",
+    "R5.2",
+    "R5.3",
+    "R5.4",
+    "R5.5",
+    "R5.6",
+    "R5.7",
+    "S5.1",
+    "S5.2",
+    "S5.3",
+    "S5.4",
+    "S5.5",
+    "S5.6",
+    "S5.7"
+  ],
+  "coverage": [
+    {
+      "id": "AC4.3.5",
+      "status": "OK",
+      "target": "history/services.py"
+    },
+    {
+      "id": "AC5.1.1",
+      "status": "OK",
+      "target": "team/services.py"
+    },
+    {
+      "id": "AC5.1.2",
+      "status": "OK",
+      "target": "team/services.py"
+    },
+    {
+      "id": "AC5.1.3",
+      "status": "OK",
+      "target": "team/views.py"
+    },
+    {
+      "id": "AC5.1.4",
+      "status": "OK",
+      "target": "team/services.py"
+    },
+    {
+      "id": "AC5.1.5",
+      "status": "OK",
+      "target": "team/services.py"
+    },
+    {
+      "id": "AC5.2.1",
+      "status": "OK",
+      "target": "domain_shared/time_core.py"
+    },
+    {
+      "id": "AC5.2.2",
+      "status": "OK",
+      "target": "team/services.py"
+    },
+    {
+      "id": "AC5.2.3",
+      "status": "OK",
+      "target": "team/services.py"
+    },
+    {
+      "id": "AC5.2.4",
+      "status": "OK",
+      "target": "domain_shared/time_core.py"
+    },
+    {
+      "id": "AC5.2.5",
+      "status": "OK",
+      "target": "team/services.py"
+    },
+    {
+      "id": "AC5.3.1",
+      "status": "OK",
+      "target": "history/services.py"
+    },
+    {
+      "id": "AC5.3.2",
+      "status": "OK",
+      "target": "history/rules.py"
+    },
+    {
+      "id": "AC5.3.3",
+      "status": "OK",
+      "target": "history/rules.py"
+    },
+    {
+      "id": "AC5.3.4",
+      "status": "OK",
+      "target": "history/rules.py"
+    },
+    {
+      "id": "AC5.3.5",
+      "status": "OK",
+      "target": "history/views.py"
+    },
+    {
+      "id": "AC5.4.1",
+      "status": "OK",
+      "target": "history/urls.py"
+    },
+    {
+      "id": "AC5.4.2",
+      "status": "OK",
+      "target": "history/urls.py"
+    },
+    {
+      "id": "AC5.4.3",
+      "status": "OK",
+      "target": "history/migrations/0003_lead_event_append_only.py"
+    },
+    {
+      "id": "AC5.4.4",
+      "status": "OK",
+      "target": "history/migrations/0003_lead_event_append_only.py"
+    },
+    {
+      "id": "AC5.4.5",
+      "status": "OK",
+      "target": "history/services.py"
+    },
+    {
+      "id": "P5.1",
+      "status": "OK",
+      "target": "team/services.py"
+    },
+    {
+      "id": "P5.2",
+      "status": "OK",
+      "target": "history/services.py"
+    },
+    {
+      "id": "P5.3",
+      "status": "OK",
+      "target": "templates/team/team.html"
+    },
+    {
+      "id": "R5.1",
+      "status": "OK",
+      "target": "domain_shared/time_core.py"
+    },
+    {
+      "id": "R5.2",
+      "status": "OK",
+      "target": "domain_shared/time_core.py"
+    },
+    {
+      "id": "R5.3",
+      "status": "OK",
+      "target": "team/services.py"
+    },
+    {
+      "id": "R5.4",
+      "status": "OK",
+      "target": "history/services.py"
+    },
+    {
+      "id": "R5.5",
+      "status": "OK",
+      "target": "history/migrations/0003_lead_event_append_only.py"
+    },
+    {
+      "id": "R5.6",
+      "status": "OK",
+      "target": "team/services.py"
+    },
+    {
+      "id": "R5.7",
+      "status": "OK",
+      "target": "team/services.py"
+    },
+    {
+      "id": "S5.1",
+      "status": "OK",
+      "target": "team/views.py"
+    },
+    {
+      "id": "S5.2",
+      "status": "OK",
+      "target": "history/views.py"
+    },
+    {
+      "id": "S5.3",
+      "status": "OK",
+      "target": "crm/paging.py"
+    },
+    {
+      "id": "S5.4",
+      "status": "OK",
+      "target": "history/urls.py"
+    },
+    {
+      "id": "S5.5",
+      "status": "OK",
+      "target": "followups/migrations/0002_guard_lead_and_terminal_rows.py"
+    },
+    {
+      "id": "S5.6",
+      "status": "OK",
+      "target": "history/views.py"
+    },
+    {
+      "id": "S5.7",
+      "status": "N/A",
+      "target": "leads/management/commands/seed_leads.py",
+      "reason": "no change in U5; the seed data file is unchanged and holds no secret"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "followups/services.py"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "team/views.py"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "crm/paging.py"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "domain_shared/time_core.py"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "history/migrations/0003_lead_event_append_only.py"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "pyproject.toml"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "crm/paging.py"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "team/services.py"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "templates/history/history.html"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "history/views.py"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "N/A",
+      "target": "code-summary.md",
+      "reason": "no change in U5; no secret is added (see code-summary.md compliance checks)"
+    },
+    {
+      "id": "BR5.1",
+      "status": "OK",
+      "target": "team/views.py"
+    },
+    {
+      "id": "BR5.2",
+      "status": "OK",
+      "target": "team/services.py"
+    },
+    {
+      "id": "BR5.3",
+      "status": "OK",
+      "target": "team/services.py"
+    },
+    {
+      "id": "BR5.4",
+      "status": "OK",
+      "target": "domain_shared/time_core.py"
+    },
+    {
+      "id": "BR5.5",
+      "status": "OK",
+      "target": "team/services.py"
+    },
+    {
+      "id": "BR5.6",
+      "status": "OK",
+      "target": "team/services.py"
+    },
+    {
+      "id": "BR5.7",
+      "status": "OK",
+      "target": "history/views.py"
+    },
+    {
+      "id": "BR5.8",
+      "status": "OK",
+      "target": "history/services.py"
+    },
+    {
+      "id": "BR5.9",
+      "status": "OK",
+      "target": "history/rules.py"
+    },
+    {
+      "id": "BR5.10",
+      "status": "OK",
+      "target": "history/urls.py"
+    },
+    {
+      "id": "BR5.11",
+      "status": "OK",
+      "target": "history/migrations/0003_lead_event_append_only.py"
+    },
+    {
+      "id": "BR5.12",
+      "status": "OK",
+      "target": "followups/migrations/0002_guard_lead_and_terminal_rows.py"
+    },
+    {
+      "id": "BR5.13",
+      "status": "OK",
+      "target": "followups/services.py"
+    },
+    {
+      "id": "BR5.14",
+      "status": "OK",
+      "target": "history/services.py"
+    },
+    {
+      "id": "BR3.10",
+      "status": "N/A",
+      "target": "followups/migrations/0002_guard_lead_and_terminal_rows.py",
+      "reason": "U3 terminal-lock rule; extended by BR5.12 in followups/migrations/0002_guard_lead_and_terminal_rows.py"
+    },
+    {
+      "id": "BR3.14",
+      "status": "N/A",
+      "target": "team/services.py",
+      "reason": "U3 completion-owner rule; relied on by BR5.5 in team/services.py, no U5 code change"
+    },
+    {
+      "id": "BR3.15",
+      "status": "N/A",
+      "target": "history/services.py",
+      "reason": "U3 one-event-per-action rule; relied on by BR5.14, no U5 code change"
+    },
+    {
+      "id": "BR4.2",
+      "status": "N/A",
+      "target": "domain_shared/time_core.py",
+      "reason": "U4 Dhaka-day rule; relied on by BR5.3 through domain_shared/time_core.py dhaka_day_bounds, no U5 change"
+    },
+    {
+      "id": "BR4.10",
+      "status": "N/A",
+      "target": "domain_shared/time_core.py",
+      "reason": "U4 Dhaka display rule; relied on by BR5.9 through domain_shared/time_core.py dhaka_label, no U5 change"
+    }
+  ],
+  "reverse": []
+}

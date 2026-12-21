@@ -1,0 +1,74 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u5-numbers-history",
+  "upstream_ids": [
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR7",
+    "NFR8",
+    "NFR9",
+    "NFR10",
+    "NFR11"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "nfr-requirements/scalability-requirements.md"
+    },
+    {
+      "id": "NFR2",
+      "status": "OK",
+      "target": "nfr-requirements/security-requirements.md"
+    },
+    {
+      "id": "NFR3",
+      "status": "OK",
+      "target": "nfr-requirements/reliability-requirements.md"
+    },
+    {
+      "id": "NFR4",
+      "status": "OK",
+      "target": "nfr-requirements/reliability-requirements.md"
+    },
+    {
+      "id": "NFR5",
+      "status": "OK",
+      "target": "nfr-requirements/observability-requirements.md"
+    },
+    {
+      "id": "NFR6",
+      "status": "OK",
+      "target": "nfr-requirements/observability-requirements.md"
+    },
+    {
+      "id": "NFR7",
+      "status": "OK",
+      "target": "nfr-requirements/performance-requirements.md"
+    },
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "nfr-requirements/reliability-requirements.md"
+    },
+    {
+      "id": "NFR9",
+      "status": "OK",
+      "target": "nfr-requirements/performance-requirements.md"
+    },
+    {
+      "id": "NFR10",
+      "status": "OK",
+      "target": "nfr-requirements/observability-requirements.md"
+    },
+    {
+      "id": "NFR11",
+      "status": "OK",
+      "target": "nfr-requirements/security-requirements.md"
+    }
+  ]
+}

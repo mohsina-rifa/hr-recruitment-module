@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Team - CRM Sales Follow-ups{% endblock %}
+{% block header %}
+  {% include "partials/header.html" %}
+{% endblock %}
+{% block content %}
+  <h1>Team</h1>
+  <p data-testid="team-dhaka-date">Dhaka date today: {{ team.dhaka_today }} (Dhaka time)</p>
+  <p data-testid="team-week-window">
+    Week: {{ team.week.start }} to {{ team.week.end }} (Dhaka time)
+  </p>
+  <section aria-labelledby="team-heading" data-testid="team-list">
+    <h2 id="team-heading">Salespeople</h2>
+    {% if team.results %}
+      <ul class="follow-up-list" data-testid="team-rows">
+        {% for person in team.results %}
+          <li data-testid="team-row">
+            <p>
+              <strong data-testid="team-name">{{ person.name }}</strong>
+            </p>
+            <p>
+              Overdue follow-ups: <span data-testid="team-overdue">{{ person.overdue }}</span>
+            </p>
+            <p>
+              Done this week: <span data-testid="team-done-this-week">{{ person.done_this_week }}</span>
+            </p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p data-testid="team-empty">No salespeople yet.</p>
+    {% endif %}
+  </section>
+  <nav aria-label="Pages">
+    {% if previous_page %}
+      <a href="?page={{ previous_page }}" data-testid="team-previous">Previous page</a>
+    {% endif %}
+    {% if next_page %}
+      <a href="?page={{ next_page }}" data-testid="team-next">Next page</a>
+    {% endif %}
+  </nav>
+{% endblock %}

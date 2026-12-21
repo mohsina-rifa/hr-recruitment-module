@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}History - {{ lead.name }} - CRM Sales Follow-ups{% endblock %}
+{% block header %}
+  {% include "partials/header.html" %}
+{% endblock %}
+{% block content %}
+  <h1 data-testid="history-heading">History: {{ lead.name }}</h1>
+  <p><a href="{% url 'lead-detail' lead.pk %}"
+        data-testid="history-back-to-lead">Back to the lead</a></p>
+  {% if history.results %}
+    <ol class="follow-up-list" data-testid="history-entries">
+      {% for entry in history.results %}
+        <li data-testid="history-entry" data-event-type="{{ entry.event_type }}">
+          <p>
+            <strong data-testid="history-event-type">{{ entry.event_type }}</strong>
+            by <span data-testid="history-actor">{{ entry.actor_name }}</span>
+          </p>
+          <p data-testid="history-time">{{ entry.occurred_dhaka }}</p>
+          <ul>
+            {% for key, value in entry.facts.items %}
+              <li data-testid="history-fact">{{ key }}: {{ value }}</li>
+            {% endfor %}
+          </ul>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p data-testid="history-empty">No history yet.</p>
+  {% endif %}
+  <nav aria-label="Pages">
+    {% if previous_page %}
+      <a href="?page={{ previous_page }}" data-testid="history-previous">Previous page</a>
+    {% endif %}
+    {% if next_page %}
+      <a href="?page={{ next_page }}" data-testid="history-next">Next page</a>
+    {% endif %}
+  </nav>
+{% endblock %}

@@ -6,7 +6,7 @@ VENV ?= .venv
 PYTHON := $(VENV)/bin/python
 COMPOSE ?= docker compose
 
-.PHONY: install test test-u1 test-u2 test-u3 test-u4 test-api test-screen test-e2e lint audit db-up
+.PHONY: install test test-u1 test-u2 test-u3 test-u4 test-u5 test-api test-screen test-e2e lint audit db-up
 
 $(VENV)/bin/python:
 	$(PYTHON_BIN) -m venv $(VENV)
@@ -49,6 +49,14 @@ test-u4: db-up
 	set -a; . ./.env; set +a; $(PYTHON) -m pytest tests/unit/test_worklist_rules.py \
 		tests/api/test_worklist_api.py
 	npx vitest run tests/screen/worklist.test.mjs
+
+# U5 files only: the team and history rules, database triggers, API tests and the two screen
+# tests. The coverage floors are measured by `make test`, not here. U5 adds no Compose service.
+test-u5: db-up
+	set -a; . ./.env; set +a; $(PYTHON) -m pytest tests/unit/test_team_rules.py \
+		tests/unit/test_history_rules.py tests/db/test_history_triggers.py \
+		tests/api/test_team_api.py tests/api/test_history_api.py tests/api/test_history_pages.py
+	npx vitest run tests/screen/team.test.mjs tests/screen/history.test.mjs
 
 test-api: db-up
 	set -a; . ./.env; set +a; $(PYTHON) -m pytest tests/unit tests/api tests/db \

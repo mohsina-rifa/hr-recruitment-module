@@ -1,0 +1,134 @@
+{
+  "stage": "nfr-design",
+  "unit": "u5-numbers-history",
+  "upstream_ids": [
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR7",
+    "NFR8",
+    "NFR9",
+    "NFR10",
+    "NFR11",
+    "NFR7.1",
+    "NFR9.1",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR10.1",
+    "NFR11.1",
+    "NFR1.1",
+    "NFR4.1",
+    "NFR5.1",
+    "NFR8.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "nfr-design/scalability-design.md"
+    },
+    {
+      "id": "NFR2",
+      "status": "OK",
+      "target": "nfr-design/security-design.md"
+    },
+    {
+      "id": "NFR3",
+      "status": "OK",
+      "target": "nfr-design/reliability-design.md"
+    },
+    {
+      "id": "NFR4",
+      "status": "OK",
+      "target": "nfr-design/reliability-design.md"
+    },
+    {
+      "id": "NFR5",
+      "status": "OK",
+      "target": "nfr-design/observability-design.md"
+    },
+    {
+      "id": "NFR6",
+      "status": "OK",
+      "target": "nfr-design/observability-design.md"
+    },
+    {
+      "id": "NFR7",
+      "status": "OK",
+      "target": "nfr-design/performance-design.md"
+    },
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "nfr-design/reliability-design.md"
+    },
+    {
+      "id": "NFR9",
+      "status": "OK",
+      "target": "nfr-design/performance-design.md"
+    },
+    {
+      "id": "NFR10",
+      "status": "OK",
+      "target": "nfr-design/observability-design.md"
+    },
+    {
+      "id": "NFR11",
+      "status": "OK",
+      "target": "nfr-design/security-design.md"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "nfr-design/performance-design.md"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "nfr-design/performance-design.md"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "nfr-design/security-design.md"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "nfr-design/reliability-design.md"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "nfr-design/observability-design.md"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "nfr-design/security-design.md"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "nfr-design/scalability-design.md"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "nfr-design/reliability-design.md"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "nfr-design/observability-design.md"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "nfr-design/reliability-design.md"
+    }
+  ]
+}

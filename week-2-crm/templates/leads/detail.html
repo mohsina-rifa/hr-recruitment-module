@@ -44,5 +44,7 @@
       </form>
     </section>
   {% endif %}
+  <p><a href="{% url 'lead-history-page' lead.pk %}"
+        data-testid="lead-history-link">View history</a></p>
   {% include "followups/section.html" %}
 {% endblock %}

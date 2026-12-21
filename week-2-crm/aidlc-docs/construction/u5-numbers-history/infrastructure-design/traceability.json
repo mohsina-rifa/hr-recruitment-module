@@ -1,0 +1,81 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u5-numbers-history",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR4.1",
+    "NFR5.1",
+    "NFR6.1",
+    "NFR7.1",
+    "NFR8.1",
+    "NFR9.1",
+    "NFR10.1",
+    "NFR11.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "N/A",
+      "target": "nfr-design/scalability-design.md",
+      "reason": "one insert per action in the action's transaction; no lock added (nfr-design/scalability-design.md)"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "infrastructure-specification.md"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "N/A",
+      "target": "nfr-design/security-design.md",
+      "reason": "input checks are application code (nfr-design/security-design.md)"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "N/A",
+      "target": "nfr-design/reliability-design.md",
+      "reason": "time display and window are application code (nfr-design/reliability-design.md)"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "infrastructure-specification.md"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "monitoring-design.md"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "N/A",
+      "target": "nfr-design/performance-design.md",
+      "reason": "paging is application code (nfr-design/performance-design.md)"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "N/A",
+      "target": "nfr-design/reliability-design.md",
+      "reason": "name display is application code (nfr-design/reliability-design.md)"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "N/A",
+      "target": "nfr-design/performance-design.md",
+      "reason": "screen layout is application code (nfr-design/performance-design.md)"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "monitoring-design.md"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "N/A",
+      "target": "nfr-design/security-design.md",
+      "reason": "seed text is application code (nfr-design/security-design.md)"
+    }
+  ]
+}

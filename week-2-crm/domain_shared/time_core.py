@@ -31,6 +31,19 @@ def dhaka_day_bounds(day: date) -> tuple[datetime, datetime]:
     return start, end
 
 
+def week_window(today: date) -> tuple[datetime, datetime]:
+    """The UTC range [start, end) of the Dhaka week that holds `today` (BR5.4).
+
+    The week starts at the most recent Sunday 00:00 Dhaka and ends at the following Sunday
+    00:00 Dhaka. Every day counts, including Saturday. Python's weekday() gives Monday as 0
+    and Sunday as 6, so the offset to the last Sunday is (weekday + 1) modulo 7.
+    """
+    days_since_sunday = (today.weekday() + 1) % 7
+    start_day = today - timedelta(days=days_since_sunday)
+    end_day = start_day + timedelta(days=7)
+    return dhaka_to_utc_minute(start_day, time(0, 0)), dhaka_to_utc_minute(end_day, time(0, 0))
+
+
 def dhaka_label(moment: datetime) -> str:
     """A time shown on a screen, with its zone label: YYYY-MM-DD HH:MM Dhaka time (BR4.10)."""
     return f"{dhaka_wall_clock(moment)} Dhaka time"
