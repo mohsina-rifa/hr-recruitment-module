@@ -14,6 +14,7 @@ from crm.paging import PAGE_SIZE, paginate
 from domain_shared.time_core import normalize_minute
 from followups.pages import follow_up_rows
 from leads import queries
+from leads.rules import search_error
 
 
 def dhaka_text(moment) -> str:
@@ -25,14 +26,18 @@ def lead_list_page(request):
     user = current_user(request)
     if user is None:
         return redirect("login")
+    search = (request.GET.get("q") or "").strip()
+    if search_error(search):
+        search = ""
     try:
-        page = paginate(queries.visible_leads(user), request.GET.get("page"))
+        page = paginate(queries.visible_leads(user, search or None), request.GET.get("page"))
     except ApiError:
-        page = paginate(queries.visible_leads(user), None)
+        page = paginate(queries.visible_leads(user, search or None), None)
     has_next = page["page"] * PAGE_SIZE < page["count"]
     context = {
         "user": user,
         "leads": page["results"],
+        "search": search,
         "page": page["page"],
         "previous_page": page["page"] - 1 if page["page"] > 1 else None,
         "next_page": page["page"] + 1 if has_next else None,

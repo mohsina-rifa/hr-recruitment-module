@@ -499,3 +499,143 @@ def test_lead_list_page_pages_by_50_and_ignores_a_bad_page(manager_client, sales
 @override_settings(DEBUG=False)
 def test_lead_detail_page_for_a_missing_lead_returns_404(manager_client):
     assert manager_client.get("/leads/999999/").status_code == 404
+
+
+# --- search (AC1.5.5, NFR8): lead names and follow-up notes, Bangla and English ---------------
+
+BANGLA_NOTE = "ক্রেতা বলেছেন নমুনা চাই"
+
+
+_NOTE_SLOTS = iter(range(10_000))
+
+
+def make_note(lead, owner, note):
+    """A PLANNED follow-up with a note; each call takes a fresh slot so no two clash."""
+    from datetime import UTC, datetime, timedelta
+
+    from followups.models import FollowUp
+
+    slot = next(_NOTE_SLOTS)
+    return FollowUp.objects.create(
+        lead=lead,
+        owner=owner,
+        kind="CALL",
+        status="PLANNED",
+        scheduled_at=datetime.now(UTC) + timedelta(days=400, minutes=slot),
+        note=note,
+    )
+
+
+def names_in(response):
+    return [row["name"] for row in response.json()["results"]]
+
+
+def test_ac1_5_5_a_bangla_note_is_found_by_search_and_its_lead_is_listed(sales_client, salesperson):
+    lead = make_lead(salesperson, name="Sample Fashion House")
+    make_note(lead, salesperson, BANGLA_NOTE)
+    make_lead(salesperson, name="Other Buyer")
+    response = sales_client.get("/api/leads", {"q": "নমুনা"})
+    assert response.status_code == 200
+    assert names_in(response) == ["Sample Fashion House"]
+
+
+def test_nfr8_a_bangla_lead_name_is_found_by_search(sales_client, salesperson):
+    make_lead(salesperson, name=BANGLA_NAME)
+    make_lead(salesperson, name="Acme Tees Buyer")
+    response = sales_client.get("/api/leads", {"q": "ফ্যাশন"})
+    assert response.status_code == 200
+    assert names_in(response) == [BANGLA_NAME]
+
+
+def test_ac1_5_5_an_english_note_is_found_regardless_of_case(sales_client, salesperson):
+    lead = make_lead(salesperson, name="Acme Tees Buyer")
+    make_note(lead, salesperson, "Wants a SAMPLE of the autumn range")
+    response = sales_client.get("/api/leads", {"q": "sample"})
+    assert response.status_code == 200
+    assert names_in(response) == ["Acme Tees Buyer"]
+
+
+def test_a_lead_with_two_matching_notes_is_listed_once(sales_client, salesperson):
+    lead = make_lead(salesperson, name="Acme Tees Buyer")
+    make_note(lead, salesperson, "sample one")
+    make_note(lead, salesperson, "sample two")
+    response = sales_client.get("/api/leads", {"q": "sample"})
+    assert names_in(response) == ["Acme Tees Buyer"]
+
+
+def test_a_search_with_no_match_lists_no_leads(sales_client, salesperson):
+    make_lead(salesperson, name="Acme Tees Buyer")
+    response = sales_client.get("/api/leads", {"q": "zzz-no-such-text"})
+    assert response.status_code == 200
+    assert response.json()["count"] == 0
+    assert response.json()["results"] == []
+
+
+def test_a_salesperson_search_never_returns_another_salespersons_lead(
+    sales_client, salesperson, other_salesperson
+):
+    make_lead(salesperson, name="Shared Keyword Mine")
+    make_lead(other_salesperson, name="Shared Keyword Theirs")
+    response = sales_client.get("/api/leads", {"q": "shared keyword"})
+    assert names_in(response) == ["Shared Keyword Mine"]
+
+
+def test_a_manager_search_finds_leads_of_every_salesperson(
+    manager_client, salesperson, other_salesperson
+):
+    make_lead(salesperson, name="Shared Keyword Mine")
+    make_lead(other_salesperson, name="Shared Keyword Theirs")
+    response = manager_client.get("/api/leads", {"q": "shared keyword"})
+    assert sorted(names_in(response)) == ["Shared Keyword Mine", "Shared Keyword Theirs"]
+
+
+def test_a_search_is_paged_fifty_per_page_in_id_order(sales_client, salesperson):
+    for index in range(60):
+        make_lead(salesperson, name=f"Paged Match {index:02d}")
+    first = sales_client.get("/api/leads", {"q": "paged match", "page": 1}).json()
+    second = sales_client.get("/api/leads", {"q": "paged match", "page": 2}).json()
+    assert (first["count"], len(first["results"]), len(second["results"])) == (60, 50, 10)
+    assert (
+        names_in(sales_client.get("/api/leads", {"q": "paged match", "page": 2}))[0]
+        == "Paged Match 50"
+    )
+
+
+def test_a_blank_search_lists_every_lead_as_before(sales_client, salesperson):
+    make_lead(salesperson, name="Acme Tees Buyer")
+    make_lead(salesperson, name="Second Buyer")
+    response = sales_client.get("/api/leads", {"q": "   "})
+    assert response.status_code == 200
+    assert response.json()["count"] == 2
+
+
+def test_a_search_over_200_characters_returns_422_naming_q(sales_client, salesperson):
+    make_lead(salesperson, name="Acme Tees Buyer")
+    response = sales_client.get("/api/leads", {"q": "x" * 201})
+    assert response.status_code == 422
+    error = response.json()["error"]
+    assert error["code"] == "validation_error"
+    assert list(error["fields"]) == ["q"]
+
+
+def test_a_search_of_exactly_200_characters_is_accepted(sales_client, salesperson):
+    response = sales_client.get("/api/leads", {"q": "x" * 200})
+    assert response.status_code == 200
+
+
+def test_a_search_without_signing_in_returns_401(client, salesperson):
+    response = client.get("/api/leads", {"q": "anything"})
+    assert response.status_code == 401
+
+
+def test_the_lead_list_page_search_filters_and_keeps_the_text_in_the_box(
+    manager_client, salesperson
+):
+    make_lead(salesperson, name=BANGLA_NAME)
+    make_lead(salesperson, name="Acme Tees Buyer")
+    page = manager_client.get("/leads/", {"q": "ফ্যাশন"})
+    body = page.content.decode()
+    assert page.status_code == 200
+    assert BANGLA_NAME in body
+    assert "Acme Tees Buyer" not in body
+    assert 'name="q"' in body and "ফ্যাশন" in body

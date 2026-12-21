@@ -234,6 +234,12 @@ paths:
         schema:
           type: integer
         description: Starts at 1.
+      - in: query
+        name: q
+        schema:
+          type: string
+        description: Matches lead names and follow-up notes, case-insensitively, in
+          English or Bangla. At most 200 characters.
       tags:
       - leads
       security:
@@ -256,7 +262,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-          description: Bad page value; the error names page.
+          description: Bad page or search value; the error names the field.
     post:
       operationId: leads_create
       tags:

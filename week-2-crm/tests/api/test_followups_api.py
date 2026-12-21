@@ -612,3 +612,24 @@ def test_with_120_follow_ups_page_1_has_50_and_page_3_has_20_in_scheduled_order(
     assert len(third["results"]) == 20
     scheduled = [row["scheduled_at"] for row in first["results"] + third["results"]]
     assert scheduled == sorted(scheduled)
+
+
+@pytest.mark.parametrize("terminal_status", ["DONE", "CANCELLED"])
+def test_a_done_or_cancelled_follow_up_offers_no_correction_action(
+    sales_client, lead, salesperson, terminal_status
+):
+    """AC3.6.5: no correction action is offered on a Done or Cancelled follow-up."""
+    row = make_follow_up(lead, salesperson, status=terminal_status)
+    # No edit route exists for a follow-up: changing it by any verb is refused as unknown.
+    for method in (sales_client.put, sales_client.patch, sales_client.delete):
+        response = method(f"/api/follow-ups/{row.pk}", {"note": "Corrected"}, format="json")
+        assert response.status_code == 404
+    # The lead page shows no correction control for the row.
+    page = sales_client.get(f"/leads/{lead.pk}/")
+    assert page.status_code == 200
+    html = page.content.decode().lower()
+    assert "correct" not in html
+    assert "edit" not in html
+    row.refresh_from_db()
+    assert row.status == terminal_status
+    assert row.note != "Corrected"

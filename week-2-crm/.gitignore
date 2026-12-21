@@ -29,6 +29,9 @@ aidlc/diagnostics/
 .claude/settings.local.json
 # END AI-DLC:gitignore
 
+# Project: AI tool runtime folders (team rule: AI tool folders are not committed)
+.github/modernize/
+
 # Project: secrets, local environment and generated output (team rule: never commit .env)
 .env
 .venv/

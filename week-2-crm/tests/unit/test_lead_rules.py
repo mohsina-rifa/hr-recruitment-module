@@ -68,3 +68,16 @@ def test_a_bad_page_value_is_refused_naming_page(raw):
 
 def test_a_good_page_value_is_accepted():
     assert parse_page("3") == 3
+
+
+def test_search_error_accepts_no_search_and_exactly_200_characters():
+    from leads.rules import search_error
+
+    assert search_error(None) is None
+    assert search_error("x" * 200) is None
+
+
+def test_search_error_refuses_201_characters_with_the_limit():
+    from leads.rules import search_error
+
+    assert search_error("x" * 201) == "Must be at most 200 characters."

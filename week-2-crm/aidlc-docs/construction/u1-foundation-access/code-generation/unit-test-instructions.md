@@ -47,7 +47,7 @@ Sources: `code-generation-plan.md`, team Testing Posture (test-after; every acce
 | AC1.5.2 | main page readable at 375 px wide | e2e |
 | AC1.5.3 | labels are plain text | screen |
 | AC1.5.4 | Bangla name shown unchanged | screen |
-| AC1.5.5 | Bangla and English text matches as written | screen |
+| AC1.5.5 | Bangla and English note found by search, as written (AC1.5.5, NFR8) | API; unit |
 | AC1.6.1 | API coverage report written | unit (test command) |
 | AC1.6.2 | API line coverage at least 80% | unit (test command) |
 | AC1.6.3 | web line coverage at least 65% | unit (test command) |

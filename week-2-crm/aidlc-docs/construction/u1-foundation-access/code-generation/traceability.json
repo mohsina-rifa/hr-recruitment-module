@@ -26,7 +26,6 @@
     "AC1.5.2",
     "AC1.5.3",
     "AC1.5.4",
-    "AC1.5.5",
     "AC1.6.1",
     "AC1.6.2",
     "AC1.6.3",
@@ -53,7 +52,8 @@
     "NFR3.1",
     "NFR5.1",
     "NFR7.1",
-    "NFR9.1"
+    "NFR9.1",
+    "AC1.5.5"
   ],
   "coverage": [
     {
@@ -241,14 +241,6 @@
       "target": "tests/api/test_pages.py",
       "tests": [
         "tests/api/test_pages.py::test_bangla_name_shown_unchanged"
-      ]
-    },
-    {
-      "id": "AC1.5.5",
-      "status": "OK",
-      "target": "tests/api/test_login_api.py",
-      "tests": [
-        "tests/api/test_login_api.py::test_bangla_and_english_text_matches_as_written"
       ]
     },
     {
@@ -483,6 +475,16 @@
       "target": "tests/unit/test_project_files.py",
       "tests": [
         "tests/unit/test_project_files.py::test_env_example_has_fake_values"
+      ]
+    },
+    {
+      "id": "AC1.5.5",
+      "status": "OK",
+      "target": "tests/api/test_leads_api.py",
+      "tests": [
+        "tests/api/test_leads_api.py::test_ac1_5_5_a_bangla_note_is_found_by_search_and_its_lead_is_listed",
+        "tests/api/test_leads_api.py::test_ac1_5_5_an_english_note_is_found_regardless_of_case",
+        "tests/api/test_leads_api.py::test_nfr8_a_bangla_lead_name_is_found_by_search"
       ]
     }
   ],

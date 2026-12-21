@@ -47,7 +47,8 @@
     "NFR11.1",
     "BR3.2",
     "BR3.3",
-    "BR3.16"
+    "BR3.16",
+    "AC3.5.3"
   ],
   "coverage": [
     {
@@ -267,15 +268,26 @@
     },
     {
       "id": "BR3.2",
-      "status": "GAP"
+      "status": "N/A",
+      "target": "u3-planning-lifecycle/code-generation/traceability.json",
+      "reason": "U3 planning rule, built and tested in U3; U4 only reads the follow-up rows"
     },
     {
       "id": "BR3.3",
-      "status": "GAP"
+      "status": "N/A",
+      "target": "u3-planning-lifecycle/code-generation/traceability.json",
+      "reason": "U3 planning rule, built and tested in U3; U4 only reads the follow-up rows"
     },
     {
       "id": "BR3.16",
-      "status": "GAP"
+      "status": "N/A",
+      "target": "u3-planning-lifecycle/code-generation/traceability.json",
+      "reason": "U3 planning rule, built and tested in U3; U4 only reads the follow-up rows"
+    },
+    {
+      "id": "AC3.5.3",
+      "status": "OK",
+      "target": "tests/api/test_worklist_api.py"
     }
   ],
   "reverse": [

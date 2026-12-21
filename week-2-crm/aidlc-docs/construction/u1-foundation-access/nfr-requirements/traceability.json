@@ -26,7 +26,6 @@
     "AC1.5.2",
     "AC1.5.3",
     "AC1.5.4",
-    "AC1.5.5",
     "AC1.6.1",
     "AC1.6.2",
     "AC1.6.3",
@@ -42,7 +41,8 @@
     "NFR8",
     "NFR9",
     "NFR10",
-    "NFR11"
+    "NFR11",
+    "AC1.5.5"
   ],
   "coverage": [
     {
@@ -166,11 +166,6 @@
       "target": "text handling, no NFR beyond NFR8; covered by functional BR1.14"
     },
     {
-      "id": "AC1.5.5",
-      "status": "N/A",
-      "target": "text handling, no NFR beyond NFR8; covered by functional BR1.14"
-    },
-    {
       "id": "AC1.6.1",
       "status": "OK",
       "target": "O1.4"
@@ -249,6 +244,11 @@
       "id": "NFR11",
       "status": "OK",
       "target": "S1.7"
+    },
+    {
+      "id": "AC1.5.5",
+      "status": "N/A",
+      "target": "text handling, no NFR beyond NFR8; covered by functional BR1.14"
     }
   ],
   "reverse": [

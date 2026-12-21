@@ -22,6 +22,16 @@ def name_error(value) -> str | None:
     return None
 
 
+SEARCH_MAX_LENGTH = 200
+
+
+def search_error(value: str | None) -> str | None:
+    """Search text (AC1.5.5, NFR8). Bangla and English are both accepted as written."""
+    if value is not None and len(value) > SEARCH_MAX_LENGTH:
+        return f"Must be at most {SEARCH_MAX_LENGTH} characters."
+    return None
+
+
 def assignee_error(value) -> str | None:
     """The assignee is sent as a whole number (a user id)."""
     if value is None:

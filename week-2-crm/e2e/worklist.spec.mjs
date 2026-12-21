@@ -12,9 +12,10 @@ async function signIn(page, email, password) {
   await expect(page).toHaveURL("/");
 }
 
-// A day far enough ahead that the follow-up lands in Upcoming, with a random minute.
+// A far-future day (random within ~8 years) so repeat runs on one day never share a slot.
 function freshSlot() {
-  const day = new Date(Date.now() + 400 * 24 * 60 * 60 * 1000);
+  const offsetDays = 400 + Math.floor(Math.random() * 3000);
+  const day = new Date(Date.now() + offsetDays * 24 * 60 * 60 * 1000);
   const date = day.toISOString().slice(0, 10);
   const minute = String(Math.floor(Math.random() * 60)).padStart(2, "0");
   return { date, time: `09:${minute}` };

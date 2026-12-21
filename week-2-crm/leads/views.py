@@ -8,9 +8,10 @@ from rest_framework.views import APIView
 from accounts.models import Role
 from accounts.permissions import require_owner, require_role, require_signed_in
 from accounts.serializers import ErrorResponseSerializer
-from crm.api_errors import NotFound
+from crm.api_errors import NotFound, ValidationFailed
 from crm.paging import paginate
 from leads import queries, services
+from leads.rules import search_error
 from leads.serializers import (
     LeadInSerializer,
     LeadPageSerializer,
@@ -21,6 +22,24 @@ from leads.serializers import (
 
 LEAD_ID = OpenApiParameter("lead_id", int, OpenApiParameter.PATH)
 PAGE = OpenApiParameter("page", int, OpenApiParameter.QUERY, description="Starts at 1.")
+SEARCH = OpenApiParameter(
+    "q",
+    str,
+    OpenApiParameter.QUERY,
+    description=(
+        "Matches lead names and follow-up notes, case-insensitively, in English or Bangla. "
+        "At most 200 characters."
+    ),
+)
+
+
+def _search_text(raw: str | None) -> str | None:
+    """A blank search is no search; a text over the limit is a 422 naming q."""
+    text = (raw or "").strip()
+    message = search_error(text)
+    if message:
+        raise ValidationFailed(fields={"q": message})
+    return text or None
 
 
 def _error(description):
@@ -37,16 +56,17 @@ def _lead_id(raw: str) -> int:
 class LeadListView(APIView):
     @extend_schema(
         operation_id="leads_list",
-        parameters=[PAGE],
+        parameters=[PAGE, SEARCH],
         responses={
             200: LeadPageSerializer,
             401: _error("Not signed in."),
-            422: _error("Bad page value; the error names page."),
+            422: _error("Bad page or search value; the error names the field."),
         },
     )
     def get(self, request):
         user = require_signed_in(request.user)
-        page = paginate(queries.visible_leads(user), request.query_params.get("page"))
+        search = _search_text(request.query_params.get("q"))
+        page = paginate(queries.visible_leads(user, search), request.query_params.get("page"))
         page["results"] = LeadSerializer(page["results"], many=True).data
         return Response(page)
 

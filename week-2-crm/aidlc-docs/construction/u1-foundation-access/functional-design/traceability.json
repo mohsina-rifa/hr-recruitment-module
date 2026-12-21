@@ -26,12 +26,12 @@
     "AC1.5.2",
     "AC1.5.3",
     "AC1.5.4",
-    "AC1.5.5",
     "AC1.6.1",
     "AC1.6.2",
     "AC1.6.3",
     "AC1.6.4",
-    "AC1.6.5"
+    "AC1.6.5",
+    "AC1.5.5"
   ],
   "coverage": [
     {
@@ -155,11 +155,6 @@
       "target": "BR1.14"
     },
     {
-      "id": "AC1.5.5",
-      "status": "OK",
-      "target": "BR1.14"
-    },
-    {
       "id": "AC1.6.1",
       "status": "OK",
       "target": "BR1.15"
@@ -183,6 +178,11 @@
       "id": "AC1.6.5",
       "status": "OK",
       "target": "BR1.8"
+    },
+    {
+      "id": "AC1.5.5",
+      "status": "OK",
+      "target": "BR1.14"
     }
   ],
   "reverse": [

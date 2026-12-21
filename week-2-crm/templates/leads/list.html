@@ -5,6 +5,19 @@
 {% endblock %}
 {% block content %}
   <h1>Leads</h1>
+  <form method="get"
+        action="{% url 'lead-list' %}"
+        role="search"
+        data-testid="lead-search-form">
+    <label for="lead-search">Search leads</label>
+    <input id="lead-search"
+           type="search"
+           name="q"
+           value="{{ search }}"
+           maxlength="200"
+           data-testid="lead-search">
+    <button type="submit" data-testid="lead-search-submit">Search</button>
+  </form>
   {% if user.is_manager %}
     <p>
       <a class="button-link"
@@ -26,10 +39,12 @@
   {% endif %}
   <nav aria-label="Pages" class="pager">
     {% if previous_page %}
-      <a href="?page={{ previous_page }}" data-testid="previous-page">Previous page</a>
+      <a href="?{% if search %}q={{ search|urlencode }}&amp;{% endif %}page={{ previous_page }}"
+         data-testid="previous-page">Previous page</a>
     {% endif %}
     {% if next_page %}
-      <a href="?page={{ next_page }}" data-testid="next-page">Next page</a>
+      <a href="?{% if search %}q={{ search|urlencode }}&amp;{% endif %}page={{ next_page }}"
+         data-testid="next-page">Next page</a>
     {% endif %}
   </nav>
 {% endblock %}

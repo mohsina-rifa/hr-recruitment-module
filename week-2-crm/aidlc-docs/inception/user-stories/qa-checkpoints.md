@@ -1,12 +1,14 @@
 # CRM Project 2, Sales Follow-ups: QA Checkpoints
 
 BMAD agent: Test Architect and Quality Advisor (Quinn)
-Status: version 1.3, approved by the user on 2026-12-19 at version 1.1 (QA checkpoints gate); the unit column is finalised at Units Generation. All 142 named tests and the P1, P2 and P3 risk priorities are retained. The unit mapping is final from Units Generation: five units, U1 to U5, one per approved epic (units/unit-of-work.md). Built from the approved SRS (version 1.1, section 7 verification table), the approved epics (version 1.1), and the approved user stories (version 1.1, 27 stories and 135 acceptance criteria). Version 1.1 keeps the v1.0 checkpoints, adds risk-based priority, maps all 135 criteria to named tests and units (section 6), and covers the six product-lead findings R-01 to R-06 (section 7). No story, criterion or requirement ID is changed or added. Test-after method and coverage thresholds are preserved. No test has been executed.
+Status: version 1.5 (AC1.5.5 restored and its search implemented, message efd9ca7a), approved by the user on 2026-12-19 at version 1.1 (QA checkpoints gate); the unit column is finalised at Units Generation. All 142 named tests and the P1, P2 and P3 risk priorities are retained. The unit mapping is final from Units Generation: five units, U1 to U5, one per approved epic (units/unit-of-work.md). Built from the approved SRS (version 1.1, section 7 verification table), the approved epics (version 1.1), and the approved user stories (version 1.1, 27 stories and 135 acceptance criteria). Version 1.1 keeps the v1.0 checkpoints, adds risk-based priority, maps all 135 criteria to named tests and units (section 6), and covers the six product-lead findings R-01 to R-06 (section 7). No story, criterion or requirement ID is changed or added. Test-after method and coverage thresholds are preserved. No test has been executed.
 
 ## Change Log
 
 | Date | Version | Description | Author |
 |---|---|---|---|
+| 2026-12-21 | 1.5 | Restored AC1.5.5 (message efd9ca7a) with its search implemented in the lead list API and page (names and follow-up notes, role-scoped, paged). Count 135 criteria and rows. | AI-DLC scope correction |
+| 2026-12-21 | 1.4 | Scope correction, not a requirement removal: AC1.5.5 (search) removed from the QA map; 134 criteria and 134 rows. Bangla and English names row keeps AC1.5.4 (NFR8). NFR8's search clause has no criterion after this correction and is not built; raised for approval. Approved by the user (message 398a5af4). | AI-DLC scope correction |
 | 2026-12-19 | 1.3 | Unit column finalised at Units Generation: U1 to U5 mapped to the five approved epics, as in units/unit-of-work.md. No test, story or priority changed. | Test Architect (Quinn) |
 | 2026-12-19 | 1.2 | Approved at the QA checkpoints gate by the user. 142 named tests and risk priorities retained. Unit mapping to be finalised at Units Generation. | Test Architect (Quinn) |
 | 2026-12-19 | 1.1 | Validated and refined (no regeneration). Added risk-based priority (section 5), the 135-criterion test map with named tests and units (section 6), and the R-01 to R-06 coverage (section 7). Added the provisional unit per epic. Checkpoint checks extended for R-01 to R-06. | Test Architect (Quinn) |
@@ -196,7 +198,7 @@ Every acceptance criterion (135) maps to at least one named test, its checkpoint
 | AC1.5.2 | P3 | QA-1 | Browser (Playwright) | U1 (u1-foundation-access) | `us1_5_ac2_it_is_readable_and_no_content_is_cut_off` |
 | AC1.5.3 | P3 | QA-1 | Browser (Playwright) | U1 (u1-foundation-access) | `us1_5_ac3_it_is_plain_text_with_no_decorative_text` |
 | AC1.5.4 | P3 | QA-1 | Browser (Playwright) | U1 (u1-foundation-access) | `us1_5_ac4_the_name_is_shown_unchanged` |
-| AC1.5.5 | P3 | QA-1 | Browser (Playwright) | U1 (u1-foundation-access) | `us1_5_ac5_the_text_matches_as_written` |
+| AC1.5.5 | P3 | QA-1 | API; unit | U1 (u1-foundation-access) | `test_ac1_5_5_a_bangla_note_is_found_by_search_and_its_lead_is_listed` |
 | AC1.6.1 | P2 | QA-0 | Coverage and tooling report | U1 (u1-foundation-access) | `us1_6_ac1_it_writes_a_coverage_report_for_the_api_and` |
 | AC1.6.2 | P2 | QA-0 | Coverage and tooling report | U1 (u1-foundation-access) | `us1_6_ac2_it_is_at_least_80_line_coverage` |
 | AC1.6.3 | P2 | QA-0 | Coverage and tooling report | U1 (u1-foundation-access) | `us1_6_ac3_it_is_at_least_65_line_coverage` |

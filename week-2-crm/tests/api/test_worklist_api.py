@@ -150,6 +150,17 @@ def test_done_or_cancelled_yesterday_does_not_appear_in_overdue(sales_client, le
     assert ids_in(get_worklist(sales_client), "overdue") == []
 
 
+def test_cancelled_follow_up_is_listed_in_no_group(sales_client, lead, salesperson):
+    """AC3.5.3: a Cancelled follow-up is no longer listed as Overdue, Today or Upcoming."""
+    make_row(lead, salesperson, at(TODAY - timedelta(days=1)), FollowUpStatus.CANCELLED)
+    make_row(lead, salesperson, at(TODAY, 14), FollowUpStatus.CANCELLED)
+    make_row(lead, salesperson, at(TODAY + timedelta(days=1)), FollowUpStatus.CANCELLED)
+    response = get_worklist(sales_client)
+    assert response.status_code == 200
+    for group in ("overdue", "today", "upcoming"):
+        assert ids_in(response, group) == []
+
+
 def test_empty_overdue_group_returns_an_empty_list(sales_client):
     """AC4.1.4: an empty Overdue group returns an empty results list (the page shows the text)."""
     response = get_worklist(sales_client)
