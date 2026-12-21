@@ -21,7 +21,9 @@ from followups.serializers import (
     FollowUpPageSerializer,
     FollowUpRescheduleSerializer,
     FollowUpSerializer,
+    WorklistSerializer,
 )
+from followups.worklist import build_worklist
 from leads import queries
 
 LEAD_ID = OpenApiParameter("lead_id", int, OpenApiParameter.PATH)
@@ -58,6 +60,23 @@ def _owned_follow_up(user, follow_up_id: int) -> FollowUp:
         raise NotFound()
     require_owner(user, follow_up)
     return follow_up
+
+
+class WorklistView(APIView):
+    @extend_schema(
+        operation_id="worklist_get",
+        parameters=[PAGE],
+        responses={
+            200: WorklistSerializer,
+            401: _error("Not signed in."),
+            403: _error("Not a salesperson; a manager has no personal worklist."),
+            422: _error("Bad page value; the error names page."),
+        },
+    )
+    def get(self, request):
+        user = require_role(request.user, Role.SALESPERSON)
+        worklist = build_worklist(user.pk, request.query_params.get("page"))
+        return Response(WorklistSerializer(worklist).data)
 
 
 class LeadFollowUpsView(APIView):

@@ -52,6 +52,16 @@ A manager sees the follow-ups of every lead but no plan, Done, cancel or resched
 
 The follow-up endpoints are under `/api/leads/<id>/follow-ups` and `/api/follow-ups/<id>/{done,cancel,reschedule}`.
 
+### Worklist screen (U4)
+
+A salesperson opens **Worklist** in the header (`/worklist/`, `/api/worklist`). It lists only the caller's own Planned follow-ups in three sections, judged on today's Dhaka calendar day, read again on every request:
+
+- **Overdue**: any follow-up on an earlier Dhaka day.
+- **Today**: any follow-up on today's Dhaka day, at any hour. Today runs from 00:00 to 23:59 Dhaka time, which is 18:00 UTC the day before up to 18:00 UTC.
+- **Upcoming**: any follow-up on a later Dhaka day, weekends included.
+
+Each section is sorted by scheduled time, then by id, and shows 50 rows per page; the page number applies to all three sections. Each section shows the count on its page, not a total. Done, Cancel and Reschedule use the same rules as the lead page: a reschedule to a past time or onto another Planned follow-up of yours at the same minute is refused. Opening the worklist writes nothing and records no history. A manager gets 403 on the worklist and is sent to the lead list. Every time shown is in Dhaka time with the label "Dhaka time".
+
 The API schema is committed at `docs/api/openapi.yaml`. To regenerate it after an API change:
 
 ```bash

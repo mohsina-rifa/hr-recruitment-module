@@ -6,7 +6,7 @@ VENV ?= .venv
 PYTHON := $(VENV)/bin/python
 COMPOSE ?= docker compose
 
-.PHONY: install test test-u1 test-u2 test-u3 test-api test-screen test-e2e lint audit db-up
+.PHONY: install test test-u1 test-u2 test-u3 test-u4 test-api test-screen test-e2e lint audit db-up
 
 $(VENV)/bin/python:
 	$(PYTHON_BIN) -m venv $(VENV)
@@ -42,6 +42,13 @@ test-u3: db-up
 	set -a; . ./.env; set +a; $(PYTHON) -m pytest tests/unit/test_followups_rules.py \
 		tests/db/test_followups_schema.py tests/api/test_followups_api.py
 	npx vitest run tests/screen/followups.test.mjs
+
+# U4 files only: the worklist rules, API tests and the worklist screen test. The coverage floors
+# are measured by `make test`, not here. U4 adds no migration, Compose service or other target.
+test-u4: db-up
+	set -a; . ./.env; set +a; $(PYTHON) -m pytest tests/unit/test_worklist_rules.py \
+		tests/api/test_worklist_api.py
+	npx vitest run tests/screen/worklist.test.mjs
 
 test-api: db-up
 	set -a; . ./.env; set +a; $(PYTHON) -m pytest tests/unit tests/api tests/db \

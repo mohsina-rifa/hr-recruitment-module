@@ -1,0 +1,18 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u4-worklist-time",
+  "upstream_ids": ["NFR1.1", "NFR2.1", "NFR3.1", "NFR4.1", "NFR5.1", "NFR6.1", "NFR7.1", "NFR8.1", "NFR9.1", "NFR10.1", "NFR11.1"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "N/A", "target": "access control and reads are application code (nfr-design/scalability-design.md)" },
+    { "id": "NFR2.1", "status": "N/A", "target": "access control is application code (nfr-design/security-design.md)" },
+    { "id": "NFR3.1", "status": "N/A", "target": "input checks are application code (nfr-design/security-design.md)" },
+    { "id": "NFR4.1", "status": "N/A", "target": "time display is application code (nfr-design/reliability-design.md)" },
+    { "id": "NFR5.1", "status": "OK", "target": "infrastructure-specification.md" },
+    { "id": "NFR6.1", "status": "OK", "target": "monitoring-design.md" },
+    { "id": "NFR7.1", "status": "N/A", "target": "paging is application code (nfr-design/performance-design.md)" },
+    { "id": "NFR8.1", "status": "N/A", "target": "text display is application code (nfr-design/reliability-design.md)" },
+    { "id": "NFR9.1", "status": "N/A", "target": "screen layout is application code (nfr-design/performance-design.md)" },
+    { "id": "NFR10.1", "status": "OK", "target": "monitoring-design.md" },
+    { "id": "NFR11.1", "status": "N/A", "target": "seed text is application code (nfr-design/security-design.md)" }
+  ]
+}

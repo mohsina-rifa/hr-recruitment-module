@@ -58,6 +58,32 @@ class FollowUpSerializer(serializers.Serializer):
         return obj.reason or None
 
 
+class WorklistRowSerializer(FollowUpSerializer):
+    """A worklist row: the follow-up plus its lead name and its Dhaka time (BR4.10)."""
+
+    lead_name = serializers.SerializerMethodField()
+    scheduled_dhaka = serializers.SerializerMethodField()
+
+    def get_lead_name(self, obj) -> str:
+        return obj.lead.name
+
+    def get_scheduled_dhaka(self, obj) -> str:
+        return dhaka_wall_clock(obj.scheduled_at)
+
+
+class WorklistGroupSerializer(serializers.Serializer):
+    results = WorklistRowSerializer(many=True)
+    page = serializers.IntegerField(min_value=1)
+    page_size = serializers.IntegerField()
+
+
+class WorklistSerializer(serializers.Serializer):
+    dhaka_today = serializers.DateField(help_text="The Dhaka calendar date used for the groups.")
+    overdue = WorklistGroupSerializer()
+    today = WorklistGroupSerializer()
+    upcoming = WorklistGroupSerializer()
+
+
 class FollowUpPageSerializer(serializers.Serializer):
     count = serializers.IntegerField(min_value=0)
     page = serializers.IntegerField(min_value=1)

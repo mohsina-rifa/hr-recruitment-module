@@ -502,6 +502,44 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Not a manager.
+  /api/worklist:
+    get:
+      operationId: worklist_get
+      parameters:
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: Starts at 1.
+      tags:
+      - worklist
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Worklist'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not signed in.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not a salesperson; a manager has no personal worklist.
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad page value; the error names page.
 components:
   schemas:
     ErrorDetail:
@@ -759,6 +797,99 @@ components:
       required:
       - full_name
       - id
+    Worklist:
+      type: object
+      properties:
+        dhaka_today:
+          type: string
+          format: date
+          description: The Dhaka calendar date used for the groups.
+        overdue:
+          $ref: '#/components/schemas/WorklistGroup'
+        today:
+          $ref: '#/components/schemas/WorklistGroup'
+        upcoming:
+          $ref: '#/components/schemas/WorklistGroup'
+      required:
+      - dhaka_today
+      - overdue
+      - today
+      - upcoming
+    WorklistGroup:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/WorklistRow'
+        page:
+          type: integer
+          minimum: 1
+        page_size:
+          type: integer
+      required:
+      - page
+      - page_size
+      - results
+    WorklistRow:
+      type: object
+      description: 'A worklist row: the follow-up plus its lead name and its Dhaka
+        time (BR4.10).'
+      properties:
+        id:
+          type: integer
+        lead_id:
+          type: integer
+        owner_id:
+          type: integer
+        owner_name:
+          type: string
+          readOnly: true
+        kind:
+          type: string
+        status:
+          type: string
+        scheduled_at:
+          type: string
+          format: date-time
+        scheduled_at_dhaka:
+          type: string
+          readOnly: true
+        note:
+          type: string
+        outcome:
+          type: string
+          nullable: true
+          readOnly: true
+        reason:
+          type: string
+          nullable: true
+          readOnly: true
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+        lead_name:
+          type: string
+          readOnly: true
+        scheduled_dhaka:
+          type: string
+          readOnly: true
+      required:
+      - completed_at
+      - id
+      - kind
+      - lead_id
+      - lead_name
+      - note
+      - outcome
+      - owner_id
+      - owner_name
+      - reason
+      - scheduled_at
+      - scheduled_at_dhaka
+      - scheduled_dhaka
+      - status
   securitySchemes:
     sessionCookie:
       type: apiKey

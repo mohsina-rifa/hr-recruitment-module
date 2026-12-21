@@ -15,6 +15,27 @@ def dhaka_now() -> datetime:
     return datetime.now(UTC).astimezone(DHAKA_TZ)
 
 
+def dhaka_today() -> date:
+    """The current Dhaka calendar date, read on every call so a refresh uses the new day (BR4.3)."""
+    return dhaka_now().date()
+
+
+def dhaka_day_bounds(day: date) -> tuple[datetime, datetime]:
+    """The UTC range [start, end) of one Dhaka calendar day (BR4.2).
+
+    Dhaka day D runs from D 00:00 Dhaka time, which is D-1 18:00 UTC, up to D+1 00:00 Dhaka
+    time, which is D 18:00 UTC. The database filters on this range, so no row is shifted.
+    """
+    start = dhaka_to_utc_minute(day, time(0, 0))
+    end = dhaka_to_utc_minute(day + timedelta(days=1), time(0, 0))
+    return start, end
+
+
+def dhaka_label(moment: datetime) -> str:
+    """A time shown on a screen, with its zone label: YYYY-MM-DD HH:MM Dhaka time (BR4.10)."""
+    return f"{dhaka_wall_clock(moment)} Dhaka time"
+
+
 def dhaka_date_of(moment: datetime) -> date:
     """Dhaka calendar date of a timezone-aware instant (the UTC date plus six hours)."""
     return normalize_minute(moment).date()

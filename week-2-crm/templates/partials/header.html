@@ -12,6 +12,10 @@
         <li>
           <a href="{% url 'lead-create' %}" data-testid="nav-create-lead">Create lead</a>
         </li>
+      {% else %}
+        <li>
+          <a href="{% url 'worklist' %}" data-testid="nav-worklist">Worklist</a>
+        </li>
       {% endif %}
     </ul>
   </nav>

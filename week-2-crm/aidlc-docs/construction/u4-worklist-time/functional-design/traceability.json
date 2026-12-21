@@ -1,0 +1,35 @@
+{
+  "stage": "functional-design",
+  "unit": "u4-worklist-time",
+  "upstream_ids": ["AC4.1.1", "AC4.1.2", "AC4.1.3", "AC4.1.4", "AC4.1.5", "AC4.2.1", "AC4.2.2", "AC4.2.3", "AC4.2.4", "AC4.2.5", "AC4.3.1", "AC4.3.2", "AC4.3.3", "AC4.3.4", "AC4.3.5", "AC4.4.1", "AC4.4.2", "AC4.4.3", "AC4.4.4", "AC4.4.5"],
+  "coverage": [
+    { "id": "AC4.1.1", "status": "OK", "target": "BR4.1" },
+    { "id": "AC4.1.2", "status": "OK", "target": "BR4.1" },
+    { "id": "AC4.1.3", "status": "OK", "target": "BR4.1" },
+    { "id": "AC4.1.4", "status": "OK", "target": "BR4.12" },
+    { "id": "AC4.1.5", "status": "OK", "target": "BR4.8" },
+    { "id": "AC4.2.1", "status": "OK", "target": "BR4.2" },
+    { "id": "AC4.2.2", "status": "OK", "target": "BR4.2" },
+    { "id": "AC4.2.3", "status": "OK", "target": "BR4.2" },
+    { "id": "AC4.2.4", "status": "OK", "target": "BR4.3" },
+    { "id": "AC4.2.5", "status": "OK", "target": "BR4.4" },
+    { "id": "AC4.3.1", "status": "OK", "target": "BR4.10" },
+    { "id": "AC4.3.2", "status": "OK", "target": "BR4.10" },
+    { "id": "AC4.3.3", "status": "OK", "target": "BR4.10" },
+    { "id": "AC4.3.4", "status": "OK", "target": "BR4.10" },
+    { "id": "AC4.3.5", "status": "OK", "target": "BR4.10" },
+    { "id": "AC4.4.1", "status": "OK", "target": "BR4.6" },
+    { "id": "AC4.4.2", "status": "OK", "target": "BR4.6" },
+    { "id": "AC4.4.3", "status": "OK", "target": "BR4.5" },
+    { "id": "AC4.4.4", "status": "OK", "target": "BR4.6" },
+    { "id": "AC4.4.5", "status": "OK", "target": "BR4.6" }
+  ],
+  "reverse": [
+    { "id": "BR3.2", "status": "N/A", "target": "U3 input rule; the worklist takes no input except page (BR4.6)" },
+    { "id": "BR3.3", "status": "N/A", "target": "U3 past-time rule; applied to worklist reschedule by BR4.9" },
+    { "id": "BR3.16", "status": "N/A", "target": "U3 Dhaka time rule; applied to the worklist by BR4.10" },
+    { "id": "BR4.7", "status": "N/A", "target": "role rule: a manager gets 403 on the worklist (questions answer 5); the team view is U5" },
+    { "id": "BR4.9", "status": "N/A", "target": "U3 rule BR3.3 (future time) applies unchanged to the worklist reschedule" },
+    { "id": "BR4.11", "status": "N/A", "target": "read-only rule; no requirement row, enforced by the read-only view" }
+  ]
+}

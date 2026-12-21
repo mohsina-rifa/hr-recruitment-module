@@ -1,0 +1,24 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-worklist-time",
+  "version": 1,
+  "writes": [
+    { "path": "domain_shared/time_core.py" },
+    { "path": "followups/worklist.py" },
+    { "path": "followups/worklist_rules.py" },
+    { "path": "followups/serializers.py" },
+    { "path": "followups/views.py" },
+    { "path": "followups/urls.py" },
+    { "path": "followups/pages.py" },
+    { "path": "crm/urls.py" },
+    { "path": "templates/followups/worklist.html" },
+    { "path": "templates/partials/header.html" },
+    { "path": "Makefile" },
+    { "path": "docs/api/openapi.yaml" },
+    { "path": "README.md" },
+    { "path": "tests/unit/test_worklist_rules.py" },
+    { "path": "tests/api/test_worklist_api.py" },
+    { "path": "tests/screen/worklist.test.mjs" },
+    { "path": "e2e/worklist.spec.mjs" }
+  ]
+}

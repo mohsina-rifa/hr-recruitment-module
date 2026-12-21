@@ -1,8 +1,9 @@
 from django.urls import path
 
-from followups import views
+from followups import pages, views
 
 api_urlpatterns = [
+    path("worklist", views.WorklistView.as_view(), name="worklist"),
     path(
         "leads/<str:lead_id>/follow-ups",
         views.LeadFollowUpsView.as_view(),
@@ -23,4 +24,8 @@ api_urlpatterns = [
         views.FollowUpRescheduleView.as_view(),
         name="follow-up-reschedule",
     ),
+]
+
+page_urlpatterns = [
+    path("worklist/", pages.worklist_page, name="worklist"),
 ]

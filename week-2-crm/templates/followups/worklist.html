@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Worklist - CRM Sales Follow-ups{% endblock %}
+{% block header %}
+  {% include "partials/header.html" %}
+{% endblock %}
+{% block content %}
+  <h1>Worklist</h1>
+  <p data-testid="worklist-dhaka-date">Dhaka date today: {{ dhaka_today }} (Dhaka time)</p>
+  {% for group in groups %}
+    <section aria-labelledby="worklist-{{ group.key }}-heading"
+             data-testid="worklist-{{ group.key }}">
+      <h2 id="worklist-{{ group.key }}-heading">
+        {{ group.title }}
+        <span class="muted">({{ group.rows|length }} on this page)</span>
+      </h2>
+      {% if group.rows %}
+        <ul class="follow-up-list" data-testid="worklist-{{ group.key }}-list">
+          {% for item in group.rows %}
+            <li data-testid="worklist-row" data-status="{{ item.row.status }}">
+              <p>
+                <strong data-testid="worklist-lead-name">{{ item.lead_name }}</strong>,
+                {{ item.row.get_kind_display }}, {{ item.when }} Dhaka time
+              </p>
+              <p>{{ item.row.note }}</p>
+              <div x-data="followUpActions">
+                <form data-follow-up-id="{{ item.row.pk }}"
+                      data-action="done"
+                      x-on:submit.prevent="submit"
+                      novalidate>
+                  {% csrf_token %}
+                  <div class="field">
+                    <label for="outcome-{{ group.key }}-{{ item.row.pk }}">Outcome</label>
+                    <textarea id="outcome-{{ group.key }}-{{ item.row.pk }}"
+                              name="outcome"
+                              maxlength="1000"
+                              data-testid="follow-up-outcome"
+                              x-model="outcome"></textarea>
+                    <p class="field-error"
+                       x-show="fieldErrors.outcome"
+                       x-text="fieldErrors.outcome"></p>
+                  </div>
+                  <button type="submit"
+                          data-testid="follow-up-done"
+                          x-bind:disabled="busy">Mark Done</button>
+                </form>
+                <form data-follow-up-id="{{ item.row.pk }}"
+                      data-action="cancel"
+                      x-on:submit.prevent="submit"
+                      novalidate>
+                  {% csrf_token %}
+                  <div class="field">
+                    <label for="reason-{{ group.key }}-{{ item.row.pk }}">Reason for cancelling</label>
+                    <textarea id="reason-{{ group.key }}-{{ item.row.pk }}"
+                              name="reason"
+                              maxlength="1000"
+                              data-testid="follow-up-reason"
+                              x-model="reason"></textarea>
+                    <p class="field-error"
+                       x-show="fieldErrors.reason"
+                       x-text="fieldErrors.reason"></p>
+                  </div>
+                  <button type="submit"
+                          data-testid="follow-up-cancel"
+                          x-bind:disabled="busy">Cancel follow-up</button>
+                </form>
+                <form data-follow-up-id="{{ item.row.pk }}"
+                      data-action="reschedule"
+                      x-on:submit.prevent="submit"
+                      novalidate>
+                  {% csrf_token %}
+                  <div class="field">
+                    <label for="resched-date-{{ group.key }}-{{ item.row.pk }}">New date (Dhaka)</label>
+                    <input id="resched-date-{{ group.key }}-{{ item.row.pk }}"
+                           type="date"
+                           name="scheduled_date"
+                           data-testid="follow-up-reschedule-date"
+                           x-model="scheduled_date">
+                    <p class="field-error"
+                       x-show="fieldErrors.scheduled_date"
+                       x-text="fieldErrors.scheduled_date"></p>
+                  </div>
+                  <div class="field">
+                    <label for="resched-time-{{ group.key }}-{{ item.row.pk }}">New start time (Dhaka)</label>
+                    <input id="resched-time-{{ group.key }}-{{ item.row.pk }}"
+                           type="time"
+                           name="start_time"
+                           data-testid="follow-up-reschedule-time"
+                           x-model="start_time">
+                    <p class="field-error" x-show="timeError" x-text="timeError"></p>
+                  </div>
+                  <button type="submit"
+                          data-testid="follow-up-reschedule"
+                          x-bind:disabled="busy">Reschedule</button>
+                </form>
+                <p class="form-error" role="alert" x-show="error" x-text="error"></p>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p data-testid="worklist-{{ group.key }}-empty">No follow-ups in this group.</p>
+      {% endif %}
+    </section>
+  {% endfor %}
+  <nav aria-label="Pages" class="pager">
+    {% if previous_page %}
+      <a href="?page={{ previous_page }}" data-testid="previous-page">Previous page</a>
+    {% endif %}
+    {% if next_page %}
+      <a href="?page={{ next_page }}" data-testid="next-page">Next page</a>
+    {% endif %}
+  </nav>
+{% endblock %}
